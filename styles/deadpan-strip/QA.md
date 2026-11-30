@@ -43,6 +43,7 @@ and exits non-zero on a failure. Run it, then do the rest by eye on a contact sh
 - [ ] **One joke, 25–30 s by default (40 s max).** Punchline at 70–85 %. After it: one button at most (≤ 4 s), then out or loop.
 - [ ] **Show, don't say, without going silent:** no line describes the picture; 5–8 short lines that carry attitude, irony or inner logic.
 - [ ] **Real voice:** each line is something a tired real person would mutter. One short peak max. Punchline flat.
+- [ ] **Laugh every ≤ 8 s (owner OK 2026-11-30):** on the retention map, no stretch longer than 8 s without a laugh beat (gag, admission, reaction). Top videos: median 5 s of setup before a peak.
 - [ ] Every silent beat has a face change that carries it.
 
 ### Voice

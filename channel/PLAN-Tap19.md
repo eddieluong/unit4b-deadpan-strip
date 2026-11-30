@@ -17,6 +17,9 @@
 - **Tập 15–18:** rendered, QA passed and committed (04ec865), gate 3 OK (thumbnail A + recommended title). Not uploaded. Their slots (21–24/11) have passed.
 - **Overdue reads:** Tập 13 (7 d), Tập 14 (48 h) and the glance-hook test for Tập 13–16. Its result decides what Tập 19 tests.
 
+## Research input (2026-11-30)
+**Owner pick:** "1 mật khẩu, 2 duyệt cả 5 luật". Tập 19 = idea #2 **"Your new password can't be your old password"** (chain B: rule → rule escalates → ACCEPTED peak → "Confirm password." → flat "…What did I type.") from `research/viral/2026-11-27-top-channels/SYNTHESIS.md`. Steps 3–4 (demand research, joke-lab ideas) are covered by that research; start at step 1–2, then step 5 (gate 1 script). The 5 new rules are in JOKES.md §1 + titles and QA.md Script.
+
 ## Steps and models
 | # | Step | Who / model | Output |
 |---|---|---|---|

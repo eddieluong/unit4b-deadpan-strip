@@ -43,6 +43,9 @@ for the next episodes (test on one episode, compare retention with Tập 1–2, 
 - **Direct every line: stress and pace follow the feeling.** Before voicing, give each line a pace (excited or rushed ≈ 1.1–1.2×, deflated or stunned ≈ 0.85×) and one stressed word in CAPS ("NOBODY comes in thirty seconds", "I was RIGHT here"). Shape rhythm with punctuation ("..." hesitation, "—" a break, commas to run words together) and pace tags ([speeding up], [slowly], [trailing off]). When a line changes feeling halfway ("...cool." → "cool cool cool"), split it into two takes with different speeds. Check with `asr_check.py` word timings that the pace really changed.
 - **Universal topics**: rent, landlords, roommates, Wi-Fi, work from home, bosses, dating apps, getting older, deliveries, smart homes, Mondays, adulting.
 - **Language that survives subtitles**: short sentences, common words, idioms everyone knows (taken literally is fine). No puns that need a native ear, no local politics, slang, brands or celebrities.
+- **One honest self-own in the first half** (owner OK 2026-11-30): a line or beat where the viewer thinks "I always do this" ("One more video.", "I've done this before."). It is a peak on its own: relatable-admission is the #1 peak in 217 everyday videos, median at 46 %. See `research/viral/2026-11-27-top-channels/SYNTHESIS.md`.
+- **Escalate the same gag twice before switching** (owner OK 2026-11-30): gag, then the same gag bigger, then the turn. Repeats beat variety: 169 of 249 top videos peak 2+ times, mostly with the same mechanism.
+- **Punch = a literal take or a flat line to camera, never a scream** (owner OK 2026-11-30): in comment likes, aside 1227, literal-take 871, deadpan 587 vs shock 173. Screams get noticed, not loved.
 - **Dark, never cruel**: death, ghosts, crime and money are fair game when they are absurd. Never punch down (race, religion, disability, real tragedies, real people). Violence is implied, never shown. Penny is never in danger; she is always the most powerful person in the room.
 
 ## 2. Formats that work in short video
@@ -60,7 +63,7 @@ for the next episodes (test on one episode, compare retention with Tập 1–2, 
 | **Dad joke + crushing reaction** | A proud, terrible pun; a silent beat; then the room's reaction is the real joke. The worse the pun, the better. | Ted tells, Penny kills it, Nana threatens |
 | **Sarcastic one-liner** | A long, earnest line answered by two or three dry words. | Ted, Penny, Snuggles |
 
-**Titles**: name the situation, not the joke. "POV: your landlord is 8", "When the previous tenant never left", "My neighbor is 78 and terrifying". Keep under 50 characters.
+**Titles**: name the situation, not the joke. "POV: your landlord is 8", "When the previous tenant never left", "My neighbor is 78 and terrifying". Keep under 50 characters. **Form (owner OK 2026-11-30):** first person ("I …", "My …") or "POV: …" first, 3–6 words if possible; no emoji, no "…", and only `#shorts` as a hashtag in the title (others go in the description). Data: 35 of the top 40 titles ≤ 50 chars; emoji, "…" and 3+ hashtags all lower views (`research/viral/2026-11-27-top-channels/TITLES-HOOKS.md`).
 
 ## 3. Faces that sell the joke
 
