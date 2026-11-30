@@ -1,5 +1,5 @@
 // UNIT 4B · Tập 19 "New Password" — 3 KEY STILLS (hook, climax, ending), full-bleed 9:16. render(0|1|2).
-import { W, H, ctx, INK, SK, MUSTARD, RED, spen, text, strokedText, title, glowBlob, armTube, steve, snug, hand, drop, paper, panel, boilFrame, quad, roundPoly, ellipsePts, hash } from './flat.js';
+import { room, W, H, ctx, INK, SK, MUSTARD, RED, spen, text, strokedText, title, glowBlob, armTube, steve, snug, hand, drop, paper, panel, boilFrame, quad, roundPoly, ellipsePts, hash } from './flat.js';
 
 const WALL = '#3a3552', DESK = '#6b4a35';
 const PL_Y = 1500;
@@ -16,12 +16,10 @@ function capText(lines, stress) {
 }
 function glow(x, y, r, rgb, a) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(x, y, 10, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 function tint(x, y, r, rgb, a) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; const g = ctx.createRadialGradient(x, y, 10, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-function wall(deskY) {
-  ctx.fillStyle = WALL; ctx.fillRect(0, 0, W, H);
-  for (let x = -30; x < W; x += 180) { ctx.fillStyle = 'rgba(255,255,255,0.035)'; ctx.fillRect(x, 0, 90, H); }
-  if (deskY) { ctx.fillStyle = DESK; ctx.fillRect(0, deskY, W, H - deskY); spen(0.1, 41, 7).line([[-20, deskY], [W + 20, deskY]], 8, '#2a1c14'); }
+function wall(deskY, deskX = -40) {   // house room (cream striped wall, wood floor) + a desk
+  room(0.1, { floorY: 1560 });
+  if (deskY) { const p = spen(0.1, 41, 7); quad([[deskX, deskY], [W + 40, deskY], [W + 40, deskY + 70], [deskX, deskY + 70]], '#d6a874', p, 7); quad([[deskX + 10, deskY + 70], [W + 40, deskY + 70], [W + 40, 1560], [deskX + 10, 1560]], '#a9784d', p, 7); }
 }
-
 // ---------- props ----------
 function padlock(cx, cy, Hh, open, body = '#f0c14b', t = 0.1) {   // cy = centre of the whole lock
   const bw = Hh * 0.74, bh = Hh * 0.54, yT = cy + Hh / 2 - bh, R = bw * 0.29, p = spen(t, 80, Math.max(5, Hh * 0.016));
@@ -59,97 +57,96 @@ function imprint(X, hcY, s, a = 0.8) {   // red key-grid on the forehead: 3 x 4 
   const g = 2.0 * s, sq = 1.5 * s, cy = hcY - 8.4 * s;
   for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { const x = X + (c - 1.5) * g - sq / 2, y = cy + (r - 1) * g - sq / 2; ctx.fillStyle = `rgba(200,40,45,${a})`; ctx.beginPath(); ctx.roundRect(x, y, sq, sq, sq * 0.2); ctx.fill(); }
 }
-function chair(cx, seatY, floorY, rot = 0) {
-  const p = spen(0.1, 55, 7); ctx.save(); ctx.translate(cx, seatY); ctx.rotate(rot); ctx.translate(-cx, -seatY);
-  p.line([[cx, seatY + 30], [cx, floorY - 40]], 18, '#20232c');
-  for (const dx of [-170, -90, 90, 170]) { p.line([[cx, floorY - 40], [cx + dx, floorY - 14]], 12, '#20232c'); ctx.fillStyle = '#12141a'; ctx.beginPath(); ctx.arc(cx + dx, floorY - 6, 13, 0, 7); ctx.fill(); }
-  quad(roundPoly([[cx - 190, seatY - 12], [cx + 190, seatY - 12], [cx + 170, seatY + 38], [cx - 170, seatY + 38]], 24), '#3d4252', p, 8);
+function chair(cx, seatY, floorY, rot, backTop) {   // office chair: backrest, seat, gas stem, 5-star base with wheels
+  const p = spen(0.1, 55, 7), pv = floorY - 30; ctx.save(); ctx.translate(cx, pv); ctx.rotate(rot); ctx.translate(-cx, -pv);
+  quad(roundPoly([[cx - 105, backTop], [cx + 105, backTop], [cx + 95, seatY - 40], [cx - 95, seatY - 40]], 40), '#3d4252', p, 8);
+  p.line([[cx, seatY + 30], [cx, floorY - 40]], 20, '#20232c');
+  for (const dx of [-230, -120, 120, 230]) { p.line([[cx, floorY - 42], [cx + dx, floorY - 22]], 14, '#20232c'); ctx.fillStyle = '#12141a'; ctx.beginPath(); ctx.arc(cx + dx, floorY - 12, 15, 0, 7); ctx.fill(); }
+  p.line([[cx, floorY - 42], [cx - 20, floorY - 6]], 14, '#20232c'); ctx.fillStyle = '#12141a'; ctx.beginPath(); ctx.arc(cx - 20, floorY, 15, 0, 7); ctx.fill();
+  quad(roundPoly([[cx - 200, seatY - 20], [cx + 200, seatY - 20], [cx + 180, seatY + 40], [cx - 180, seatY + 40]], 26), '#4c5266', p, 8);
   ctx.restore();
 }
 
 // ---------- STILL 1 · HOOK ----------
 function still1() {
-  wall(1330);
-  const hcY = 560, s = 13, X = 540, Y = hcY + 80 * s;
-  glow(540, 1000, 900, '255,40,40', 0.45);
-  ctx.save(); ctx.translate(0, 40);
+  wall(1395);
+  const hcY = 665, s = 16, X = 540, Y = hcY + 80 * s;
+  ctx.save();
   steve(X, Y, s, { eyes: 'wide', brow: 'worried', mouth: 'wavy_open', look: 0.5, legPts: [], fx: ['sweat'] }, 0, 0, false);
-  armTube([[X - 8 * s, Y - 60 * s], [75, 1000], [60, 1230]], 52, MUSTARD, 33);          // left arm hugging the lid
-  armTube([[X + 8 * s, Y - 60 * s], [1000, 960], [990, 1120]], 52, MUSTARD, 34);        // right arm comes round the side
-  laptop(140, 720, 800, 600, '#2a0d1c', (x0, y0, w, h) => {
-    glowBlob(x0 + 260, y0 + 300, 520, 'rgba(255,60,60,0.45)');
-    padlock(x0 + 260, y0 + 302, 540, false, '#f0c14b');
-    mark('x', x0 + 270, y0 + 340, 400, -0.12, '#e5262b'); burst(x0 + 270, y0 + 340, 255, 310, 12, '#ffd84a');
-    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#e5262b'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(x0 + 520, y0 + 210, 262, 190, 20); ctx.fill(); ctx.stroke();
-    ["CAN'T BE", 'YOUR OLD', 'PASSWORD'].forEach((l, i) => text(l, x0 + 651, y0 + 262 + i * 58, 44, '#b01a20'));
-  }, { baseH: 100 });
-  // right hand on Enter (in front of the keyboard)
-  const ex = 860, ey = 1415;
-  ctx.fillStyle = '#c8312b'; ctx.fillRect(ex - 50, ey - 14, 100, 30);
-  armTube([[990, 1120], [1000, 1300], [ex + 10, ey - 30]], 52, MUSTARD, 35);
-  hand(ex, ey - 20, 44, 0, SK, 72);
-  drop(785, 640, 30);
+  armTube([[X - 8 * s, Y - 60 * s], [75, 1050], [60, 1260]], 56, MUSTARD, 33);
+  armTube([[X + 8 * s, Y - 60 * s], [1005, 1000], [995, 1150]], 56, MUSTARD, 34);
+  laptop(140, 815, 800, 525, '#2a0d1c', (x0, y0, w, h) => {
+    glowBlob(x0 + 260, y0 + 270, 520, 'rgba(255,60,60,0.45)');
+    padlock(x0 + 250, y0 + 262, 515, false, '#f0c14b');
+    mark('x', x0 + 285, y0 + 315, 300, -0.12, '#e5262b'); burst(x0 + 285, y0 + 315, 190, 235, 12, '#ffd84a');
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#e5262b'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(x0 + 520, y0 + 200, 262, 190, 20); ctx.fill(); ctx.stroke();
+    ["CAN'T BE", 'YOUR OLD', 'PASSWORD'].forEach((l, i) => text(l, x0 + 651, y0 + 252 + i * 58, 44, '#b01a20'));
+  }, { baseH: 75 });
+  const ex = 860, ey = 1388;
+  ctx.fillStyle = '#c8312b'; ctx.fillRect(ex - 50, ey - 12, 100, 26);
+  armTube([[995, 1150], [1005, 1290], [ex + 10, ey - 30]], 56, MUSTARD, 35);
+  hand(ex, ey - 22, 42, 0, SK, 72);
+  drop(800, 690, 34);
   ctx.restore();
-  tint(540, 900, 1100, '255,120,110', 0.7);
+  tint(540, 700, 380, '255,120,110', 0.75);   // red light on his face
+  tint(540, 1050, 640, '255,150,140', 0.45);  // soft spill on the wall around the screen
   title(['POV: your new password', "can't be your old one"]);
   capText(['Same as ALWAYS.'], ['ALWAYS']);
 }
 
 // ---------- STILL 2 · CLIMAX ----------
 function still2() {
-  wall(1330);
-  glow(780, 1050, 1000, '60,255,120', 0.35);
-  // router on a shelf, Snuggles leaping off it
+  wall(1270, 640);
   const p = spen(0.1, 60, 6);
-  quad([[610, 760], [960, 760], [960, 790], [610, 790]], '#5a4430', p, 6);
-  quad(roundPoly([[640, 690], [930, 690], [930, 760], [640, 760]], 12), '#e7e9ee', p, 6);
-  for (const ax of [680, 890]) p.line([[ax, 690], [ax + (ax < 780 ? -22 : 22), 590]], 9, '#2c303c');
-  for (let i = 0; i < 4; i++) { ctx.fillStyle = i % 2 ? '#3be26a' : '#ff5a4a'; ctx.beginPath(); ctx.arc(715 + i * 46, 725, 8, 0, 7); ctx.fill(); }
-  ctx.save(); ctx.translate(800, 560); ctx.rotate(0.35); ctx.translate(-800, -560);
-  snug(800, 640, 7.5, { eyes: 'wide', mouth: 'O', lid: 0, tail: 1, tilt: 8 });
+  quad([[690, 800], [1050, 800], [1050, 830], [690, 830]], '#5a4430', p, 6);                 // shelf
+  quad(roundPoly([[720, 730], [1010, 730], [1010, 800], [720, 800]], 12), '#e7e9ee', p, 6);   // router
+  for (const ax of [760, 970]) p.line([[ax, 730], [ax + (ax < 860 ? -22 : 22), 640]], 9, '#2c303c');
+  for (let i = 0; i < 4; i++) { ctx.fillStyle = i % 2 ? '#3be26a' : '#ff5a4a'; ctx.beginPath(); ctx.arc(795 + i * 46, 765, 8, 0, 7); ctx.fill(); }
+  ctx.save(); ctx.translate(890, 600); ctx.rotate(0.35); ctx.translate(-890, -600);
+  snug(890, 690, 7.5, { eyes: 'wide', mouth: 'O', lid: 0, tail: 1, tilt: 8 });
   ctx.restore();
-  p.line([[720, 640], [700, 690]], 6, '#ffffff'); p.line([[770, 690], [765, 740]], 6, '#ffffff');
-  text('!', 660, 480, 120, '#ffd84a', 'Fredoka', -0.2); text('!', 960, 470, 120, '#ffd84a', 'Fredoka', 0.2);
-  const s = 10, X = 400, Y = 1330, hcY = Y - 80 * s;
-  chair(X, Y - 38 * s + 22, 1330, -0.12);
-  ctx.save(); ctx.translate(X, 900); ctx.rotate(-0.1); ctx.translate(-X, -900);
+  p.line([[790, 690], [770, 740]], 6, '#ffffff'); p.line([[840, 740], [835, 785]], 6, '#ffffff');
+  text('!', 745, 520, 120, '#ffd84a', 'Fredoka', -0.2); text('!', 1040, 510, 120, '#ffd84a', 'Fredoka', 0.2);
+  const s = 12, X = 415, Y = 1555, hcY = Y - 80 * s;
+  const seatY = Y - 38 * s + 26;
+  chair(X, seatY, 1555, -0.14, Y - 62 * s);
+  ctx.save(); ctx.translate(X, 1100); ctx.rotate(-0.1); ctx.translate(-X, -1100);
   steve(X, Y, s, { eyes: 'happy', brow: 'raised', mouth: 'grin', tilt: 6, legPts: [[[-3, 38], [-13, 30], [-13, 10], [-14, 0]], [[3, 38], [13, 30], [14, 10], [15, 0]]] }, 0, 0, false);
   const shY = Y - 60 * s;
-  armTube([[X - 8 * s, shY], [X - 190, shY - 130], [X - 270, shY - 300]], 50, MUSTARD, 33);
-  armTube([[X + 8 * s, shY], [X + 190, shY - 130], [X + 270, shY - 300]], 50, MUSTARD, 34);
-  hand(X - 275, shY - 325, 42, 0, SK, 71); hand(X + 275, shY - 325, 42, 0, SK, 72);
+  armTube([[X - 8 * s, shY], [X - 230, shY - 150], [X - 320, shY - 350]], 58, MUSTARD, 33);
+  armTube([[X + 8 * s, shY], [X + 230, shY - 150], [X + 320, shY - 350]], 58, MUSTARD, 34);
+  hand(X - 325, shY - 375, 48, 0, SK, 71); hand(X + 325, shY - 375, 48, 0, SK, 72);
   imprint(X, hcY, s);
+  // green rim light on the right side of his head (skin stays warm)
+  ctx.save(); ctx.translate(X, hcY); ctx.rotate(6 * Math.PI / 180); ctx.strokeStyle = 'rgba(90,255,140,0.8)'; ctx.lineWidth = 11; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, 15 * s - 9, -0.9, 0.9); ctx.stroke(); ctx.restore();
   ctx.restore();
-  // spin streaks
-  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 9; ctx.lineCap = 'round';
-  for (const [r, a0, a1] of [[330, 0.2, 1.0], [300, 2.9, 3.7]]) { ctx.beginPath(); ctx.ellipse(X, 1130, r, 60, 0, a0, a1); ctx.stroke(); }
+  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+  for (const [r, a0, a1] of [[300, 0.15, 1.0], [280, 3.0, 3.8], [340, 1.6, 2.2]]) { ctx.beginPath(); ctx.ellipse(X, 1300, r, 70, 0, a0, a1); ctx.stroke(); }
   ctx.restore();
-  laptop(620, 900, 400, 290, '#0b2a18', (x0, y0, w, h) => {
-    glowBlob(x0 + 140, y0 + 150, 300, 'rgba(60,255,120,0.4)');
-    padlock(x0 + 130, y0 + 150, 250, true, '#f0c14b');
-    mark('tick', x0 + 290, y0 + 160, 170, 0, '#2fd45f');
-  }, { baseH: 70, noBase: true });
-  tint(520, 800, 1200, '150,255,170', 0.7);
+  laptop(690, 940, 360, 250, '#0b2a18', (x0, y0, w, h) => {
+    glowBlob(x0 + 130, y0 + 130, 280, 'rgba(60,255,120,0.4)');
+    padlock(x0 + 120, y0 + 130, 230, true, '#f0c14b');
+    mark('tick', x0 + 262, y0 + 140, 150, 0, '#2fd45f');
+  }, { baseH: 60 });
+  tint(870, 1060, 620, '170,255,180', 0.6);   // green spill on the wall and desk
   title(['POV: your new password', "can't be your old one"]);
   capText(['YES! ACCEPTED!'], ['ACCEPTED']);
 }
 
 // ---------- STILL 3 · ENDING ----------
 function still3() {
-  wall(1360);
-  glow(540, 1250, 800, '170,200,255', 0.3);
-  const s = 17, X = 540, hcY = 780, Y = hcY + 80 * s;
-  ctx.save(); ctx.translate(0, 40);
+  wall(1440);
+  const s = 19, X = 540, hcY = 770, Y = hcY + 80 * s;
   steve(X, Y, s, { eyes: 'dot', lid: 0.35, brow: 'flat', mouth: 'line', look: 0, legPts: [], fx: [] }, 0, 0, false);
-  armTube([[X - 8 * s, Y - 60 * s], [150, 1180], [200, 1290]], 56, MUSTARD, 33);
-  armTube([[X + 8 * s, Y - 60 * s], [930, 1180], [880, 1290]], 56, MUSTARD, 34);
+  armTube([[X - 8 * s, Y - 60 * s], [130, 1240], [190, 1370]], 60, MUSTARD, 33);
+  armTube([[X + 8 * s, Y - 60 * s], [950, 1240], [890, 1370]], 60, MUSTARD, 34);
   imprint(X, hcY, s, 0.85);
-  laptop(190, 1130, 700, 300, '#101a2c', (x0, y0, w, h) => {
-    text('CONFIRM PASSWORD', x0 + w / 2, y0 + 70, 52, '#dfe8ff');
+  laptop(170, 1170, 740, 300, '#101a2c', (x0, y0, w, h) => {
+    text('CONFIRM PASSWORD', x0 + w / 2, y0 + 70, 54, '#dfe8ff');
     ctx.fillStyle = '#f4f7ff'; ctx.beginPath(); ctx.roundRect(x0 + 60, y0 + 130, w - 120, 90, 14); ctx.fill();
     ctx.fillStyle = INK; ctx.fillRect(x0 + 90, y0 + 150, 6, 50);
   }, { noBase: true });
-  ctx.restore();
+  tint(540, 1000, 560, '200,220,255', 0.6);   // cold screen light on his face and the wall
   title(['POV: your new password', "can't be your old one"]);
   capText(['…What did I type.'], ['type']);
 }
