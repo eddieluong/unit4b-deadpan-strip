@@ -1,6 +1,6 @@
 # Tập 19 — New Password · release metadata (draft 2026-11-30)
 
-**Owner pick:** pending (thumbnail A + title B recommended below).
+**Owner pick (2026-11-30, gate 3):** "OK duyệt, lấy A + tiêu đề đề xuất, upload đi": thumbnail A, title `I just wanted to reset my password #shorts`.
 
 Files: `Tap19-new-password.mp4` (26.3 s, 12.4 MB), `Tap19-new-password-crf27.mp4` (5.4 MB, for the 10 MB upload tool), `Tap19-sheet.png` (2 s), `Tap19-sheet-0.5s.png`, thumbnails `thumb_A/B/C.png` + `thumbsheet.png` (source `film/thumbsheet.py`, `film/thumb.mjs`, `film/thumb.js`; set the cover by hand in Studio).
 Role: chain B from the top-channel synthesis (rule shown first, honest self-own "my ONLY password", same gag x3 growing, one peak ACCEPTED, flat literal punch, loop back to the padlock). Glance hook: giant padlock + a face, red X at 1.0 s. No brand or site name. Steve keeps the tie.
