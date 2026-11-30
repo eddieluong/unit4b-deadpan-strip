@@ -38,24 +38,24 @@
   },
   {
    "id": "s7",
-   "start": 15.315,
-   "end": 16.455,
+   "start": 16.015,
+   "end": 17.155,
    "speed": 1.0
   },
   {
    "id": "s9",
-   "start": 17.655,
-   "end": 19.577,
+   "start": 18.355,
+   "end": 20.277,
    "speed": 1.05
   },
   {
    "id": "s11",
-   "start": 20.777,
-   "end": 22.496,
+   "start": 21.477,
+   "end": 23.196,
    "speed": 0.95
   }
  ],
- "total": 25.3,
- "punch_start": 20.777,
- "punch_pct": 82.1
+ "total": 26.3,
+ "punch_start": 21.477,
+ "punch_pct": 81.7
 }

@@ -18,8 +18,8 @@ const chat = (t, hz = 10) => Math.floor(t * hz) % 2 === 0;
 const mouthT = (id, t, hz = 10, open = 'small') => talking(id, t) ? (chat(t, hz) ? open : 'line') : 'line';
 
 // ---------- key times ----------
-const T_ENTER = 1.5, T_NOTE = 4.4, T_ROUTER = 6.3, T_S4 = 8.0, T_X2 = 9.55, T_S5 = 10.99, T_X3 = 11.72, T_SHOVE = 12.15, T_S6 = 13.12, T_CAT = 14.3,
-  T_CRAWL = 15.3, T_FACE7 = 16.0, T_SLAMSHOT = 16.7, T_SLAM = 17.3, T_PEAK = 17.66, T_CONF = 19.6, T_PUNCH = 20.78, T_BTN = 22.5, T_THUNK = 24.2;
+const T_ENTER = 1.5, T_NOTE = 4.4, T_ROUTER = 6.3, T_S4 = 8.0, T_X2 = 9.4, T_S5 = 10.99, T_X3 = 11.55, T_SHOVE = 13.12, T_S6 = 13.12, T_CAT = 14.45,
+  T_CRAWL = 14.9, T_SLAMSHOT = 17.15, T_SLAM = 17.85, T_PEAK = 18.36, T_CONF = 19.9, T_PUNCH = 21.48, T_BTN = 23.2, T_THUNK = 24.4;   // slower pass: +0.7 s gap before s7, button stretched, shots >= 1.2 s
 
 // ---------- captions: kinetic words, stroked, y ~1500, CAPS stress word in yellow ----------
 const CAPS = {
@@ -79,12 +79,12 @@ function hookScreen(st) {
   };
 }
 // full-screen rule (box fills the screen), age = seconds since the slam
-function bigRule(lines, age, fs, xsize = 380) {
+function bigRule(lines, age, fs, xsize = 380, swell = 0) {
   return (x0, y0, w, h) => {
     glowBlob(x0 + w / 2, y0 + h / 2, 600, 'rgba(255,60,60,0.5)');
     padlock(x0 + 200, y0 + 250, 480, false, '#f0c14b');
-    const k = slam(age, 1.9);
-    ruleBox(x0 + w / 2 + 40, y0 + h / 2 + 10, (w - 90) * Math.min(k, 1.15), (h - 110) * Math.min(k, 1.15), lines, fs * Math.min(k, 1.15));
+    const k = slam(age, 1.9) * (1 + swell);
+    ruleBox(x0 + w / 2 + 40, y0 + h / 2 + 10, (w - 90) * Math.min(k, 1.15 + swell), (h - 110) * Math.min(k, 1.15 + swell), lines, fs * Math.min(k, 1.15 + swell));
     mark('x', x0 + 70, y0 + 70, xsize * 0.62 * k, -0.14, '#e5262b'); if (age < 0.5) burst(x0 + 70, y0 + 70, xsize * 0.4 * k, xsize * 0.5 * k, 12, '#ffd84a');
   };
 }
@@ -337,43 +337,33 @@ function defineShots() {
     [T_S5, t => {
       const chord = t < 11.2 ? 0 : t < 11.45 ? eo(seg(t, 11.2, 11.45)) : t < 11.55 ? 1 - seg(t, 11.45, 11.55) : 0, hit = t >= 11.5;
       const up = t < 11.2 ? eo(seg(t, T_S5, 11.2)) : 1 - eio(seg(t, 11.45, 11.55));   // hands rise like a pianist, then hammer down
-      const zF = lerp(1.22, 1.3, seg(t, T_S5, T_SHOVE)), handsY = lerp(1260, 780, Math.max(0, Math.min(1, up))), age = t - T_X3, big = t >= T_X3;
+      const zF = lerp(1.22, 1.32, seg(t, T_S5, T_SHOVE)), handsY = lerp(1260, 780, Math.max(0, Math.min(1, up))), age = t - T_X3, big = t >= T_X3;
       const [sx, sy] = shake(t, decay(t, T_X3, 24, 6));
       cam(zF, 540, hyH(zF), () => front(t, {
-        fill: big ? '#2a0d1c' : '#0f2347', screen: big ? bigRule(['TOO', 'SIMILAR'], age, 110, 460) : hookScreen({ t, red: false, xage: -1, dots: 1 }),
+        fill: big ? '#2a0d1c' : '#0f2347', screen: big ? bigRule(['TOO', 'SIMILAR'], age, 110, 460, 0.1 * seg(t, 12.6, 13.08)) : hookScreen({ t, red: false, xage: -1, dots: 1 }),
         fore: big ? { L: [[60, 1100], [135, 1385]], R: [[1020, 1100], [945, 1385]] } : { L: [[90, 1000 - 30 * up], [300, handsY]], R: [[990, 1000 - 30 * up], [760, handsY]] },
         keys: hit ? [[300, 1290, 0.9], [760, 1290, 0.9]] : null,
         pose: big ? { eyes: 'wide', brow: 'worried', mouth: 'O', look: 0.4, fx: ['sweat'] } : { eyes: 'dot', lid: 0.3, brow: 'angry', mouth: talking('s5', t) ? (chat(t, 10) ? 'small' : 'frown') : 'frown', look: 0.4 },
         tintFace: big ? FACE_RED : FACE_BLUE, spill: big ? SPILL_RED : SPILL_BLUE, flash: big && age < 0.15 ? 0.22 * (1 - age / 0.15) : 0,
       }), sx, sy);
     }],
-    // G · wide: the box bursts out of the screen and shoves his chair back
+    // G+H merged · wide: the TOO SIMILAR box bursts out of the screen and shoves his chair back, then he rolls back in squinting (wheels squeak); the cat opens one eye
     [T_SHOVE, t => {
-      const k = seg(t, T_SHOVE + 0.05, T_SHOVE + 0.55), age = t - T_SHOVE, push = eb(seg(t, T_SHOVE + 0.2, T_SHOVE + 0.65));
-      const [sx, sy] = shake(t, decay(t, T_SHOVE + 0.05, 16, 7));
-      cam(1.0, 540, 960, () => {
-        wide(t, { fill: '#2a0d1c', screen: wideScreen('red', t), x: 415 - 215 * push, chairRot: -0.16 * push, rot: -0.1 * push, up: 0.5 + 0.5 * push, imprint: false,
-          pose: { eyes: 'wide', brow: 'worried', mouth: 'O', tilt: -6 * push, fx: ['sweat'], look: 0.4 }, cat: { mode: t > T_SHOVE + 0.25 ? 'shock' : 'sleep', jump: 0 }, tintFace: null });
-        const bx = lerp(870, 640, eo(k)), by = lerp(1065, 1010, eo(k)), z = lerp(0.5, 3.0, eo(k));
-        if (k > 0) { ruleBox(bx, by, 300 * z, 200 * z, ['TOO', 'SIMILAR'], 52 * z, -0.1 * k); }
+      const push = eb(seg(t, T_SHOVE + 0.05, T_SHOVE + 0.5)), roll = eio(seg(t, 13.75, 14.6)), kb = eo(seg(t, T_SHOVE + 0.05, T_SHOVE + 0.6)) * (1 - eio(seg(t, 14.0, 14.55)));
+      const up = Math.max(0, (0.5 + 0.5 * push) * (1 - seg(t, 13.62, 13.85))), [sx, sy] = shake(t, decay(t, T_SHOVE + 0.05, 16, 7));
+      const z = kf(t, [[T_SHOVE, 1.0], [13.8, 1.0], [T_CRAWL, 1.2]], eio), fx = kf(t, [[T_SHOVE, 540], [13.8, 420], [T_CRAWL, 470]], eio);
+      cam(z, fx, hyW(z), () => {
+        wide(t, { fill: '#2a0d1c', screen: wideScreen('red', t), x: 415 - 215 * push + 215 * roll, chairRot: -0.16 * push * (1 - roll) + 0.02 * Math.sin(t * 20) * (roll > 0 && roll < 1 ? 1 : 0), rot: -0.1 * push * (1 - roll),
+          up, grip: up <= 0, gripK: roll, streak: Math.sin(roll * Math.PI),
+          pose: { eyes: t < 13.95 ? 'wide' : 'squint', brow: 'worried', mouth: talking('s6', t) ? (chat(t, 9) ? 'small' : 'strain') : 'line', tilt: -6 * push * (1 - roll) + 4 * roll, fx: t < 13.95 ? ['sweat'] : [], look: 0.5 },
+          cat: { mode: t > T_CAT ? 'eye' : (t > T_SHOVE + 0.25 && t < 13.9 ? 'shock' : 'sleep'), lid: 0.25, jump: 0 } });
+        const bx = lerp(870, 640, kb), by = lerp(1065, 1010, kb), zz = lerp(0.5, 3.0, kb);
+        if (kb > 0.01) ruleBox(bx, by, 300 * zz, 200 * zz, ['TOO', 'SIMILAR'], 52 * zz, -0.1 * kb);
       }, sx, sy);
     }],
-    // H · s6: he rolls back in, squinting; the wheels squeak
-    [T_S6, t => {
-      const k = eio(seg(t, T_S6 + 0.1, T_CAT - 0.1)), sq = 4 * Math.sin(t * 22) * (k > 0 && k < 1 ? 1 : 0);
-      const zH = kf(t, [[T_S6, 1.12], [T_CAT, 1.25]], lin); cam(zH, lerp(330, 470, k), hyW(zH), () => {
-        wide(t, { fill: '#2a0d1c', screen: wideScreen('red', t), x: 200 + 215 * k, dy: sq * 0.3, chairRot: 0.02 * Math.sin(t * 20) * (k < 1), up: 0.0, grip: true, gripK: k, streak: Math.sin(Math.min(1, k) * Math.PI),
-          pose: { eyes: 'squint', brow: 'worried', mouth: talking('s6', t) ? (chat(t, 9) ? 'small' : 'strain') : 'line', look: 0.5, tilt: 4 }, cat: { mode: 'sleep' } });
-      });
-    }],
-    // I · the cat opens one eye
-    [T_CAT, t => {
-      const open = t > 14.7; const jolt = decay(t, 14.7, 6, 10);
-      cam(kf(t, [[T_CAT, 1.7], [T_CRAWL, 1.9]], lin), 890, 700, () => { wall(830); shelfCat(t, { mode: open ? 'eye' : 'sleep', lid: 0.25 }); }, ...shake(t, jolt));
-    }],
-    // J · s7: the last rule crawls up the whole screen like film credits
+    // J+K merged · s7: the last rule crawls up the whole screen like film credits (slow), then holds on his flat face
     [T_CRAWL, t => {
-      const ep = eo(seg(t, T_CRAWL, 15.95));
+      const ep = eio(seg(t, T_CRAWL, 16.3));
       const items = [['at least 12 characters', 40], ['one capital letter', 40], ['one number', 40], ['one symbol', 40], ['nothing similar', 40], ['NO WORDS', 92], ['A HUMAN', 92], ['COULD', 92], ['REMEMBER', 92]];
       let acc = 0; const pos = items.map(([l, fs]) => { const y = acc; acc += fs > 60 ? 104 : 66; return y; });
       const scr = (x0, y0, w, h) => {
@@ -381,29 +371,22 @@ function defineShots() {
         const S1 = h / 2 + 196 + pos[5], S = ep * S1;
         items.forEach(([l, fs], i) => { const y = y0 + h + 40 + pos[i] - S; if (y < y0 - 60 || y > y0 + h + 60) return; if (fs > 60) text(l, x0 + w / 2, y, fs, i === 8 ? '#ffd84a' : '#ffffff'); else text(l, x0 + w / 2, y, fs, '#8fa3c8', 'Patrick Hand', 0, '400'); });
       };
-      const zJ = kf(t, [[T_CRAWL, 1.2], [T_FACE7, 1.28]], lin); cam(zJ, 540, hyH(zJ), () => front(t, { fill: '#0c1428', screen: scr, pose: { eyes: 'dot', lid: 0.3, brow: 'flat', mouth: 'line' }, tintFace: FACE_BLUE, spill: SPILL_BLUE }));
-    }],
-    // K · reaction beat: his flat face, held 0.6 s
-    [T_FACE7, t => {
-      const blink = t > 16.32 && t < 16.4;
-      cam(kf(t, [[T_FACE7, 1.15], [T_SLAMSHOT, 1.28]], lin), 540, 760, () => front(t, {
-        fill: '#0c1428', screen: (x0, y0, w, h) => { ctx.fillStyle = '#0c1428'; ctx.fillRect(x0, y0, w, h); text('NO WORDS A HUMAN', x0 + w / 2, y0 + h / 2 - 50, 62, '#fff'); text('COULD REMEMBER', x0 + w / 2, y0 + h / 2 + 40, 62, '#fff'); },
-        pose: { eyes: 'dot', lid: blink ? 0.95 : 0.4, brow: 'flat', mouth: talking('s7', t) ? 'small' : 'flat_down', look: t > 16.45 ? -0.3 : 0.2, headDy: 0.5 * Math.sin(t * 3) }, tintFace: FACE_BLUE, spill: SPILL_BLUE,
-      }));
+      const blink = t > 16.75 && t < 16.83, zJ = kf(t, [[T_CRAWL, 1.2], [T_SLAMSHOT, 1.3]], lin);
+      cam(zJ, 540, hyH(zJ), () => front(t, { fill: '#0c1428', screen: scr, pose: { eyes: 'dot', lid: blink ? 0.95 : 0.3, brow: 'flat', mouth: talking('s7', t) ? (chat(t, 9) ? 'small' : 'line') : 'flat_down', look: t > 16.6 ? -0.3 : 0.2, headDy: 0.5 * Math.sin(t * 3) }, tintFace: FACE_BLUE, spill: SPILL_BLUE }));
     }],
     // L · SIDE VIEW: forehead slam on the keyboard; thunk, keycaps pop, the cat jumps
     [T_SLAMSHOT, t => {
-      const back = eo(seg(t, T_SLAMSHOT + 0.15, 17.15)), down = t < T_SLAM - 0.1 ? 0 : eo(seg(t, T_SLAM - 0.1, T_SLAM)), q = t < 17.15 ? -0.2 * back : lerp(-0.2, 1, down);
+      const back = eo(seg(t, T_SLAMSHOT + 0.2, T_SLAM - 0.15)), down = t < T_SLAM - 0.1 ? 0 : eo(seg(t, T_SLAM - 0.1, T_SLAM)), q = t < T_SLAM - 0.1 ? -0.2 * back : lerp(-0.2, 1, down);
       const tau = t - T_SLAM, jump = tau > 0 ? 120 * Math.max(0, Math.sin(Math.min(1, tau / 0.5) * Math.PI)) : 0;
       const [sx, sy] = shake(t, decay(t, T_SLAM, 20, 8));
-      cam(1.0, 540, 1090, () => sideView(t, { q, shut: t > 17.0 ? 1 : 0, lid: 0.4, strain: t > 17.0, imp: t >= T_SLAM + 0.05, pop: tau >= 0 ? tau : null, caps: 4, hx: 0,
+      cam(1.0, 540, 1090, () => sideView(t, { q, shut: t > T_SLAM - 0.35 ? 1 : 0, lid: 0.4, strain: t > T_SLAM - 0.35, imp: t >= T_SLAM + 0.05, pop: tau >= 0 ? tau : null, caps: 4, hx: 0,
         bg: () => { ctx.save(); ctx.translate(230, 130); ctx.scale(0.75, 0.75); shelfCat(t, { mode: tau > 0 ? 'jump' : 'sleep', jump: jump / 0.75 }); ctx.restore(); } }), sx, sy);
     }],
     // M · s9 PEAK: green check, the padlock opens, arms up, the chair spins once, key-grid imprint; then push in on his face
     [T_PEAK, t => {
-      const age = t - T_PEAK, upk = eo(seg(t, T_PEAK, T_PEAK + 0.2)), spin = seg(t, 17.85, 18.5), sxk = spin > 0 && spin < 1 ? Math.cos(spin * Math.PI * 2) : 1;
+      const age = t - T_PEAK, upk = eo(seg(t, T_PEAK, T_PEAK + 0.2)), spin = seg(t, T_PEAK + 0.19, T_PEAK + 0.84), sxk = spin > 0 && spin < 1 ? Math.cos(spin * Math.PI * 2) : 1;
       const hop = 24 * Math.max(0, Math.sin(seg(t, T_PEAK, T_PEAK + 0.45) * Math.PI)), tilt = 6 * Math.sin(t * 8);
-      const z = kf(t, [[T_PEAK, 1.0], [18.35, 1.0], [T_CONF, 1.4]], eio), fy = kf(t, [[18.35, 960], [T_CONF, 800]], eio), fx = kf(t, [[18.35, 540], [T_CONF, 470]], eio);
+      const z = kf(t, [[T_PEAK, 1.0], [T_PEAK + 0.69, 1.0], [T_CONF, 1.4]], eio), fy = kf(t, [[T_PEAK + 0.69, 960], [T_CONF, 800]], eio), fx = kf(t, [[T_PEAK + 0.69, 540], [T_CONF, 470]], eio);
       const [sx, sy] = shake(t, decay(t, T_PEAK, 12, 8));
       cam(z, fx, fy, () => wide(t, {
         fill: '#0b2a18', screen: wideScreen('green', t, age), x: 415, dy: -hop, up: upk, imprint: true, rim: true, sx: sxk, chairRot: -0.14 * Math.sin(spin * Math.PI),
@@ -413,7 +396,7 @@ function defineShots() {
     }],
     // N · s10 (silence): CONFIRM PASSWORD; push in on his face while the smile drains
     [T_CONF, t => {
-      const a = t - T_CONF, z = kf(t, [[T_CONF, 1.0], [T_PUNCH, 1.3]], lin);
+      const a = (t - T_CONF) * 0.8, z = kf(t, [[T_CONF, 1.0], [T_PUNCH, 1.3]], lin);
       const m = a < 0.25 ? 'grin' : a < 0.5 ? 'smile' : a < 0.8 ? 'smirk' : a < 1.0 ? 'flat_down' : 'line';
       const e = a < 0.4 ? 'happy' : a < 0.8 ? 'dot' : 'dot', lid = a < 0.4 ? 0 : a < 0.8 ? 0.1 : 0.35;
       const up = 1 - eio(seg(t, T_CONF, T_CONF + 0.4));
@@ -427,7 +410,7 @@ function defineShots() {
     }],
     // O · s11 PUNCH: flat close-up to camera, imprint on the forehead, blink, hold
     [T_PUNCH, t => {
-      const blink = (t > 21.55 && t < 21.63) || (t > 22.15 && t < 22.22);
+      const blink = (t > T_PUNCH + 0.77 && t < T_PUNCH + 0.85) || (t > T_PUNCH + 1.37 && t < T_PUNCH + 1.44);
       const zO = kf(t, [[T_PUNCH, 1.0], [T_BTN, 1.08]], lin); cam(zO, 540, hyC(zO), () => front(t, {
         layout: 'close', imprint: true, fill: '#101a2c', screen: confirmScreen(t),
         pose: { eyes: 'dot', lid: blink ? 0.95 : 0.35, brow: 'flat', mouth: talking('s11', t) ? (chat(t, 8) ? 'small' : 'line') : 'line', look: 0, headDy: 0.4 * Math.sin(t * 2.5) },
@@ -437,13 +420,13 @@ function defineShots() {
     }],
     // P · BUTTON (same side view): he looks down, lines up, slowly lowers his forehead on the keys; the red X pops; then a hard cut to frame 1
     [T_BTN, t => {
-      const look = eio(seg(t, T_BTN + 0.3, T_BTN + 0.8)), q = t < 23.0 ? 0.12 * look : lerp(0.12, 1, eio(seg(t, 23.0, T_THUNK))), tau = t - T_THUNK;
+      const look = eio(seg(t, T_BTN + 0.3, T_BTN + 0.8)), q = t < T_THUNK - 0.9 ? 0.12 * look : lerp(0.12, 1, eio(seg(t, T_THUNK - 0.9, T_THUNK))), tau = t - T_THUNK;
       const [sx, sy] = shake(t, decay(t, T_THUNK, 18, 8));
       cam(kf(t, [[T_BTN, 1.0], [T_THUNK, 1.04]], lin), 540, 1090, () => sideView(t, { q, tiltDeg: 45 * q + 10 * look * (1 - q), shut: q > 0.75 ? 1 : 0, lid: 0.5, strain: q > 0.75, imp: true, red: tau >= 0.1, pop: tau >= 0 ? tau : null, caps: 2, badge: tau >= 0.1 ? tau - 0.1 : null,
         bg: () => { ctx.save(); ctx.translate(230, 130); ctx.scale(0.75, 0.75); shelfCat(t, { mode: 'sleep' }); ctx.restore(); } }), sx, sy);
     }],
     // Q · the last 0.3 s is the frame-1 composition (padlock + face) so the loop cuts back on motion
-    [25.0, t => { SHOTS[0][1](0.0); }],
+    [DUR - 0.3, t => { SHOTS[0][1](0.0); }],
   );
 }
 
@@ -459,7 +442,7 @@ function render(t) {
   panel(ctx, 6, 6, W - 12, H - 12, 5, null, boilFrame(t));
   const cap = captions(t); window.__texts = cap ? [cap] : [];
 }
-window.render = render; window.TEXTS = t => { render(t); return window.__texts; };
+window.SHOTSTARTS = null; window.render = render; window.TEXTS = t => { render(t); return window.__texts; };
 (async () => {
   for (const [fam, file, weight] of [['Patrick Hand', 'fonts/patrick-hand-latin-400-normal.woff2', '400'], ['Fredoka', 'fonts/fredoka-latin-600-normal.woff2', '600']]) {
     const f = new FontFace(fam, `url(${file})`, { weight }); await f.load(); document.fonts.add(f);
@@ -468,5 +451,5 @@ window.render = render; window.TEXTS = t => { render(t); return window.__texts; 
   LN = Object.fromEntries(TL.lines.map(l => [l.id, l]));
   window.DUR = DUR = TL.total;
   for (const id of Object.keys(CAPS)) CHUNKS[id] = chunks(id);
-  defineShots(); render(0); window.READY = true;
+  defineShots(); window.SHOTSTARTS = SHOTS.map(s => s[0]); render(0); window.READY = true;
 })();
