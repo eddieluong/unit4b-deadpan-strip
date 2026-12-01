@@ -1,4 +1,6 @@
-# Plan: Tập 20–22, the next 3 Shorts (Opus, 2026-12-01; waiting for the owner's OK)
+# Plan: Tập 20–22, the next 3 Shorts (Opus, 2026-12-01; owner OK)
+
+**Owner OK (2026-12-01):** "OK duyệt cả 4, mở phiên mới làm bước 1": slate as is (wave / sneeze / forgot why), batched gates, voice folded into gate 3, start step 0–1 in a new Opus session.
 
 **Folders:** `episodes/29-next`, `30-next`, `31-next`. **BANK rows:** 29–31.
 **Cadence:** one Short per day, as now. Tập 19 went public on 30/11, so the earliest dates are 02/12, 03/12 and 04/12.
