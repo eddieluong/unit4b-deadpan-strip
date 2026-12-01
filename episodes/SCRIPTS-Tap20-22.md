@@ -1,11 +1,11 @@
 # Gate 1: script tables Tập 20–22 (Opus, 2026-12-01)
 
 **Owner OK on the slate (2026-12-01):** "OK duyệt slate, viết bảng kịch bản đi": wave (C) · sneeze with a stake in frame 1 (A) · phone falls on your face (A; replaces "forgot why", which goes back to reserve).
-**Gate 1:** waiting for the owner's OK on all 3 tables in one message.
+**Gate 1: owner OK (2026-12-01):** "OK cả 3, Tập 20 giữ trong nhà, góc trên OK". Tập 20 moves indoors (building lobby, the taxi becomes the elevator); Tập 22 overhead angle OK.
 
 **Self-review (Opus, before the owner saw it), fixed in place:**
 1. Tập 20 frame 1 only became a conflict at 1.0 s (a happy wave at 0.2 s). Now the stranger runs at him with open arms and the woman behind him opens hers: the question reads at 0.2 s.
-2. Tập 20 cover-up 2 had both arms up; a taxi stops for ONE raised arm. Now: stretch, then "the OTHER side", one arm high. This also escalates the same gag ×2.
+2. Tập 20 cover-up 2 had both arms up; the taxi (now the elevator) reacts to ONE raised arm. Now: stretch, then "the OTHER side", one arm high. This also escalates the same gag ×2.
 3. Tập 21 reversal wasn't caused by the plan (he just relaxed). Now the lamp he shoved away swings back on its spring arm, mid-sip, so the trick works at the worst moment (chain A).
 4. Tập 22: Snuggles flipping score cards broke "animals act like animals" (PREPRODUCTION #18). Now there's a score graphic on screen and the cat only flicks his tail. The lamp is planted in frame 1. "Plan B" line added.
 5. Tập 20 and 22 were ~23–24 s, under the 25–30 s rule. One escalation beat was added to each (rows 6b and 5b), not padding.
@@ -32,38 +32,38 @@ Folders: `episodes/29-next` (20), `30-next` (21), `31-next` (22). BANK rows 29�
 **YouTube title:** same + ` #shorts`.
 
 **Frame 1 (conflict, 0.2 s):**
-- Steve on the sidewalk, mid-wave, with a big grin. His hand is huge in the foreground (≥ 30 %).
+- Steve in the lobby, mid-wave, with a big grin. His hand is huge in the foreground (≥ 30 %).
 - A stranger runs straight at him with open arms. Over Steve's shoulder, a woman behind him opens her arms too.
 - The conflict reads at 0.2 s: who is that hug for?
 - At 0.9 s the stranger runs **past** Steve and hugs the woman. Steve's hand stays up.
 
-**Set:** the sidewalk in front of the building, with the 4B window above (new set, see question 2).
+**Set (owner: indoors):** the building lobby: front door, mailboxes, an elevator with sliding doors. The stranger comes in through the front door; the woman waits by the elevator.
 
 **Mechanism (chain C):**
 1. The slip is the early peak (the hug).
 2. The self-own comes right away.
 3. Cover-up 1: the hand becomes a hair fix.
 4. Cover-up 2, bigger: a stretch, then the other side, one arm high.
-5. The world takes the cover-up literally: a taxi stops for the raised arm.
-6. He gets in rather than admit it.
+5. The world takes the cover-up literally: a neighbour in the closing elevator sees the raised arm and holds the door for him.
+6. He gets in rather than admit it, and rides to the roof.
 
 | # | Speaker | VO / in-scene | Line | Emotion | Int. | Stress | Pause | Picture | Motion (reason) |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Steve | in-scene | HEY! | delighted | 4 | hey | 0.2 | Frame 1: Steve mid-wave on the sidewalk, giant hand in the foreground; a stranger running at him with open arms; behind Steve a woman opens her arms too | one big wave swing; at 0.9 s the stranger sprints past Steve and hugs the woman (early peak) |
+| 1 | Steve | in-scene | HEY! | delighted | 4 | hey | 0.2 | Frame 1: Steve mid-wave in the lobby, giant hand in the foreground; a stranger running at him with open arms; behind Steve a woman opens her arms too | one big wave swing; at 0.9 s the stranger sprints past Steve and hugs the woman (early peak) |
 | 2 | — | silent | — | frozen | 2 | — | 0.6 | close-up: Steve's grin stuck, his hand still up, the hugging couple blurred behind him | the grin twitches; a sweat drop slides (Kuleshov beat; the face carries it) |
 | 3 | Steve | in-scene, muttered | I do this EVERY week. | quiet shame (self-own) | 2 | every | 0.4 | same close-up, his eyes slide sideways to the camera | eyes to camera; the hand drops 2 cm, then he catches it (micro-gag) |
-| 4 | Snuggles | VO | Two options. Die here. Or commit. | dry noir | 2 | commit | 0.5 | cutaway: Snuggles in the 4B window above, watching like a sniper behind the curtain | the curtain opens one slit; a slow push-in on the cat's eyes |
+| 4 | Snuggles | VO | Two options. Die here. Or commit. | dry noir | 2 | commit | 0.5 | cutaway: Snuggles on top of the mailboxes, crouched like a sniper, watching | a slow push-in on the cat's narrowed eyes; one ear turns (micro-gag) |
 | 5 | Steve | in-scene | Hair's fine. GREAT hair. | fake casual | 2 | great | 0.3 | medium shot: the wave turns into running his hand over his hair; the couple is now looking at him | the hand slides into the hair; a cowlick springs back up (cover-up 1) |
 | 6 | Steve | in-scene | Big STRETCH day. | forced cheer | 2 | stretch | 0.3 | wide shot: a fake side stretch, the left arm over his head; the couple watches | the stretch; his knees creak (cover-up 2) |
-| 6b | Steve | in-scene | And… the OTHER side. | committed | 3 | other | 0.3 | wide shot: the right arm shoots straight up, on tiptoe, one leg lifts; the couple steps back | the arm rises in two jerks, higher each time (same cover-up, bigger; the one-arm-up pose is a taxi hail) |
-| 7 | — | silent | — | — | 3 | — | 0.3 | a yellow taxi screeches in and stops right at his raised arm; the TAXI light pings on | the screech, a squash-and-stretch stop, the back door swings open (the world takes it literally) |
-| 8 | — | silent | — | trapped | 1 | — | 0.8 | close-up: Steve, arm still up, looks at the taxi, then at the couple, then back | two eye darts, then a hold (silence before the punch) |
-| 9 | Steve | in-scene | …Airport, I guess. | flat (PUNCH) | 1 | airport | 0.7 | Steve lowers his arm, straightens his tie, climbs into the taxi | the tie straighten; he ducks into the car; the door shuts |
-| 10 | — | silent | — | — | 1 | — | — | button (≤ 3 s): inside the taxi, the driver waves at someone outside, and Steve waves too, by reflex | his hand comes up; he sees it; hard cut on the wave to frame 1 (loop) |
+| 6b | Steve | in-scene | And… the OTHER side. | committed | 3 | other | 0.3 | wide shot: the right arm shoots straight up, on tiptoe, one leg lifts; the couple steps back | the arm rises in two jerks, higher each time (same cover-up, bigger; one arm up = "hold the door!") |
+| 7 | — | silent | — | — | 3 | — | 0.3 | the elevator doors behind him are closing; a neighbour inside sees the raised arm and slaps the button; DING, the doors slide back open | the ding; the doors reopen; the neighbour waves him in, helpful (the world takes it literally) |
+| 8 | — | silent | — | trapped | 1 | — | 0.8 | close-up: Steve, arm still up, looks at the open elevator, then at the couple, then back | two eye darts, then a hold (silence before the punch) |
+| 9 | Steve | in-scene | …Roof, I guess. | flat (PUNCH) | 1 | roof | 0.7 | Steve lowers his arm, straightens his tie, steps into the elevator; the floor display reads 4 → R | the tie straighten; he steps in; the doors close on his flat face |
+| 10 | — | silent | — | — | 1 | — | — | button (≤ 3 s): inside the elevator, the neighbour waves at someone in the lobby as the doors close, and Steve waves too, by reflex | his hand comes up; he sees it; hard cut on the wave to frame 1 (loop) |
 
 - **Muttered lines (6):** rows 1, 3, 5, 6, 6b and 9. Snuggles VO: row 4.
 - **Est.:** ~22 words, ~25–27 s. Punch (row 9) at ~21.5 s, about 81 %.
-- **Laugh beats:** 0.9 s hug · 3.5 s "EVERY week" · 6 s sniper cat · 9 s hair cowlick · 12 s knee creak · 14 s "OTHER side" tiptoe · 16 s taxi screech · 21.5 s punch · 24 s reflex wave. The biggest gap is ~5 s.
+- **Laugh beats:** 0.9 s hug · 3.5 s "EVERY week" · 6 s sniper cat · 9 s hair cowlick · 12 s knee creak · 14 s "OTHER side" tiptoe · 16 s elevator DING · 21.5 s punch · 24 s reflex wave. The biggest gap is ~5 s.
 
 **Arc** (the early peak is the slip, chain C; tension climbs again through the cover-ups):
 ```
@@ -186,7 +186,7 @@ Int 4 |                           6
 | Self-own in the first ~5 s | "EVERY week" (3.5 s) | "since BREAKFAST" (5 s) | "One more VIDEO" (0 s) |
 | Same gag ×2 bigger | cover-ups: hair → stretch | almost-sneeze ×2, lamp ×2 | drop ×2 |
 | One peak (int 4) | the hug slip (early) | the sneeze | "ENGINEERING" |
-| Flat literal punch at 70–85 % | "…Airport, I guess." ~80 % | "…Bless me." ~81 % | "…Worth it." ~80 % |
+| Flat literal punch at 70–85 % | "…Roof, I guess." ~81 % | "…Bless me." ~81 % | "…Worth it." ~80 % |
 | Rule shown before use | — | the light trick is said in row 6 | — |
 | Plant → payoff | — | the lamp (row 6) bites back (row 8) | the headboard lamp (frame 1) → Plan B |
 | 25–30 s | ~25–27 s | ~27–28 s | ~25–26 s |
@@ -209,7 +209,5 @@ Not applied (repo rules win): a spoken question hook, "wait for the end", and a 
 - 21: "Worst place you've sneezed?"
 - 22: "What's your gravity score?"
 
-## Questions for the owner (one message)
-1. All 3 tables OK, or notes per row?
-2. Tập 20 needs a **new outdoor set** (sidewalk + taxi + the 4B window). OK, or keep it indoors (a building lobby, where the "taxi" becomes an elevator that opens for his raised arm)?
-3. Tập 22 uses a **new overhead bed angle**. OK?
+## Owner answers (2026-12-01)
+1. All 3 tables OK. 2. Tập 20 indoors (lobby + elevator). 3. Tập 22 overhead angle OK.
