@@ -238,3 +238,24 @@ Source: Studio → Analytics, read by a Sonnet agent; conclusions by Opus. **Cor
 - **Lesson 2, the ending:** Tập 11 has a smooth curve with no cliff, but the loop got no rewatch bump and people leave in the last ~2 s. Keep buttons ≤ 3 s and cut on motion, not on a hold (applied to Tập 14–16 scripts).
 - **Lesson 3, slot:** both went public ~16:00 VN, not 07–08. The posting time isn't fixed in practice, so note the exact time for every Short. For Tập 14–16 we use 07–08 VN.
 - Shares not collected (Studio Advanced mode errored).
+
+## Post-mortem Tập 13–19 (read 2026-12-01 ~11:10 VN) — glance-hook verdict + first read of Tập 19
+Source: Studio + IG grid, read by a Sonnet agent (full table: `channel/tmp/stats-Tap13-19.md`); frame-1 sheet checked by Opus. Channel: 17 subs; IG 1 follower.
+| | 13 Shower | 14 Elevator | 15 Jar | 16 Lights | 17 Mosquito | 18 Screw | 19 Password |
+|---|---|---|---|---|---|---|---|
+| Public (VN, chart start) | 19/11 15:44 | 20/11 13:44 | 25/11 14:11 | 27/11 **23:34** | 29/11 22:58 | 26/11 11:16 | 30/11 10:36 |
+| Views (age) | 3,030 (12 d) | 2,350 (11 d) | 1,317 (6 d) | **376** (3.5 d) | 1,241 (2.5 d) | 1,105 (5 d) | 854 (1 d; 1,146 in window) |
+| Stayed | 46.1 % | 34.4 % | 33.6 % | 32.0 % | 46.4 % | **20.9 %** | **54.8 %** |
+| % viewed / AVD | 70 % / 0:20 | 90 % / 0:24 | **97 %** / 0:25 | 66 % / 0:17 | 68 % / 0:19 | **43 %** / 0:12 | 72 % / 0:19 |
+| Likes / subs | 20 / +2 | 6 / +2 | 11 / +1 | 2 / 0 | 12 / +1 | 8 / +1 | 9 / 0 |
+| Top geo | VN 33, US 15 | VN 41, US 8 | **VN 76** | **VN 60** | **US 30** | ID 19, VN 17 | VN 31, PH 16, US 13 |
+| IG views | 2,274 | 2,266 | 1,810 | 1,364 | 1,527 | 1,494 | 1,519 |
+Comments 0 on all seven; shares 1 (Tập 15). Every Short gets one feed test of ~1.1–1.3K in 48 h, then dies (last-48 h views 2–16). Tập 18 went public 26/11, before its 29/11 slot.
+
+Frame 1 (0.2 s) of each: 13 a giant ICE/FIRE dial + half-blue/half-red Steve · 14 a lift panel "12" + sweating Steve · 15 a red-faced Steve on a jar · 16 a ball of tangled lights · 17 a giant mosquito over Steve in bed · 18 one big screw, Steve unsure · 19 a padlock on a laptop + "Same as ALWAYS."
+
+- **Lesson 1, glance-hook verdict (13–18): a big symbol is necessary, not enough.** All six passed the 0.2 s glance test, yet stayed ran 21–46 %. The two that held (13 dial 46 %, 17 mosquito 46 %) show **a conflict in the frame**: two extremes or an attacker vs Steve. The four that lost show **an object alone** (lift panel, jar, lights, screw); the worst (18, 21 %) is the one whose object doesn't say the problem without the title (why is a screw bad?). Rule change → QA.md glance test: frame 1 shows the problem as a conflict (thing vs Steve, or two extremes), not just the object.
+- **Lesson 2, Tập 19 (chain B + early self-own): best stayed so far (54.8 %) at ~1 day.** Frame 1 pairs the conflict (padlock vs Steve) with a self-own caption ("Same as ALWAYS."). One data point and still in its first window; re-read at 7 d. Keep chain B and the self-own rule; test the self-own in the frame-1 caption again on Tập 20–22.
+- **Lesson 3, stayed ≠ held:** 14 and 15 lost the swipe (34 %) but those who stayed watched 90–97 %. The bodies work; the losses are in the first second. Fix the hook, don't rewrite the middle.
+- **Lesson 4, slot (weak):** 16 went out at 23:34 and got 376 views (VN 60 %); 17 at 22:58 got 1,241 with US 30 %. Not a clean read (16's object-only frame too). Until tested: no public time after 22:00 VN; note the exact time.
+- **No change:** comments 0, subs +0–2 per Short: nothing asks for a reply yet. Not tested here; a candidate for Tập 21–22 (ending line that invites "me too").

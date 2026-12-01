@@ -61,3 +61,12 @@ Voice and render are no longer separate gates (a change from Tập 19). This onl
 2. Batch the 3 Shorts through the gates together (above), or one Short at a time like Tập 19?
 3. Keep a separate voice gate, or fold it into the final gate 3?
 4. Start in a NEW Opus session from step 0 (recommended: this session's context is full)?
+
+## Step 1–2 result (Opus, 2026-12-01) — waiting for owner OK
+Post-mortem in `channel/PERFORMANCE.md` (Tập 13–19). New QA rule: frame 1 shows the problem as a **conflict** (thing vs Steve, or two extremes), not the object alone. Slate checked against it:
+| Tập | Idea | Frame 1 now | Conflict? | Proposal |
+|---|---|---|---|---|
+| 20 | wrong wave (C) | Steve mid-wave, stranger behind | yes (Steve vs stranger) | **keep** |
+| 21 | stuck sneeze (A) | Steve's face, "AH—" | no (face alone, like the jar 34 %) | **keep the idea, change frame 1:** the sneeze aimed at a stake (open laptop on a video call / a birthday cake) |
+| 22 | forgot why (D) | doorway + empty bubble | no (like the lone screw 21 %) | **swap for reserve #6 "phone falls on your face" (33)**: phone over Steve's face in bed = conflict in 0.2 s; chain A. "Forgot why" goes back to reserve |
+Frame-1 captions: try a self-own line on all 3 (Tập 19 pattern).
