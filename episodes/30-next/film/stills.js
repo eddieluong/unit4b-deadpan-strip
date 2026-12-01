@@ -31,18 +31,35 @@ function deskLamp(bx, by, hx, hy, glare) {
   if (glare) { for (let i = 0; i < 9; i++) { const a = 2.6 + i * 0.22; spen(0.1, 200 + i, 6).line([[hx + Math.cos(a) * 110, hy + 60 + Math.sin(a) * 110], [hx + Math.cos(a) * 250, hy + 60 + Math.sin(a) * 250]], 8, 'rgba(255,240,150,0.9)'); } glow(hx - 120, hy + 140, 380, '255,240,170', 0.45); }
 }
 
+
+const NOW_ = () => window.T_NOW ?? 0.1;
+const PRESNEEZE_TILT = 18;
+// pre-sneeze overlay: flared nose that follows the head tilt, tension lines, brows pulled together high
+function presneezeFace(X, Y, s, hcY, tiltDeg, k = 1) {
+  // subtle pre-sneeze only (no pink nose): two small ink nostril marks + flare ticks + scrunch lines + tension rays
+  if (k <= 0.7) return;
+  const a = tiltDeg * Math.PI / 180, px = X, py = Y - 64 * s, rot = (dx, dy) => [px + dx * Math.cos(a) - dy * Math.sin(a), py + dx * Math.sin(a) + dy * Math.cos(a)];
+  const [nx, ny] = rot(45, hcY + 78 - py);
+  ctx.save(); ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  for (const sx of [-1, 1]) { const [fx, fy] = rot(45 + sx * 17, hcY + 96 - py); ctx.beginPath(); ctx.ellipse(fx, fy, 7, 11, a, 0, 7); ctx.fill();
+    const [gx, gy] = rot(45 + sx * 34, hcY + 90 - py); ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + sx * 16, gy - 12); ctx.stroke(); }
+  ctx.restore();
+  const sp = spen(NOW_(), 77, 6);
+  for (const [dx, dy, l] of [[-40, -70, 40], [0, -88, 44], [40, -70, 40]]) { const [x0, y0] = rot(45 + dx, hcY + 78 + dy - py), [x1, y1] = rot(45 + dx * 1.5, hcY + 78 + dy - l - py); sp.line([[x0, y0], [x1, y1]], 7, INK); }
+  for (let i = 0; i < 4; i++) { const ang = -2.3 + i * 0.35 + a, r0 = 120, r1 = 175; spen(NOW_(), 120 + i, 6).line([[nx + Math.cos(ang) * r0, ny + Math.sin(ang) * r0], [nx + Math.cos(ang) * r1, ny + Math.sin(ang) * r1]], 8, 'rgba(229,38,43,0.8)'); }
+}
 function still1() {
   room();
   deskLamp(1000, 1220, 960, 900, false);
-  const s = 22, hcY = 760, X = 340, Y = hcY + 80 * s;
+  const s = 22, hcY = 760, X = 340, Y = hcY + 80 * s, TILT = PRESNEEZE_TILT;
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1470); ctx.clip();
-  steve(X, Y, s, { eyes: 'closed', brow: 'worried', mouth: 'O', look: 0, tilt: -0.22, legPts: [], fx: [] }, 0, 0, false);
-  armTube([[X - 8 * s, Y - 60 * s], [130, 1380], [220, 1440]], 60, MUSTARD, 33);
+  steve(X, Y, s, { eyes: 'squint', brow: 'raised', mouth: 'small', look: 0, tilt: TILT, legPts: [], fx: [] }, 0, 0, false);
+  armTube([[X - 8 * s, Y - 60 * s], [105, 1330], [215, 1175]], 60, MUSTARD, 33);
+  hand(222, 1150, 46, 0, SK, 71);
   ctx.restore();
-  nose(X + 70, hcY + 70, 78);
+  presneezeFace(X, Y, s, hcY, TILT, 1);
   speed(120, 600, 60, 3, 'rgba(42,34,48,0.5)', 55, 8);
   laptop(480, 1000, 430, 280, '#10141c', (x, y, w, h) => faces6(x, y, w, h), { baseH: 60 });
-  spen(0.1, 55, 8).line([[X + 130, hcY + 150], [640, 1010]], 6, 'rgba(255,90,70,0.6)');   // nose aimed at the laptop
   title(TITLE);
   capText(['Ah… AH—'], ['AH']);
 }
@@ -56,7 +73,6 @@ function still2() {
   armTube([[X - 8 * s, Y - 60 * s], [200, 1170], [120, 1060]], 50, MUSTARD, 33);
   armTube([[X + 8 * s, Y - 60 * s], [800, 1180], [880, 1010]], 50, MUSTARD, 34);
   ctx.restore();
-  nose(X + 30, hcY + 40, 62);
   burst(X, hcY + 70, 280, 350, 12, 'rgba(255,216,74,0.85)');
   // mug flying down-left toward the laptop, liquid arc trailing
   ctx.save(); ctx.strokeStyle = '#6b4328'; ctx.lineCap = 'round'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(300, 990); ctx.quadraticCurveTo(420, 860, 330, 780); ctx.stroke(); ctx.restore();
