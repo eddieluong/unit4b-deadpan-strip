@@ -70,3 +70,9 @@ Post-mortem in `channel/PERFORMANCE.md` (Tập 13–19). New QA rule: frame 1 sh
 | 21 | stuck sneeze (A) | Steve's face, "AH—" | no (face alone, like the jar 34 %) | **keep the idea, change frame 1:** the sneeze aimed at a stake (open laptop on a video call / a birthday cake) |
 | 22 | forgot why (D) | doorway + empty bubble | no (like the lone screw 21 %) | **swap for reserve #6 "phone falls on your face" (33)**: phone over Steve's face in bed = conflict in 0.2 s; chain A. "Forgot why" goes back to reserve |
 Frame-1 captions: try a self-own line on all 3 (Tập 19 pattern).
+
+## Gate 3 (owner OK 2026-12-01): "OK cả 3, dùng thumbnail như đề xuất"
+- Final videos: episodes/29-next/release/Tap20-wrong-wave.mp4, 30-next/release/Tap21-sneeze-call.mp4, 31-next/release/Tap22-phone-face.mp4 (crf27 copies for IG).
+- Thumbnails: Tập 20 A "WRONG WAVE", Tập 21 A "AH… AH—", Tập 22 B "GRAVITY WINS".
+- Titles and descriptions: each release/metadata.md (recommended title).
+- Next (step 9, new Sonnet session): YT drafts + IG scheduled; Tập 20 03/12, Tập 21 04/12, Tập 22 05/12; public before 22:00 VN; auto-dub OFF; pin the comment from metadata.md. Then 48 h / 7 d post-mortem.
