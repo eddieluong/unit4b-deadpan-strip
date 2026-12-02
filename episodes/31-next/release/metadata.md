@@ -40,3 +40,5 @@ POV: your phone falls on your face in bed. 📱 One more video. Gravity 43, Stev
 ## Skill check (criteria applied by hand, as for Tập 19: `youtube-seo-thumbnail`, `youtube-titles-thumbnails`, `youtube-seo-optimize`)
 Recommended: thumbnail B. Smug face + the phone as a swinging bag reads as a conflict at a glance; A is the fallback if the owner wants the literal hook frame.
 Suggestions NOT applied (repo rules win): 70-char titles and 5 variants, long entity descriptions, chapters, links, translated metadata, end screens, Test & Compare, exactly 3 hashtags (house pattern 5), open-mouth shock face and arrows. Conflicts: none with QA.md. Not yet QA-rerun here; video QA was done at render.
+
+**Uploaded as draft (2026-12-02, 08:10 VN):** https://youtube.com/shorts/or2OAPViLAs — title/desc/tags/playlist/lang/category set; kids + altered + thumbnail (B: episodes/31-next/release/thumb_B.png) + schedule left to owner.

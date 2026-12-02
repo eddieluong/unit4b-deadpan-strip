@@ -40,3 +40,5 @@ POV: you waved back. It wasn't for you. 👋 Then you pretend to stretch. Then t
 ## Skill check (criteria applied by hand, as for Tập 19: `youtube-seo-thumbnail`, `youtube-titles-thumbnails`, `youtube-seo-optimize`)
 Recommended: thumbnail A. Hook frame already carries the conflict (someone running at him) and the self-own title lives in the burned-in line, so A only needs 2 words.
 Suggestions NOT applied (repo rules win): 70-char titles and 5 variants, long entity descriptions, chapters, links, translated metadata, end screens, Test & Compare, exactly 3 hashtags (house pattern 5), open-mouth shock face and arrows. Conflicts: none with QA.md. Not yet QA-rerun here; video QA was done at render.
+
+**Uploaded as draft (2026-12-02, 08:10 VN):** https://youtube.com/shorts/Jxl3UxVMFJI — title/desc/tags/playlist/lang/category set; kids + altered + thumbnail (A: episodes/29-next/release/thumb_A.png) + schedule left to owner.
