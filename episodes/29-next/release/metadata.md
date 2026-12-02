@@ -42,3 +42,4 @@ Recommended: thumbnail A. Hook frame already carries the conflict (someone runni
 Suggestions NOT applied (repo rules win): 70-char titles and 5 variants, long entity descriptions, chapters, links, translated metadata, end screens, Test & Compare, exactly 3 hashtags (house pattern 5), open-mouth shock face and arrows. Conflicts: none with QA.md. Not yet QA-rerun here; video QA was done at render.
 
 **Uploaded as draft (2026-12-02, 08:10 VN):** https://youtube.com/shorts/Jxl3UxVMFJI — title/desc/tags/playlist/lang/category set; kids + altered + thumbnail (A: episodes/29-next/release/thumb_A.png) + schedule left to owner.
+**Published (2026-12-02, ~08:25 VN): Public.** Not made for kids; paid promotion No; AI use No. Custom thumbnail blocked: Studio asks to verify the channel phone number first (owner step), so the cover is the auto frame for now.

@@ -42,3 +42,4 @@ Recommended: thumbnail B. Smug face + the phone as a swinging bag reads as a con
 Suggestions NOT applied (repo rules win): 70-char titles and 5 variants, long entity descriptions, chapters, links, translated metadata, end screens, Test & Compare, exactly 3 hashtags (house pattern 5), open-mouth shock face and arrows. Conflicts: none with QA.md. Not yet QA-rerun here; video QA was done at render.
 
 **Uploaded as draft (2026-12-02, 08:10 VN):** https://youtube.com/shorts/or2OAPViLAs — title/desc/tags/playlist/lang/category set; kids + altered + thumbnail (B: episodes/31-next/release/thumb_B.png) + schedule left to owner.
+**Scheduled: public 2026-12-04 08:00 VN (GMT+7).** Not made for kids; paid promotion No; AI use No. Custom thumbnail blocked: Studio asks to verify the channel phone number first (owner step), so the cover is the auto frame for now.
