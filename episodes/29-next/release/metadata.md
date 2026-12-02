@@ -43,3 +43,4 @@ Suggestions NOT applied (repo rules win): 70-char titles and 5 variants, long en
 
 **Uploaded as draft (2026-12-02, 08:10 VN):** https://youtube.com/shorts/Jxl3UxVMFJI — title/desc/tags/playlist/lang/category set; kids + altered + thumbnail (A: episodes/29-next/release/thumb_A.png) + schedule left to owner.
 **Published (2026-12-02, ~08:25 VN): Public.** Not made for kids; paid promotion No; AI use No. Custom thumbnail blocked: Studio asks to verify the channel phone number first (owner step), so the cover is the auto frame for now.
+**Comment + IG (2026-12-02, ~08:37 VN):** YouTube comment "Who did you wave at last?" posted from @unit4bcomedy, NOT pinned (pinning also needs phone verification). IG Reel https://www.instagram.com/unit4bcomedy/reel/DgbY3lIBkNt/ (cover thumb_A, original 9:16, caption as above).
