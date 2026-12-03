@@ -337,3 +337,4 @@ window.SHOTSTARTS = null; window.render = render; window.TEXTS = t => { render(t
   for (const id of Object.keys(CAPS)) CHUNKS[id] = chunks(id);
   defineShots(); window.SHOTSTARTS = SHOTS.map(s => s[0]); render(0); window.READY = true;
 })();
+export { person, armU, thought, pfff, kf, cam, eio, eo, lin, legsWalk, captions, sock, speedLines };

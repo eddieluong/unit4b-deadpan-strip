@@ -29,9 +29,10 @@ export function hook(o = {}) {
 // trayAt [x,y] override, cube: 0..1 position of the cube (null none), pat 0..1 note bounce, fig (false = empty freezer), t
 export function night(o = {}) {
   const px = 540, py = 1000, pw = 960, ph = 1440, t = o.t ?? 0.1, p = spen(0.1, 77, 8);
-  quad(roundPoly(pts4(px, py, pw, ph), 80), '#1b1b22', p, 10);
-  const sx = px - pw / 2 + 36, sy = py - ph / 2 + 40, sw = pw - 72, sh2 = ph - 80;
-  ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh2, 50); ctx.clip();
+  if (!o.full) quad(roundPoly(pts4(px, py, pw, ph), 80), '#1b1b22', p, 10);
+  const sx = o.full ? 6 : px - pw / 2 + 36, sy = o.full ? 6 : py - ph / 2 + 40, sw = o.full ? W - 12 : pw - 72, sh2 = o.full ? H - 12 : ph - 80;   // o.full: no phone border (story frames)
+  ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh2, o.full ? 0 : 50); ctx.clip();
+  if (o.zoom) { ctx.save(); ctx.translate(540, 960); ctx.scale(o.zoom, o.zoom); ctx.translate(-540, -(o.zoomY ?? 1150)); }
   ctx.fillStyle = '#143a1c'; ctx.fillRect(sx, sy, sw, sh2);
   ctx.fillStyle = '#1c4a26'; ctx.fillRect(sx, sy + 1000, sw, 400);   // floor
   // fridge: wide, freezer open on the right half
@@ -74,6 +75,7 @@ export function night(o = {}) {
     quad([[-1.7, 58], [1.7, 58], [3.2, 46], [0, 41], [-3.2, 46]].map(a => P(...a)), '#f2ffe8', pp, 4);
     quad([[-2.6, 60.4], [2.6, 60.4], [2, 56.6], [-2, 56.6]].map(a => P(...a)), '#d8f5cc', pp, 4);
   }
+  if (o.zoom) ctx.restore();
   ctx.fillStyle = 'rgba(0,0,0,0.18)'; for (let yy = sy; yy < sy + sh2; yy += 6) ctx.fillRect(sx, yy, sw, 2);
   for (let i = 0; i < 1400; i++) { const gx = sx + (((i + Math.floor(t * 30)) * 7919) % sw), gy = sy + (((i + Math.floor(t * 30)) * 104729) % sh2); ctx.fillStyle = `rgba(200,255,200,${0.06 + (i % 5) * 0.03})`; ctx.fillRect(gx, gy, 3, 3); }
   const g = ctx.createRadialGradient(px, py, 300, px, py, 900); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,10,0,0.6)'); ctx.fillStyle = g; ctx.fillRect(sx, sy, sw, sh2);
