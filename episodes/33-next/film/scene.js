@@ -20,7 +20,7 @@ const mouthT = (id, t, open = 'small', hz = 10) => talking(id, t) ? (chat(t, hz)
 // ---------- key times ----------
 
 // ---------- key times ----------
-const T_B = 2.0, T_C = 4.3, T_C2 = 6.7, T_D = 9.0, T_D2 = 10.5, T_E = 11.7, T_E2 = 13.2, T_F = 14.7, T_F2 = 16.2, T_G = 17.0, T_H = 18.0, T_H2 = 19.3, T_I = 20.1, T_J = 21.9, T_K = 23.1, T_L = 24.8, T_LOOP = 27.3;
+const T_B = 2.0, T_C = 4.3, T_C2 = 6.7, T_D = 9.0, T_D2 = 10.5, T_E = 11.7, T_E2 = 13.2, T_F = 14.7, T_F2 = 16.2, T_G = 17.0, T_H = 18.0, T_H2 = 19.3, T_I = 20.1, T_J = 21.5, T_K = 23.1, T_L = 24.8, T_LOOP = 27.3;
 
 // ---------- captions ----------
 const CAPS = { s1: ['EMPTY. Again.', ['empty']], s2: ['And I LIVE alone.', ['live']], s3: ['One man. One cat. The cat has no THUMBS.', ['thumbs']], s4: ["Someone's getting SLOPPY.", ['sloppy']],
@@ -85,10 +85,10 @@ function kWorld(t, o = {}) {
   counter(1420, -20, 600);
   sinkTap(o.water, t);
   worldFridge(o.open !== false, t);
-  if (o.noteT != null) { const k = clamp01((t - o.noteT) / 0.2), bn = decay(t, o.noteT + 0.2, 8, 12) * Math.sin(t * 50), sc = 1 + 0.5 * (1 - eo(k)); ctx.save(); ctx.translate(860, 1340); ctx.scale(sc * 0.95, sc * 0.95); ctx.translate(-860, -1340 + bn); ctx.globalAlpha = k > 0 ? 1 : 0; note(860, 1340, 0.04, ['REFILL IT.', 'I SEE YOU.'], 38); ctx.restore(); }
+  if (o.noteT != null) { const k = clamp01((t - o.noteT) / 0.2), bn = decay(t, o.noteT + 0.2, 8, 12) * Math.sin(t * 50), sc = 1 + 0.5 * (1 - eo(k)); ctx.save(); ctx.translate(740, 1130); ctx.scale(sc * 0.8, sc * 0.8); ctx.translate(-740, -1130 + bn); ctx.globalAlpha = k > 0 ? 1 : 0; note(740, 1130, 0.04, ['REFILL IT.', 'I SEE YOU.'], 38); ctx.restore(); }
   if (o.cat !== false) snug(130, 1420, 6.5, { eyes: 'dot', lid: o.catLid ?? 0.5, mouth: 'line', tail: 0.1 * Math.sin(t * 1.5), fx: [] });
   if (o.glass !== false) glass(o.glassX ?? 250, o.glassY ?? 1420, 70, 120);
-  if (o.phone) { const [px, py, rec] = o.phone, pp = spen(0.1, 54, 5); quad([[px - 36, py - 100], [px + 36, py - 100], [px + 40, py], [px - 40, py]], '#1b1b22', pp, 5); ctx.fillStyle = '#2d2d3a'; ctx.fillRect(px - 26, py - 88, 52, 70); if (rec) { ctx.fillStyle = '#ff2b2b'; ctx.beginPath(); ctx.arc(px, py - 60, 8, 0, 7); ctx.fill(); } }
+  if (o.phone) { const [px, py, rec] = o.phone, pp = spen(0.1, 54, 5); ctx.save(); ctx.translate(px, py); ctx.scale(1.25, 1.25); ctx.translate(-px, -py); quad([[px - 54, py - 170], [px + 54, py - 170], [px + 60, py], [px - 60, py]], '#1b1b22', pp, 6); ctx.fillStyle = '#2d2d3a'; ctx.fillRect(px - 40, py - 150, 80, 120); ctx.fillStyle = '#3a4a3a'; ctx.beginPath(); ctx.arc(px, py - 165, 6, 0, 7); ctx.fill(); if (rec) { ctx.fillStyle = '#ff2b2b'; ctx.beginPath(); ctx.arc(px - 28, py - 128, 11, 0, 7); ctx.fill(); text('REC', px + 18, py - 128, 24, '#ff7b7b'); } if (rec) { glow(px, py - 90, 130, '255,80,80', 0.25); } ctx.restore(); }
 }
 function stvFull(t, X, o = {}) {
   const S = SW, Y = FLOORY - (o.bob ? Math.abs(o.bob) : 0), sh = Y - 60 * S;
@@ -143,10 +143,10 @@ function defineShots() {
     }],
     // E · fill the tray at the sink (11.7-13.2), carry it to the freezer (13.2-14.7), slap the note
     [T_E, t => {
-      const a = seg(t, T_E, T_E2), c = seg(t, T_E2, T_F), X = lerp(300, 470, eio(seg(t, T_E2 - 0.2, T_E2 + 0.9))), wl = t >= T_E + 0.2 && t < T_E2 - 0.2 ? 1425 : 0;
+      const a = seg(t, T_E, T_E2), c = seg(t, T_E2, T_F), X = lerp(340, 480, eio(seg(t, T_E2 - 0.2, T_E2 + 0.9))), wl = t >= T_E + 0.2 && t < T_E2 - 0.2 ? 1425 : 0;
       const bob = t >= T_E2 && t < T_E2 + 0.9 ? 8 * Math.abs(Math.sin((t - T_E2) * 14)) : 0, inFr = t >= 13.85;
       const trayP = t < T_E2 - 0.1 ? [470, 1345] : inFr ? [lerp(560, 760, eo(seg(t, 13.85, 14.1))), 1010] : [X + 120, 1250 - 40 * eio(seg(t, T_E2 + 0.9, 13.8))];
-      cam(1.3, lerp(390, 640, eio(seg(t, 12.9, 14.2))), 1250, () => {
+      cam(1.3, 430, 1250, () => {
         kWorld(t, { water: wl || undefined, noteT: t >= 14.3 ? 14.3 : null });
         const aR = t < T_E2 - 0.1 ? [trayP[0] - 20, trayP[1] + 10] : [trayP[0] - 70, trayP[1] + 10];
         stvFull(t, X, { bob, mouth: mouthT('s5', t, 'small'), brow: 'angry', lid: 0.1, aR, aL: [X - 120, 1340] });
@@ -156,14 +156,15 @@ function defineShots() {
     }],
     // F · prop the phone, REC blinks, soda clink
     [T_F, t => {
-      const set = seg(t, T_F, T_F + 0.7), rec = t >= 15.8 && Math.floor((t - 15.8) * 3) % 2 === 0, lift = eio(seg(t, 15.9, 16.4)), X = 440;
-      const ph = [lerp(X + 110, 560, set), lerp(1200, 1420, eo(set))];
-      cam(kf(t, [[T_F, 1.3], [T_G, 1.22]], lin), kf(t, [[T_F, 640], [T_G, 560]], lin), 1250, () => {
-        kWorld(t, { noteT: 14.3, phone: t >= T_F + 0.7 ? [560, 1420, rec] : null, glassX: lift > 0 ? -999 : 250 });
+      const set = seg(t, T_F, T_F + 0.7), rec = t >= 15.4 && Math.floor((t - 15.4) * 3) % 2 === 0, lift = eio(seg(t, 15.9, 16.4)), X = 440;
+      const ph = [lerp(X + 110, 730, set), lerp(1200, 1440, eo(set))];
+      cam(kf(t, [[T_F, 1.3], [T_G, 1.22]], lin), 430, 1250, () => {
+        kWorld(t, { noteT: 14.3, phone: t >= T_F + 0.7 ? [730, 1440, rec] : null, glassX: lift > 0 ? -999 : 250 });
         const aL = [lerp(X - 100, 250, eio(seg(t, 15.6, 15.9))), lerp(1340, 1330 - 220 * lift, 1)];
         const aR = t < T_F + 0.7 ? ph : [X + 150, 1360 - 60 * Math.sin(seg(t, 15.4, 15.7) * Math.PI)];
         stvFull(t, X, { mouth: t >= 15.9 ? 'smile' : mouthT('s6', t, 'small'), brow: 'flat', lid: 0.35, look: 0.7, aL: t >= 15.6 ? aL : [X - 120, 1340], aR });
-        if (t < T_F + 0.7) { const pp = spen(0.1, 54, 5); quad([[ph[0] - 36, ph[1] - 100], [ph[0] + 36, ph[1] - 100], [ph[0] + 40, ph[1]], [ph[0] - 40, ph[1]]], '#1b1b22', pp, 5); }
+        if (t < T_F + 0.7) { const pp = spen(0.1, 54, 5); quad([[ph[0] - 45, ph[1] - 125], [ph[0] + 45, ph[1] - 125], [ph[0] + 50, ph[1]], [ph[0] - 50, ph[1]]], '#1b1b22', pp, 5); }
+        if (t >= 15.4 && t < 15.75) { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 7; ctx.lineCap = 'round'; for (let q = 0; q < 5; q++) { const an = -Math.PI * (0.1 + 0.8 * q / 4); ctx.beginPath(); ctx.moveTo(730 + Math.cos(an) * 130, 1400 + Math.sin(an) * 130); ctx.lineTo(730 + Math.cos(an) * 175, 1400 + Math.sin(an) * 175); ctx.stroke(); } ctx.restore(); }
         if (lift > 0) glass(aL[0], aL[1] + 50, 70, 120);
         if (t >= 16.45) { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let q = 0; q < 5; q++) { const an = -Math.PI * (0.1 + 0.8 * q / 4); ctx.beginPath(); ctx.moveTo(aL[0] + Math.cos(an) * 90, aL[1] - 110 + Math.sin(an) * 90); ctx.lineTo(aL[0] + Math.cos(an) * 130, aL[1] - 110 + Math.sin(an) * 130); ctx.stroke(); } ctx.restore(); }
       });
@@ -188,16 +189,23 @@ function defineShots() {
     }],
     // I · the phone fills the frame: night-vision figure takes the last cube, puts the tray back empty, pats the note
     [T_I, t => {
-      const k = seg(t, T_I, T_I + 0.2), cube = t < 20.9 ? eio(seg(t, 20.3, 20.9)) : null, pat = t >= 21.35 ? seg(t, 21.35, 21.8) : 0;
-      const trayAt = t < 21.0 ? [800, 936] : [800, 936 + 14 * Math.sin(seg(t, 21.0, 21.3) * Math.PI)];
+      const k = seg(t, T_I, T_I + 0.2), cube = t < 20.6 ? eio(seg(t, 20.15, 20.6)) : null, pat = t >= 20.95 ? seg(t, 20.95, 21.4) : 0;
+      const trayAt = t < 20.6 ? [800, 936] : [800, 936 + 14 * Math.sin(seg(t, 20.6, 20.9) * Math.PI)];
       const lhP = [lerp(380, 400, 0), 1130 + (pat ? -24 * Math.sin(pat * Math.PI * 2) : 0)];
-      cam(lerp(0.98, 1.04, seg(t, T_I, T_J)), 540, 1000, () => night({ t, tray: 'cavity', trayAt, cube: cube != null && t > 20.3 ? cube : null, lhP, pat, bob: t > 20.3 && t < 20.9 ? 6 * Math.sin((t - 20.3) * 20) : 0 }), 0, 70);
+      cam(lerp(0.98, 1.04, seg(t, T_I, T_J)), 540, 1000, () => night({ t, tray: 'cavity', trayAt, cube: cube != null && t > 20.15 ? cube : null, lhP, pat, bob: t > 20.15 && t < 20.6 ? 6 * Math.sin((t - 20.15) * 20) : 0 }), 0, 70);
       if (k < 1) { ctx.fillStyle = `rgba(255,255,255,${0.7 * (1 - k)})`; ctx.fillRect(0, 0, W, H); }
     }],
-    // J · back at the counter, spoon frozen, milk drips, eyes go down and back
+    // J · back at the counter, spoon frozen mid-air: Steve looks DOWN at his own tie (gaze lines, tie glow, "...")
     [T_J, t => {
-      const dip = Math.sin(clamp01(seg(t, 22.2, 22.9)) * Math.PI);
-      cam(kf(t, [[T_J, 1.0], [T_K, 1.25]], lin), 540, 800, () => punch({ sp: 0, fl: 0, lid: 0.15, brow: 'raised', mouth: 'line', headDy: -6 * dip, tilt: 0.1 * dip, drip: (t - T_J) * 0.5, fx: [], catX: 905 }));
+      const dn = eio(seg(t, 21.75, 22.05)) * (1 - eio(seg(t, 22.75, 23.0))), pulse = 0.5 + 0.5 * Math.sin(t * 16);
+      cam(kf(t, [[T_J, 1.0], [T_K, 1.22]], lin), 540, 880, () => {
+        punch({ sp: 0, fl: 0, lid: lerp(0.2, 0.7, dn), brow: dn > 0.5 ? 'worried' : 'raised', mouth: 'line', headDy: -8 * dn, tilt: 0.05 * dn, drip: null, fx: [], catX: 905 });
+        if (dn > 0.05) {
+          glow(540, 1150, 170 + 30 * pulse, '255,235,130', dn * (0.45 + 0.25 * pulse));
+          ctx.save(); ctx.globalAlpha = dn; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(640, 960, 190, 88, 40); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = INK; for (let q = 0; q < 3; q++) { ctx.beginPath(); ctx.arc(690 + q * 50, 1004, 9, 0, 7); ctx.fill(); } ctx.restore();
+        }
+      });
     }],
     // K · punch: spoon down, phone flipped face-down
     [T_K, t => {

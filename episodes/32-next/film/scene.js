@@ -124,7 +124,7 @@ function defineShots() {
         livingWall(); thought(560, 330, 470, 230, [540, 650], 0, t, { wob: tt => [2 * Math.sin(tt * 7), 3 * Math.sin(tt * 5)] });
         const s = 24, hcY = 1030, Y = hcY + 80 * s, fy = kf(t, [[T_B, 1200], [T_B + 1.0, 1880]], eio);
         ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 2100); ctx.clip();
-        person(540, Y, s, { pose: { eyes: 'dot', lid: blink ? 0.98 : 0.55, brow: 'flat', mouth: 'line', look: 0 }, L: [-14, 40 - 40 * eio(seg(t, T_B, T_B + 1.0))], R: [12, 2] });
+        person(540, Y, s, { pose: { eyes: 'dot', lid: blink ? 0.98 : 0.55, brow: 'flat', mouth: 'line', look: 0 }, L: [-12, 22 - 22 * eio(seg(t, T_B, T_B + 1.0))], bendL: 3.5, R: [12, 2] });
         ctx.restore();
       });
     }],
@@ -139,9 +139,9 @@ function defineShots() {
       });
     }],
     // D1 · Snuggles on the fridge, slow push-in
-    [T_D, t => catShot(t, kf(t, [[T_D, 1.0], [7.2, 1.12]], lin), 1010)],
+    [T_D, t => catShot(t, kf(t, [[T_D, 1.0], [7.2, 1.12]], lin), 950)],
     // D2 · closer cat at 7.2 s: ear twitch + tail flick on "SOFA"
-    [7.2, t => catShot(t, kf(t, [[7.2, 1.28], [T_E, 1.4]], lin), 960)],
+    [7.2, t => catShot(t, kf(t, [[7.2, 1.28], [T_E, 1.4]], lin), 880)],
     // E · fridge gag: open, stare, close, quick re-open
     [T_E, t => {
       const open1 = kf(t, [[8.95, 0], [9.3, 1], [10.15, 1], [10.4, 0], [10.8, 0], [10.95, 1]], lin), light = open1;
@@ -260,9 +260,9 @@ function catShot(t, z, fy) {
 }
 function speedLines(X) { ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 8; ctx.lineCap = 'round'; for (let i = 0; i < 5; i++) { const y = 1100 + i * 60; ctx.beginPath(); ctx.moveTo(X + 130 + hash(i) * 40, y); ctx.lineTo(X + 280 + hash(i + 3) * 120, y); ctx.stroke(); } ctx.restore(); }
 function reconstruct(t, second) {
-  const z = second ? kf(t, [[T_I2, 1.3], [T_J, 1.4]], lin) : kf(t, [[T_I1, 1.15], [T_I2, 1.3]], lin), fy = second ? 1130 : 1130;
+  const z = second ? kf(t, [[T_I2, 1.2], [T_J, 1.25]], lin) : kf(t, [[T_I1, 1.12], [T_I2, 1.2]], lin), fy = second ? 1130 : 1130;
   const wig = eio(seg(t, T_I1, T_I1 + 0.7)), s = 9, rot = -Math.PI / 2 + (1 - wig) * 0.9 + 0.06 * Math.sin(t * 20) * (1 - wig);
-  cam(z, 540, 1180, () => {
+  cam(z, 450, 1180, () => {
     livingWall(); sofa(540, 1090, 900);
     const X = 540, Y = 1558;
     ctx.save(); ctx.translate(540, 1130 - (1 - wig) * 120); ctx.rotate(rot); ctx.translate(-540, -1130);
@@ -277,7 +277,7 @@ function reconstruct(t, second) {
     ctx.save(); ctx.translate(560, 1130); ctx.rotate(0.1); ctx.scale(pr, pr); ctx.fillStyle = '#222'; ctx.beginPath(); ctx.roundRect(-70, -22, 140, 44, 8); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = '#ff5a4a'; ctx.beginPath(); ctx.arc(-40, 0, 9, 0, 7); ctx.fill(); ctx.restore();
     sock(950, 1150, 1.0, pr);
     mug(360, 1405, 110);
-    for (const [n, x, tm] of [[1, 560, 18.7], [2, 880, 19.1], [3, 200, 19.5]]) { const k = eo(seg(t, tm, tm + 0.18)); if (k > 0) { const ov = k < 1 ? 1 + 0.25 * Math.sin(k * Math.PI) : 1; ctx.save(); ctx.translate(x, 1400); ctx.scale(ov * k, ov * k); ctx.translate(-x, -1400); marker(n, x, 1400); ctx.restore(); } }
+    for (const [n, x, tm] of [[1, 560, 18.7], [2, 800, 19.1], [3, 200, 19.5]]) { const k = eo(seg(t, tm, tm + 0.18)); if (k > 0) { const ov = k < 1 ? 1 + 0.25 * Math.sin(k * Math.PI) : 1; ctx.save(); ctx.translate(x, 1400); ctx.scale(ov * k, ov * k); ctx.translate(-x, -1400); marker(n, x, 1400); ctx.restore(); } }
   });
   dreamFx({ off: Math.floor(t * 30) }); vhsTag(880, 400);
 }
@@ -290,20 +290,21 @@ function sock(x, y, k, pr = 1) {   // a sock shape: cuff + leg + heel, half off 
 }
 function punchShot(t, pour) {
   const z = 1.3, fx = 500, fy = 841, zz = pour ? kf(t, [[T_M, 1.3], [T_N, 1.36]], lin) : kf(t, [[T_L, 1.22], [T_M, 1.3]], lin);
-  const a = t - T_L, dart = t < 23.45 ? 0 : t < 23.75 ? -1 : t < 24.0 ? 1 : -1, look = pour ? 0 : dart * 0.9;
+  const a = t - T_L, dart = t < 23.3 ? 0 : t < 23.6 ? 1 : t < 23.7 ? 0 : t < 24.0 ? -1 : 0, look = pour ? 0 : dart * 1.0, blink = !pour && t >= 23.6 && t < 23.72, wow = !pour && t >= 23.7 && t < 24.05;
   const lift = eio(seg(t, T_L, T_L + 0.45)), nod = pour ? Math.max(0, Math.sin(clamp01((t - 25.1) / 0.8) * Math.PI)) : 0;
   const stream = pour ? seg(t, T_POUR, T_POUR + 0.15) : 0, fill = pour ? clamp01((t - T_POUR - 0.1) / 0.9) * 0.62 : 0;
   cam(zz, fx, fy, () => {
-    kitchenWall(); fridge(160, 1420, 230, 740, true, { lid: 0.3, tail: 0.2 * Math.sin(t * 1.7) });
+    kitchenWall(); fridge(160, 1420, 230, 560, true, { lid: 0.3, tail: 0.2 * Math.sin(t * 1.7) });
     coffeeMachine(660, 1280, 250, 560);
     const s = 13, hcY = 1000, X = 400, Y = hcY + 80 * s;
     ctx.save(); ctx.translate(0, 8 * nod);
     const rh = [765, 1128];
-    person(X, Y, s, { pose: { eyes: 'dot', lid: 0.4, brow: 'flat', mouth: pour ? (talking('s12', t) ? (chat(t, 8) ? 'small' : 'line') : 'line') : 'line', look: pour ? 0 : look, tilt: 2.5 * nod }, L: [-4.5, -20], R: null });
+    person(X, Y, s, { pose: { eyes: 'dot', lid: blink ? 0.98 : 0.4, brow: wow ? 'raised' : 'flat', mouth: pour ? (talking('s12', t) ? (chat(t, 8) ? 'small' : 'line') : 'line') : 'line', look: pour ? 0 : look, tilt: 2.5 * nod }, L: [-4.5, -20], R: null });
     const sh = [X + 8 * s, Y - 60 * s], hand0 = [lerp(X + 6 * s, rh[0], lift), lerp(sh[1] + 20 * s, rh[1], lift)];
     armTube([sh, [(sh[0] + hand0[0]) / 2, (sh[1] + hand0[1]) / 2 + 40], hand0], 2.65 * s, MUSTARD, 34);
     mug(hand0[0] + 8, hand0[1] + 1.8 * s, 5.2 * s, '#f4f0ea', fill); hand(hand0[0], hand0[1], 1.9 * s, 0, SK, 74);
     ctx.restore();
+    if (wow) strokedText('…', X + 230, hcY - 215, 110, '#fff', 14);
     if (stream > 0) { const sp = spen(0.1, 62, 6); ctx.fillStyle = '#6a3518'; ctx.fillRect(755, 1012, 24, 78 * stream); }
     // counter (front) covers the lower body
     ctx.fillStyle = '#9a7a56'; ctx.fillRect(-300, 1290, 2000, 40); ctx.fillStyle = '#b08d62'; ctx.fillRect(-300, 1330, 2000, 800);

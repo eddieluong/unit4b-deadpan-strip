@@ -51,7 +51,7 @@ export function night(o = {}) {
   if (o.fig !== false) {
     const s = 8.2, X = o.X ?? 540, Y = 1610, sh = Y - 60 * s, bob = o.bob ?? 0;
     const lhP = o.lhP ?? [410, 1130], rhP = o.rhP ?? [716, 960], st = bob ? { headDy: bob } : {};
-    drawCharacter(ctx, 'steve', X, Y + (bob ? -Math.abs(bob) * 2 : 0), s, { hair: 1, bags: 1, eyes: 'dot', lid: 0.78, brow: 'flat', mouth: 'small', look: 0, arm: 'down', armL: NOARM, armR: NOARM, noShadow: true, fx: [], ...st }, { frame: 0 });
+    drawCharacter(ctx, 'steve', X, Y + (bob ? -Math.abs(bob) * 2 : 0), s, { hair: 0, bags: 1, eyes: 'dot', lid: 0.78, brow: 'flat', mouth: 'small', look: 0, arm: 'down', armL: NOARM, armR: NOARM, noShadow: true, fx: [], ...st }, { frame: 0 });
     tie(X, Y, s, false);
     ctx.fillStyle = 'rgba(210,255,210,0.34)'; for (let yy = sh + 30; yy < Y - 38 * s - 6; yy += 34) ctx.fillRect(X - 6.2 * s, yy, 12.4 * s, 11);   // pyjama stripes on the torso
     for (const l of [-1, 1]) { ctx.fillStyle = 'rgba(150,230,170,0.7)'; ctx.beginPath(); ctx.ellipse(X + l * 5 * s, Y + 4, 3.4 * s, 1.6 * s, 0, 0, 7); ctx.fill(); }   // slippers

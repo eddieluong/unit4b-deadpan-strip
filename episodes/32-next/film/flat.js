@@ -54,7 +54,7 @@ export function tie(X, Y, s, loose = false) {   // red tie on Steve's chest (Ste
 export function steve(X, Y, s, pose, hairStage = 0, bags = 0, loose = false) {
   window.STEVE_SKIN = SK;
   drawCharacter(ctx, 'steve', X, Y, s, { hair: hairStage, bags, arm: 'down', armL: NOARM, armR: NOARM, noShadow: true, ...pose }, { frame: boilFrame(NOW()) });
-  tie(X, Y, s, loose);
+  tie(X, Y + (pose.sit ? 15 * s : 0), s, loose);
 }
 export function snug(X, Y, s, pose = {}) { drawCharacter(ctx, 'snuggles', X, Y, s, { eyes: 'dot', lid: 0.5, mouth: 'line', noShadow: true, ...pose }, { frame: boilFrame(NOW()) }); }
 export function hand(x, y, r, ang = 0, col = SK, seed = 70) {   // a round fist/hand blob

@@ -1,6 +1,6 @@
 # Tập 23 — Forgot Why · release metadata (draft 2026-12-03)
 
-Files: `Tap23-forgot-why.mp4` (28.9 s, 13.0 MB), `Tap23-forgot-why-crf27.mp4` (5.8 MB, for the 10 MB upload tool), `Tap23-sheet.png` (2 s), `Tap23-sheet-0.5s.png`, thumbnails `thumb_A/B/C.png` + `thumbsheet.png` (source `film/thumbsheet.py`, `film/thumbsnap.mjs`; set the cover by hand in Studio).
+Files: `Tap23-forgot-why.mp4` (28.9 s, 12.9 MB), `Tap23-forgot-why-crf27.mp4` (5.8 MB, for the 10 MB upload tool), `Tap23-sheet.png` (2 s), `Tap23-sheet-0.5s.png`, thumbnails `thumb_A/B/C.png` + `thumbsheet.png` (source `film/thumbsheet.py`, `film/thumbsnap.mjs`; set the cover by hand in Studio).
 
 ## Thumbnails (nothing important below y 1536, no punch-line spoiler, caption-free frames)
 - **A (recommended)** (8.5/10): WHY…?: the hook frame, giant empty "!" bubble, raised finger, mug in hand; reads the whole premise at phone size.
