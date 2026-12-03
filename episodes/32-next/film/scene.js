@@ -4,6 +4,7 @@ import { ease } from './lib/motion.js';
 import { W, H, ctx, INK, SK, MUSTARD, spen, lerp, clamp01, seg, hash, text, strokedText, title, quad, roundPoly, ellipsePts, armTube, steve, snug, hand } from './flat.js';
 import { capText, glow, burst, PL_Y } from './props.js';
 import { sweat } from './extras.js';
+import { tally, sofaQ, fridgePOV, rewind, sitT, otsMug, spoutInsert } from './story.js';
 import { kitchenWall, livingWall, doorway, fridge, coffeeMachine, mug, bubble, bang, sofa, chalk, marker, dreamFx, vhsTag } from './props23.js';
 
 let TL = null, DUR = 28.9, LN = {};
@@ -138,52 +139,18 @@ function defineShots() {
         if (sw > 0) { ctx.save(); ctx.translate(770, 780 + sw * 120); ctx.scale(0.9 + sw * 0.5, 0.9 + sw * 0.5); sweat(0, 0, 28); ctx.restore(); }
       });
     }],
+    [3.9, t => tally(t)],
+    [4.8, t => SHOTS[2][1](t)],
     // D1 · Snuggles on the fridge, slow push-in
     [T_D, t => catShot(t, kf(t, [[T_D, 1.0], [7.2, 1.12]], lin), 950)],
-    // D2 · closer cat at 7.2 s: ear twitch + tail flick on "SOFA"
-    [7.2, t => catShot(t, kf(t, [[7.2, 1.28], [T_E, 1.4]], lin), 880)],
-    // E · fridge gag: open, stare, close, quick re-open
-    [T_E, t => {
-      const open1 = kf(t, [[8.95, 0], [9.3, 1], [10.15, 1], [10.4, 0], [10.8, 0], [10.95, 1]], lin), light = open1;
-      const z = kf(t, [[T_E, 1.0], [T_F1, 1.1]], lin);
-      cam(z, 540, 960, () => {
-        kitchenWall();
-        const fx0 = 600, fw = 400, top = 470, bot = 1420;
-        const p = spen(0.1, 44, 8); quad([[fx0, top], [fx0 + fw, top], [fx0 + fw, bot], [fx0, bot]], '#eef2f4', p, 8);
-        if (open1 > 0.02) {   // interior + door sliver
-          ctx.fillStyle = '#fff3c0'; ctx.fillRect(fx0 + 20, top + 20, fw - 40, bot - top - 40);
-          for (const yy of [top + 330, top + 560, top + 780]) p.line([[fx0 + 20, yy], [fx0 + fw - 20, yy]], 8, '#9aa4ad');
-          ctx.fillStyle = '#e8d890'; ctx.beginPath(); ctx.roundRect(fx0 + 140, top + 230, 120, 100, 14); ctx.fill();   // a lone jar
-          const dw = 150 * open1; quad([[fx0, top], [fx0 - dw, top + 40], [fx0 - dw, bot - 40], [fx0, bot]], '#dfe6ea', p, 8);
-        } else p.line([[fx0, top + 330], [fx0 + fw, top + 330]], 7, INK);
-        const s = 14, hcY = 960, Y = hcY + 80 * s, X = 330;
-        const lean = open1 * 2.5;
-        person(X + 30 * open1, Y, s, { pose: { eyes: open1 > 0.5 ? 'wide' : 'dot', brow: open1 > 0.5 ? 'raised' : 'flat', mouth: mouthT('s5', t, 'small', 9), look: 0.5 * open1, tilt: lean }, L: [-4, -20], R: [5.5, -4], mug: true });
-        if (light > 0.02) glow(X + 190 * open1, hcY + 40, 520, '255,248,190', 0.55 * light);
-        ctx.fillStyle = '#9aa4ad'; ctx.fillRect(fx0 + fw - 36, top + 90, 14, 160);
-      });
-    }],
-    // F1 · IMAGINED: smooth VHS moonwalk, wide
-    [T_F1, t => {
-      const a = t - T_F1, X = kf(t, [[T_F1, 800], [T_F2, 380]], lin), s = 8, Y = 1380;
-      cam(1.3, Math.max(450, Math.min(640, X)), 1050, () => {
-        kitchenWall(); fridge(720, 1420, 230, 800, false); coffeeMachine(100, 1420, 200, 330);
-        doorway(780, 1010, 330, 1420, () => { livingWall(); sofa(900, 1090, 500); });
-        speedLines(X);
-        person(X, Y, s, { pose: { eyes: 'happy', brow: 'raised', mouth: 'smile', look: -0.4, lean: -6, tilt: -2 }, walk: a * 16, stride: 5, L: [-5, 22], R: [7, 28 + 3 * Math.sin(a * 16)], mug: true });
-      });
-      dreamFx({ off: Math.floor(t * 30) }); vhsTag(880, 400);
-    }],
-    // F2 · IMAGINED: closer, glide continues, smug
-    [T_F2, t => {
-      const a = t - T_F2, X = kf(t, [[T_F2, 760], [T_G, 380]], lin), s = 11, Y = 1420;
-      cam(1.3, Math.max(450, Math.min(640, X)), 1090, () => {
-        livingWall(); glow(540, 900, 800, '255,160,230', 0.25);
-        speedLines(X + 20);
-        person(X, Y, s, { pose: { eyes: 'happy', brow: 'raised', mouth: 'grin', look: -0.5, lean: -8, tilt: -3 }, walk: a * 16, stride: 5, L: [-6, 28], R: [8, 34 + 3 * Math.sin(a * 16)], mug: true });
-      });
-      dreamFx({ off: Math.floor(t * 30) }); vhsTag(880, 400);
-    }],
+    // D2 · cut to the sofa: the lonely "?" bubble hops on "SOFA"
+    [7.2, t => sofaQ(t)],
+    // E · POV from inside the fridge: light on his face, door closes / reopens (same beats as the thud/soft events)
+    [T_E, t => fridgePOV(t, kf(t, [[T_E, 0], [8.95, 0], [9.3, 1], [10.15, 1], [10.4, 0], [10.8, 0], [10.95, 1]], lin))],
+    // F1 · IMAGINED: rewind path, he walks BACKWARDS from the kitchen to the sofa (wide)
+    [T_F1, t => rewind(t, kf(t, [[T_F1, 330], [T_F2, 600]], lin))],
+    // F2 · same path, closer, follows him to the sofa
+    [T_F2, t => { const X = kf(t, [[T_F2, 600], [T_G, 830]], lin); rewind(t, X, 1.15, Math.max(540, Math.min(680, X)), 1000); }],
     // G · REAL: back into the door frame, bonk, head wobble, mug clinks
     [T_G, t => {
       const a = t - T_G, hit = t >= T_BONK, X = hit ? 640 : kf(t, [[T_G, 380], [T_BONK, 640]], lin), s = 11, Y = 1420;
@@ -198,19 +165,8 @@ function defineShots() {
         if (hit && t < T_BONK + 0.6) { ctx.save(); ctx.translate(X + 120, 1110); ctx.rotate(-0.15); strokedText('clink', 0, 0, 56, '#fff', 12); ctx.restore(); text('BONK', X + 40, headY(Y, s) - 230, 90, '#ff5a3a'); }
       }, sx, sy);
     }],
-    // H · "…Nothing." he sits back into the sofa dent, the bubble stays empty
-    [T_H, t => {
-      const d = eio(seg(t, T_H, T_H + 0.4)), s = 11, Y = 1380 - 0 * d, drop = (1 - d) * -0;
-      const z = kf(t, [[T_H, 1.0], [T_I1, 1.08]], lin);
-      cam(z, 540, 960, () => {
-        livingWall(); sofa(540, 1140, 900);
-        const hc = lerp(Y - 80 * s, Y - 80 * s + 15 * s, d);
-        thought(780, 470, 250, 140, [650, 640], 0, t, { wob: tt => [3 * Math.sin(tt * 10), 2 * Math.sin(tt * 7)] });
-        const puff = seg(t, T_H + 0.35, T_H + 0.8);
-        person(540, Y - (1 - d) * 0, s, { pose: { eyes: 'dot', lid: 0.55, brow: 'flat', mouth: mouthT('s7', t, 'small', 8), look: 0.3, sit: d > 0.5, tilt: -2 * d }, L: d > 0.5 ? [-7, 2] : [-4.5, -16], R: d > 0.5 ? [7, 2] : [4.5, -6], mug: true, mugDy: 0 });
-        if (puff > 0 && puff < 1) { ctx.globalAlpha = 1 - puff; for (const sx of [-1, 1]) { ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(540 + sx * (330 + 80 * puff), 1330 - 40 * puff, 40 + 30 * puff, 0, 7); ctx.fill(); ctx.stroke(); } ctx.globalAlpha = 1; }
-      });
-    }],
+    // H · he sits right on the little "?" bubble; it pops (soft 15.85 event)
+    [T_H, t => sitT(t)],
     // I1 · IMAGINED: wiggle into the exact dent (1.3x on Steve and the outline)
     [T_I1, t => reconstruct(t, false)],
     // I2 · markers pop 1-2-3
@@ -228,16 +184,12 @@ function defineShots() {
         if (t >= T_SQ && t < T_SQ + 0.5) { strokedText('squeak', 800, 520 - 40 * seg(t, T_SQ, T_SQ + 0.5), 78, '#ffe9a8', 12, 0.12); }
       }, sx, sy);
     }],
-    // K · defeated trudge back into the kitchen
-    [T_K, t => {
-      const a = t - T_K, X = kf(t, [[T_K, 250], [T_L, 560]], eio), s = 10, Y = 1400;
-      cam(kf(t, [[T_K, 1.0], [T_L, 1.3]], lin), kf(t, [[T_K, 540], [T_L, X + 60]], lin), kf(t, [[T_K, 960], [T_L, 880]], lin), () => {
-        kitchenWall(); fridge(-70, 1420, 230, 800, false); coffeeMachine(700, 1420, 240, 420);
-        person(X, Y + 4 * Math.abs(Math.sin(a * 5)), s, { pose: { eyes: 'dot', lid: 0.4, brow: 'worried', mouth: mouthT('s10', t, 'small', 8), look: 0.6, lean: 5, tilt: -4 }, walk: a * 10, stride: 3.2, L: [-4, -20], R: [5, -6], mug: true });
-      });
-    }],
+    // K · OTS: big mug in the foreground, Steve walks toward the machine behind it
+    [T_K, t => otsMug(t)],
     // L · mug to the machine, stops; eye darts mug → machine → mug
     [T_L, t => punchShot(t, false)],
+    // L2 · insert: the mug under the spout, LED blinks
+    [23.55, t => spoutInsert(t)],
     // M · the pour; flat stare to camera; one slow nod
     [T_M, t => punchShot(t, true)],
     // N · button: full mug, steps into the doorway, "!" pops and deflates, hard cut on the pfff
@@ -337,4 +289,4 @@ window.SHOTSTARTS = null; window.render = render; window.TEXTS = t => { render(t
   for (const id of Object.keys(CAPS)) CHUNKS[id] = chunks(id);
   defineShots(); window.SHOTSTARTS = SHOTS.map(s => s[0]); render(0); window.READY = true;
 })();
-export { person, armU, thought, pfff, kf, cam, eio, eo, lin, legsWalk, captions, sock, speedLines };
+export { mouthT, person, armU, thought, pfff, kf, cam, eio, eo, lin, legsWalk, captions, sock, speedLines };

@@ -79,9 +79,9 @@ export function night(o = {}) {
   ctx.fillStyle = 'rgba(0,0,0,0.18)'; for (let yy = sy; yy < sy + sh2; yy += 6) ctx.fillRect(sx, yy, sw, 2);
   for (let i = 0; i < 1400; i++) { const gx = sx + (((i + Math.floor(t * 30)) * 7919) % sw), gy = sy + (((i + Math.floor(t * 30)) * 104729) % sh2); ctx.fillStyle = `rgba(200,255,200,${0.06 + (i % 5) * 0.03})`; ctx.fillRect(gx, gy, 3, 3); }
   const g = ctx.createRadialGradient(px, py, 300, px, py, 900); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,10,0,0.6)'); ctx.fillStyle = g; ctx.fillRect(sx, sy, sw, sh2);
-  text('2:13 AM', sx + 150, sy + 56, 52, '#d6ffd0', 'Patrick Hand', 0, '400');
-  if (Math.floor(t * 2) % 2 === 0 || o.noBlink) { ctx.fillStyle = '#ff2b2b'; ctx.beginPath(); ctx.arc(sx + sw - 170, sy + 60, 16, 0, 7); ctx.fill(); }
-  text('REC', sx + sw - 100, sy + 60, 44, '#d6ffd0', 'Patrick Hand', 0, '400');
+  const hy = o.full ? 420 : sy; text('2:13 AM', sx + 150, hy + 56, 52, '#d6ffd0', 'Patrick Hand', 0, '400');
+  if (Math.floor(t * 2) % 2 === 0 || o.noBlink) { ctx.fillStyle = '#ff2b2b'; ctx.beginPath(); ctx.arc(sx + sw - 170, hy + 60, 16, 0, 7); ctx.fill(); }
+  text('REC', sx + sw - 100, hy + 60, 44, '#d6ffd0', 'Patrick Hand', 0, '400');
   ctx.restore();
 }
 export const NIGHT_STILL = { tray: 'cavity', pat: 0.5, lhP: [380, 1130] };

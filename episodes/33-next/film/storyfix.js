@@ -6,6 +6,7 @@ import { night, NIGHT_STILL } from './keys.js';
 
 const TITLE = ['POV: someone put the', 'ice tray back EMPTY'];
 const CAT = '#3d4153', CATD = '#2a2d3a';
+export const ST = { t: 0, live: false };   // local time of an insert when played inside the film (scene.js)
 const pen = (seed, w = 6) => spen(0.1, seed, w);
 const tintAll = (rgb, a) => { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(${rgb},${a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); };
 
@@ -59,7 +60,7 @@ frame('01', ['One man.'], ['MAN'], () => {
   const s = 15, X = 540, Y = 1920, shy = Y - 60 * s, TOP = 1345;
   chairBack(540, 900, TOP);
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, TOP); ctx.clip();
-  steve(X, Y, s, { eyes: 'dot', lid: 0.5, brow: 'flat', mouth: 'line', look: 0, legPts: [], fx: [] }, 0, 1, false);
+  steve(X, Y, s, { eyes: 'dot', lid: ST.live && (ST.t % 1.1) < 0.14 ? 0.95 : 0.5, brow: 'flat', mouth: 'line', look: ST.live ? 0.5 * Math.sin(ST.t * 1.3) : 0, tilt: ST.live ? 0.035 * Math.sin(ST.t * 2.6) : 0, legPts: [], fx: [] }, 0, 1, false);
   armTube([[X - 8 * s, shy], [380, 1250], [410, 1318]], 50, MUSTARD, 33); armTube([[X + 8 * s, shy], [700, 1250], [670, 1318]], 50, MUSTARD, 34);
   hand(410, 1318, 40, 0, SK, 71); hand(670, 1318, 40, 0, SK, 72);
   ctx.restore();
@@ -68,23 +69,24 @@ frame('01', ['One man.'], ['MAN'], () => {
 });
 
 // 02 "The cat has no THUMBS." : paw grips the tray edge (a), slides off, tray skids (b)
-function thumbs(slid) {
+function thumbs(k) {
+  const slid = k > 0.5;
   kitchenBG(1560); counter(1330, -20, W + 20);
-  const trx = slid ? 380 : 420, try_ = 1175, rot = slid ? -0.12 : -0.03;
-  // the cat sits on the counter at right, forearm reaching to the tray
+  const trx = lerp(420, 380, k), try_ = 1175, rot = lerp(-0.03, -0.12, k);
   snug(830, 1330, 13, { eyes: 'dot', lid: slid ? 0.25 : 0.45, mouth: 'line', tail: slid ? 0.8 : 0.2, fx: [] });
   tray(trx, try_, 600, 360, rot);
-  const pw = slid ? [600, 1325] : [620, 1050], ang = slid ? 0.5 : -0.25;
+  const pw = [lerp(620, 600, k), lerp(1050, 1325, k)], ang = lerp(-0.25, 0.5, k);
   armTube([[800, 1160], [lerp(800, pw[0], 0.5), lerp(1160, pw[1], 0.5) - 20], pw], 70, CAT, 36);
-  paw(pw[0], pw[1], 70, ang, slid ? 0.2 : 1);
-  if (slid) { const q = pen(131, 6); for (const [x, y] of [[560, 1160], [520, 1215], [610, 1250]]) q.line([[x + 70, y - 40], [x - 10, y + 22]], 7, 'rgba(42,34,48,0.55)'); }   // slide streaks
-  else { ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (const dx of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(620 + dx * 34, 962); ctx.lineTo(620 + dx * 44, 930); ctx.stroke(); } ctx.restore(); }   // strain ticks
+  paw(pw[0], pw[1], 70, ang, lerp(1, 0.2, k));
+  if (slid) { const q = pen(131, 6); for (const [x, y] of [[560, 1160], [520, 1215], [610, 1250]]) q.line([[x + 70, y - 40], [x - 10, y + 22]], 7, 'rgba(42,34,48,0.55)'); }
+  else { ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (const dx of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(620 + dx * 34, 962); ctx.lineTo(620 + dx * 44, 930); ctx.stroke(); } ctx.restore(); }
 }
-frame('02_a', ['The cat has no', 'THUMBS.'], ['THUMBS'], () => thumbs(false));
-frame('02_b', ['The cat has no', 'THUMBS.'], ['THUMBS'], () => thumbs(true));
+frame('02_a', ['The cat has no', 'THUMBS.'], ['THUMBS'], () => thumbs(0));
+frame('02_b', ['The cat has no', 'THUMBS.'], ['THUMBS'], () => thumbs(1));
 
 // 03 marker writes the note; SEE gets underlined hard (a: mid-stroke under "SE", b: hard double underline under all of SEE). Everything is drawn in note space so it lines up with the text.
 function marker(done) {
+  const dn = done === true || done >= 1, fr = typeof done === 'number' && !dn ? 0.1 + 0.6 * done : 0.67;
   ctx.fillStyle = '#dfe5ee'; ctx.fillRect(0, 0, W, H);                       // freezer door close-up
   ctx.fillStyle = '#c3ccda'; ctx.fillRect(0, 1330, W, 14); glow(540, 380, 900, '190,235,255', 0.35);
   const NX = 540, NY = 900, S = 2.6, sz = 38, ROT = 0.03;
@@ -94,13 +96,13 @@ function marker(done) {
   ctx.save(); ctx.translate(NX, NY); ctx.scale(S, S); ctx.translate(-NX, -NY); note(NX, NY, ROT, ['REFILL IT.', 'I SEE YOU.'], sz); ctx.restore();
   ctx.save(); ctx.translate(NX, NY); ctx.scale(S, S); ctx.rotate(ROT);
   ctx.strokeStyle = '#c8312b'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const xe = done ? x1 : lerp(x0, x1, 0.67);
-  ctx.beginPath(); ctx.moveTo(x0, uy); ctx.lineTo(xe, uy + (done ? 0 : 1));
-  if (done) { ctx.moveTo(x1, uy + 9); ctx.lineTo(x0, uy + 10); }
+  const xe = dn ? x1 : lerp(x0, x1, fr);
+  ctx.beginPath(); ctx.moveTo(x0, uy); ctx.lineTo(xe, uy + (dn ? 0 : 1));
+  if (dn) { ctx.moveTo(x1, uy + 9); ctx.lineTo(x0, uy + 10); }
   ctx.stroke();
-  if (done) { ctx.strokeStyle = INK; ctx.lineWidth = 3.4; for (const [cx2, cy2, ax, ay] of [[-130, -110, -1, -1], [130, -110, 1, -1], [-130, 110, -1, 1], [130, 110, 1, 1]]) for (const k of [-0.5, 0, 0.5]) { const a = Math.atan2(ay, ax) + k; ctx.beginPath(); ctx.moveTo(cx2 + Math.cos(a) * 14, cy2 + Math.sin(a) * 14); ctx.lineTo(cx2 + Math.cos(a) * 30, cy2 + Math.sin(a) * 30); ctx.stroke(); } }   // slam ticks at the note corners
+  if (dn) { ctx.strokeStyle = INK; ctx.lineWidth = 3.4; for (const [cx2, cy2, ax, ay] of [[-130, -110, -1, -1], [130, -110, 1, -1], [-130, 110, -1, 1], [130, 110, 1, 1]]) for (const k of [-0.5, 0, 0.5]) { const a = Math.atan2(ay, ax) + k; ctx.beginPath(); ctx.moveTo(cx2 + Math.cos(a) * 14, cy2 + Math.sin(a) * 14); ctx.lineTo(cx2 + Math.cos(a) * 30, cy2 + Math.sin(a) * 30); ctx.stroke(); } }   // slam ticks at the note corners
   ctx.restore();
-  const [tx, ty] = done ? toScr(x0 + 2, uy + 10) : toScr(xe, uy + 1);
+  const [tx, ty] = dn ? toScr(x0 + 2, uy + 10) : toScr(xe, uy + 1);
   ctx.save(); ctx.translate(tx, ty); ctx.rotate(Math.PI - 0.9);
   quad([[0, 0], [24, -190], [-24, -190]].map(([a, b]) => [a * 0.3, b * 0.3]), '#2a2230', pen(150, 5), 5);
   quad([[-34, -60], [34, -60], [34, -420], [-34, -420]], '#2f3f56', pen(151, 7), 7);
@@ -124,12 +126,12 @@ frame('04', ['And now... we WATCH.'], ['WATCH'], () => {
   counter(1330, -20, W + 20);
   { const p = pen(162, 7); const bx = 720, by = 1330; quad(roundPoly([[bx - 200, by - 120], [bx + 200, by - 120], [bx + 130, by + 6], [bx - 130, by + 6]], 50), '#f7f3ea', p, 7);
     for (const [fx, fy, c] of [[bx - 80, by - 150, '#d8402f'], [bx + 40, by - 168, '#e8b830'], [bx + 120, by - 140, '#7bb04a']]) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(fx, fy, 56, 0, 7); ctx.fill(); p.outline(ellipsePts(fx, fy, 56, 56, 24), true, 6); } }
-  ctx.save(); ctx.translate(480, 1330); ctx.rotate(0.16); ctx.translate(-480, -1330);
+  ctx.save(); ctx.translate(480, 1330); ctx.rotate(0.16 + (ST.live && ST.t > 0.9 ? 0.03 * Math.exp(-(ST.t - 0.9) * 7) * Math.sin(ST.t * 38) : 0)); ctx.translate(-480, -1330);
   phoneBody(480, 1130, 270, 440, '#1d2a2a', (x, y, w, h) => {
     ctx.fillStyle = '#3a5a52'; ctx.fillRect(x + 30, y + h * 0.3, w - 60, h * 0.4); ctx.fillStyle = '#bfe6f5'; ctx.fillRect(x + w * 0.42, y + h * 0.33, w * 0.4, h * 0.3);   // tiny live preview: freezer
-    recDot(x + 36, y + 34, 15); text('REC', x + 104, y + 34, 36, '#ff7b7b', 'Patrick Hand', 0, '400'); });
+    recDot(x + 36, y + 34, 15, !ST.live || Math.floor(ST.t * 3) % 2 === 0); text('REC', x + 104, y + 34, 36, '#ff7b7b', 'Patrick Hand', 0, '400'); });
   ctx.restore();
-  glow(480, 1130, 360, '255,60,60', 0.2); spark(470, 1330, 90, 140); text('tink', 330, 1190, 52, '#fff', 'Patrick Hand', -0.3, '400');
+  glow(480, 1130, 360, '255,60,60', 0.2); if (!ST.live || (ST.t > 0.88 && ST.t < 1.3)) { spark(470, 1330, 90, 140); text('tink', 330, 1190, 52, '#fff', 'Patrick Hand', -0.3, '400'); }
 });
 
 // 05 "ZOOM. IN." : over-the-shoulder onto the phone; pinch-zoom step 1 (a) and step 2 (b); dark blurry figure at the freezer
@@ -137,27 +139,28 @@ function zoomShot(step) {
   kitchenBG(1560); tintAll('120,130,170', 0.7);
   const cx = 560, cy = 860, pw = 680, ph = 940;
   phoneBody(cx, cy, pw, ph, '#06130a', (x, y, w, h) => {
-    ctx.save(); const z = step === 1 ? 1.25 : 2.0, fx = x + w * 0.5, fy = y + h * 0.5;
+    ctx.save(); const z = lerp(1.25, 2.0, step - 1), fx = x + w * 0.5, fy = y + h * 0.5;
     ctx.translate(fx, fy + 40); ctx.scale(z, z); ctx.translate(-fx, -fy - 40);
     ctx.fillStyle = '#133a1a'; ctx.fillRect(x, y, w, h);
     quad([[x + 60, y + 150], [x + w - 60, y + 150], [x + w - 60, y + h - 40], [x + 60, y + h - 40]], '#2b7a3c', pen(170, 6), 7);                // freezer wall
     quad([[x + w * 0.52, y + 210], [x + w - 100, y + 210], [x + w - 100, y + 440], [x + w * 0.52, y + 440]], '#0c2a12', pen(171, 6), 6);      // open freezer
     glow(x + w * 0.75, y + 320, 260, '170,255,170', 0.5);
-    ctx.filter = `blur(${step === 0 ? 14 : step === 1 ? 12 : 10}px)`; ctx.fillStyle = '#04100a';
+    ctx.filter = `blur(${lerp(12, 10, step - 1)}px)`; ctx.fillStyle = '#04100a';
     ctx.beginPath(); ctx.ellipse(x + w * 0.4, y + h * 0.42, 62, 70, 0, 0, 7); ctx.fill();                                                         // head
     ctx.fillRect(x + w * 0.4 - 70, y + h * 0.42 + 50, 140, 260); ctx.filter = 'none';                                                           // dark body
     ctx.restore();
     ctx.fillStyle = 'rgba(0,0,0,0.2)'; for (let yy = y; yy < y + h; yy += 7) ctx.fillRect(x, yy, w, 2);
     recDot(x + w - 140, y + 34, 13); text('REC', x + w - 80, y + 34, 32, '#d6ffd0', 'Patrick Hand', 0, '400'); text('2:13 AM', x + 140, y + 34, 32, '#d6ffd0', 'Patrick Hand', 0, '400');
-    if (step > 0) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.beginPath(); ctx.roundRect(x + w / 2 - 70, y + h - 90, 140, 60, 30); ctx.fill(); text(step === 1 ? '1.5x' : '3x', x + w / 2, y + h - 60, 40, '#d6ffd0', 'Patrick Hand', 0, '400'); ctx.restore(); }
+    if (step > 0) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.beginPath(); ctx.roundRect(x + w / 2 - 70, y + h - 90, 140, 60, 30); ctx.fill(); text(step < 1.5 ? '1.5x' : '3x', x + w / 2, y + h - 60, 40, '#d6ffd0', 'Patrick Hand', 0, '400'); ctx.restore(); }
   });
   // pinch: one right hand, thumb + finger on the glass, spread a bit more each step (step 1 -> 2)
-  const sp = step === 1 ? 60 : 140, pcx = 700, pcy = 1010, th = [pcx - sp, pcy + sp * 0.5], ix = [pcx + sp, pcy - sp * 0.5];
+  const sp = lerp(60, 140, step - 1), pcx = 700, pcy = 1010, th = [pcx - sp, pcy + sp * 0.5], ix = [pcx + sp, pcy - sp * 0.5];
   armTube([[1100, 1560], [960, 1320], [pcx + 60, 1150]], 74, MUSTARD, 34);
   armTube([[pcx + 60, 1150], [(pcx + 60 + th[0]) / 2, 1110], th], 34, SK, 35); armTube([[pcx + 60, 1150], [(pcx + 60 + ix[0]) / 2 + 20, 1080], ix], 30, SK, 36);
   hand(pcx + 60, 1160, 54, 0, SK, 72); hand(th[0], th[1], 24, 0, SK, 73); hand(ix[0], ix[1], 21, 0, SK, 74);
   ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 8; ctx.lineCap = 'round';
   for (const [p0, d] of [[th, -1], [ix, 1]]) { ctx.beginPath(); ctx.moveTo(p0[0] + d * 34, p0[1] - d * 17); ctx.lineTo(p0[0] + d * 84, p0[1] - d * 42); ctx.stroke(); } ctx.restore();
+  ctx.save(); ctx.translate(0, ST.live ? 5 * Math.sin(ST.t * 3.2) : 0);
   // Steve over-the-shoulder, back of the head: round head, spiky black crown, ear, neck, yellow collar + hoodie, red tie knot peeking at the front; spoon hand low in the bowl, away from the phone
   { const p = pen(172, 8), HC = '#2b2220', hx = 150, hy = 1130;
     quad([[hx - 70, 1290], [hx + 80, 1290], [hx + 90, 1360], [hx - 80, 1360]], SK, pen(176, 6), 6);
@@ -167,9 +170,10 @@ function zoomShot(step) {
     quad([[-90, 1360], [60, 1325], [250, 1325], [420, 1380], [470, 1560], [-90, 1560]], MUSTARD, pen(173, 7), 8);
     quad(ellipsePts(hx, 1340, 150, 40, 28), '#c98f1f', pen(179, 6), 6);
     quad([[hx + 120, 1345], [hx + 175, 1345], [hx + 160, 1400], [hx + 130, 1400]], RED, pen(180, 5), 5); }
-  { const bx = 360, by = 1470; quad(roundPoly([[bx - 110, by - 60], [bx + 110, by - 60], [bx + 70, by + 30], [bx - 70, by + 30]], 30), '#f7f3ea', pen(174, 6), 6);
+  { const bx = 360, by = 1470; ctx.save(); ctx.translate(ST.live ? 7 * Math.sin(ST.t * 7) : 0, 0); quad(roundPoly([[bx - 110, by - 60], [bx + 110, by - 60], [bx + 70, by + 30], [bx - 70, by + 30]], 30), '#f7f3ea', pen(174, 6), 6);
     armTube([[330, 1440], [400, 1430], [450, 1410]], 50, MUSTARD, 33); hand(455, 1405, 34, 0, SK, 71);
-    pen(175, 6).line([[455, 1400], [400, 1455]], 10, '#c9d0dc'); }
+    pen(175, 6).line([[455, 1400], [400, 1455]], 10, '#c9d0dc'); ctx.restore(); }
+  ctx.restore();
 }
 frame('05_a', ['ZOOM. IN.'], ['ZOOM'], () => zoomShot(1));
 frame('05_b', ['ZOOM. IN.'], ['ZOOM'], () => zoomShot(2));
@@ -206,8 +210,10 @@ function render(i) {
   title(TITLE); capText(F[Math.round(i)].cap, F[Math.round(i)].stress);
   panel(ctx, 6, 6, W - 12, H - 12, 5, null, boilFrame(0.1));
 }
-window.render = render; window.TEXTS = () => []; window.DUR = 3; window.NAMES = F.map(f => f.name);
-(async () => {
+export const STORY = { one: () => F[0].fn(), thumbs, marker, watch: () => F.find(f => f.name === '04').fn(), zoom: zoomShot, flip };
+const STANDALONE = new URLSearchParams(location.search).has('story');
+if (STANDALONE) { window.render = render; window.TEXTS = () => []; window.DUR = 3; window.NAMES = F.map(f => f.name); }
+if (STANDALONE) (async () => {
   for (const [fam, file, weight] of [['Patrick Hand', 'fonts/patrick-hand-latin-400-normal.woff2', '400'], ['Fredoka', 'fonts/fredoka-latin-600-normal.woff2', '600']]) {
     const f = new FontFace(fam, `url(${file})`, { weight }); await f.load(); document.fonts.add(f);
   }

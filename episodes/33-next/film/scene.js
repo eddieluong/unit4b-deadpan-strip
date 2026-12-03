@@ -5,6 +5,7 @@ import { W, H, ctx, INK, SK, MUSTARD, RED, spen, lerp, clamp01, seg, hash, text,
 import { capText, tint, glow, burst, PL_Y } from './props.js';
 import { pts4, kitchenBG, counter, fridge, fog, crumb, note, tray, glass, bowl } from './kitchen.js';
 import { hook, night, punch } from './keys.js';
+import { STORY, ST } from './storyfix.js';
 
 let TL = null, DUR = 27.6, LN = {};
 const eo = ease.out, eio = ease.inOut, ei = k => k * k * k;
@@ -192,7 +193,9 @@ function defineShots() {
       const k = seg(t, T_I, T_I + 0.2), cube = t < 20.6 ? eio(seg(t, 20.15, 20.6)) : null, pat = t >= 20.95 ? seg(t, 20.95, 21.4) : 0;
       const trayAt = t < 20.6 ? [800, 936] : [800, 936 + 14 * Math.sin(seg(t, 20.6, 20.9) * Math.PI)];
       const lhP = [lerp(380, 400, 0), 1130 + (pat ? -24 * Math.sin(pat * Math.PI * 2) : 0)];
-      cam(lerp(0.98, 1.04, seg(t, T_I, T_J)), 540, 1000, () => night({ t, tray: 'cavity', trayAt, cube: cube != null && t > 20.15 ? cube : null, lhP, pat, bob: t > 20.15 && t < 20.6 ? 6 * Math.sin((t - 20.15) * 20) : 0 }), 0, 70);
+      { const no = { t, tray: 'cavity', trayAt, cube: cube != null && t > 20.15 ? cube : null, lhP, pat, bob: t > 20.15 && t < 20.6 ? 6 * Math.sin((t - 20.15) * 20) : 0 };
+        if (t >= 20.7) { const zk = eio(seg(t, 20.7, 21.4)); night({ ...no, full: true, zoom: lerp(1.0, 1.75, zk), zoomY: lerp(1000, 1180, zk) }); }
+        else cam(lerp(0.98, 1.04, seg(t, T_I, T_J)), 540, 1000, () => night(no), 0, 70); }
       if (k < 1) { ctx.fillStyle = `rgba(255,255,255,${0.7 * (1 - k)})`; ctx.fillRect(0, 0, W, H); }
     }],
     // J · back at the counter, spoon frozen mid-air: Steve looks DOWN at his own tie (gaze lines, tie glow, "...")
@@ -229,13 +232,25 @@ function defineShots() {
   );
 }
 
+
+// ---------- story inserts (STORYFIX-Tap23-24, owner-approved keyframes): they replace the base shot inside their window; audio/timing untouched ----------
+const INS = [
+  [4.5, 5.8, t => cam(lerp(1.0, 1.12, seg(t, 4.5, 5.8)), 540, 1000, () => STORY.one())],                                                       // "One man." wide, alone at a table for one
+  [6.8, 8.6, t => cam(lerp(1.0, 1.1, seg(t, 6.8, 8.6)), 560, 1100, () => STORY.thumbs(kf(t, [[6.8, 0], [7.2, 0], [7.3, 1], [7.75, 1], [7.95, 0], [8.25, 0], [8.35, 1], [8.6, 1]], lin)))],   // paw grips, slides off, twice
+  [12.9, 14.3, t => cam(lerp(1.0, 1.08, seg(t, 12.9, 14.3)), 540, 900, () => STORY.marker(t >= 14.15 ? 1 : 0.999 * seg(t, 12.9, 14.15)))],       // marker writes, underlines SEE
+  [14.5, 16.4, t => cam(lerp(1.0, 1.08, seg(t, 14.5, 16.4)), 520, 1100, () => STORY.watch())],                                                  // phone on the fruit bowl, REC, tink at 15.4
+  [18.0, 19.5, t => cam(lerp(1.0, 1.06, seg(t, 18.0, 19.5)), 540, 1000, () => STORY.zoom(kf(t, [[18.0, 1], [18.5, 1], [18.95, 2]], eio)))],     // OTS: two pinch-zoom steps
+  [23.95, 24.6, t => cam(lerp(1.0, 1.05, seg(t, 23.95, 24.6)), 540, 1000, () => STORY.flip(t >= 24.28))],                                         // "ANYONE": hand flips the phone face-down
+];
+
 function render(t) {
   window.T_NOW = t;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'none'; ctx.globalAlpha = 1;
   paper(ctx, W, H, 11);
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
   let k = 0; while (k + 1 < SHOTS.length && SHOTS[k + 1][0] <= t) k++;
-  SHOTS[k][1](t);
+  const ins = INS.find(([a, b]) => t >= a && t < b);
+  if (ins) { ST.live = true; ST.t = t - ins[0]; ins[2](t); } else SHOTS[k][1](t);
   ctx.restore();
   title(['POV: someone put the', 'ice tray back EMPTY']);
   panel(ctx, 6, 6, W - 12, H - 12, 5, null, boilFrame(t));

@@ -1,6 +1,6 @@
 # Tập 23 — Forgot Why · release metadata (draft 2026-12-03)
 
-Files: `Tap23-forgot-why.mp4` (28.9 s, 12.9 MB), `Tap23-forgot-why-crf27.mp4` (5.8 MB, for the 10 MB upload tool), `Tap23-sheet.png` (2 s), `Tap23-sheet-0.5s.png`, thumbnails `thumb_A/B/C.png` + `thumbsheet.png` (source `film/thumbsheet.py`, `film/thumbsnap.mjs`; set the cover by hand in Studio).
+Files: `Tap23-forgot-why.mp4` (28.9 s, 12.3 MB), `Tap23-forgot-why-crf27.mp4` (5.7 MB, for the 10 MB upload tool), `Tap23-sheet.png` (2 s), `Tap23-sheet-0.5s.png`, thumbnails `thumb_A/B/C.png` + `thumbsheet.png` (source `film/thumbsheet.py`, `film/thumbsnap.mjs`; set the cover by hand in Studio).
 
 ## Thumbnails (nothing important below y 1536, no punch-line spoiler, caption-free frames)
 - **A (recommended)** (8.5/10): WHY…?: the hook frame, giant empty "!" bubble, raised finger, mug in hand; reads the whole premise at phone size.
@@ -41,3 +41,4 @@ Recommended thumbnail A. Suggestions NOT applied (repo rules win): 70-char title
 
 ## QA (tools/qa_video.py --punch 24.25)
 duration 28.9 s · punchline 83.9 % (70–85) · no static ≥ 3 s · hook diff 0-1.0 s 17.5 (≥ 4) · first 1.8 s -16.8 dBFS · -14.0 LUFS, true peak -3.4 dB · RESULT PASS
+Story-shot pass (2026-12-03): tally insert 3.9-4.8, sofa "?" bubble 7.2, fridge POV 8.8, rewind path 11.3-14.3, sit-on-bubble pop 15.6, OTS big mug 21.0, spout insert 23.55; audio/events/punch unchanged.

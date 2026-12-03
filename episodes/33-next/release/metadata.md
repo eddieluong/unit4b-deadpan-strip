@@ -1,6 +1,6 @@
 # Tập 24 — The Empty Ice Tray · release metadata (draft 2026-12-03)
 
-Files: `Tap24-ice-tray.mp4` (27.6 s, 11.2 MB), `Tap24-ice-tray-crf27.mp4` (4.5 MB, for the 10 MB upload tool), `Tap24-sheet.png` (2 s), `Tap24-sheet-0.5s.png`, thumbnails `thumb_A/B/C.png` + `thumbsheet.png` (source `film/thumbsheet.py`, `film/thumb.mjs`, `film/thumb.js`; set the cover by hand in Studio).
+Files: `Tap24-ice-tray.mp4` (27.6 s, 11 MB), `Tap24-ice-tray-crf27.mp4` (4.5 MB, for the 10 MB upload tool), `Tap24-sheet.png` (2 s), `Tap24-sheet-0.5s.png`, thumbnails `thumb_A/B/C.png` + `thumbsheet.png` (source `film/thumbsheet.py`, `film/thumb.mjs`, `film/thumb.js`; set the cover by hand in Studio).
 
 **Slot: Tập 24 public 06/12 08:00 VN (GMT+7).**
 
