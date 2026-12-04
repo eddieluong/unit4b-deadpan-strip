@@ -4,6 +4,7 @@ Lemo-Opuscar style (`styles/deadpan-strip/`). Cast and premise in README.md and 
 
 ## Before any episode work
 - Read `styles/deadpan-strip/PREPRODUCTION.md`, `QA.md`, `JOKES.md` and the last 3 entries of `channel/PERFORMANCE.md`.
+- Read `channel/NEXT-VIDEOS.md` (short list: YPP variety rotation, hook data, story shots, Studio steps) and run `tools/repeat_check.py` before the script gate.
 - Deliver the script table (speaker, VO/in-scene, line, emotion, intensity 1–5, stressed word, picture, motion reason)
   + emotion arc and STOP for the owner's OK; then 3 key stills; then voice; only then render.
 - Joke ideas: `.claude/skills/unit4b-joke-lab`. Used jokes: `episodes/BANK.md`.
