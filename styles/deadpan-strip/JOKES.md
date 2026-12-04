@@ -63,7 +63,7 @@ for the next episodes (test on one episode, compare retention with Tập 1–2, 
 | **Dad joke + crushing reaction** | A proud, terrible pun; a silent beat; then the room's reaction is the real joke. The worse the pun, the better. | Ted tells, Penny kills it, Nana threatens |
 | **Sarcastic one-liner** | A long, earnest line answered by two or three dry words. | Ted, Penny, Snuggles |
 
-**Titles**: name the situation, not the joke. "POV: your landlord is 8", "When the previous tenant never left", "My neighbor is 78 and terrifying". Keep under 50 characters. **Form (owner OK 2026-11-30):** first person ("I …", "My …") or "POV: …" first, 3–6 words if possible; no emoji, no "…", and only `#shorts` as a hashtag in the title (others go in the description). Data: 35 of the top 40 titles ≤ 50 chars; emoji, "…" and 3+ hashtags all lower views (`research/viral/2026-11-27-top-channels/TITLES-HOOKS.md`).
+**Titles**: name the situation, not the joke. "POV: your landlord is 8", "When the previous tenant never left", "My neighbor is 78 and terrifying". Keep under 50 characters. **Form (owner OK 2026-11-30):** first person ("I …", "My …") or "POV: …" first, 3–6 words if possible; no emoji, no "…", and only `#shorts` as a hashtag in the title (others go in the description). Data: 35 of the top 40 titles ≤ 50 chars; emoji, "…" and 3+ hashtags all lower views (`research/viral/2026-11-27-top-channels/TITLES-HOOKS.md`). **Rotation (2026-12-04, YPP):** no title shape more than 2 of any 5 in a row (POV / I-My / question / quote / statement); rotate lead, format and punch type too (`channel/YPP-VARIETY.md` §4).
 
 ## 3. Faces that sell the joke
 

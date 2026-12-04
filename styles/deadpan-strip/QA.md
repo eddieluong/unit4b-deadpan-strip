@@ -34,6 +34,7 @@ and exits non-zero on a failure. Run it, then do the rest by eye on a contact sh
 - [ ] The joke works for a first-time viewer who knows nothing about the cast.
 - [ ] Any rule the joke depends on (a holiday, a season, a local custom such as daylight saving time) is shown or said on screen before the joke uses it; the international audience may not have it.
 - [ ] Not already in `episodes/BANK.md`.
+- [ ] **Not templated (YPP, 2026-12-04):** `python3 tools/repeat_check.py --title … --thumb … --punch … --cast … --format … --topic … --desc …` prints PASS. Limits and the rotation pool are in `channel/YPP-VARIETY.md` §4: title shape, lead, format, punch type and place.
 
 ### Script
 - [ ] **Hook in 1.5 s:** frame 1 is the strangest or most telling image (cold open with the outcome is allowed and often best), plus an on-screen title line ("POV: …").
@@ -67,6 +68,7 @@ and exits non-zero on a failure. Run it, then do the rest by eye on a contact sh
 
 ### Delivery
 - [ ] Pinned comment / caption asks a question the viewer can answer from their own life.
+- [ ] Description written fresh: line 1 is a detail from this episode (not "POV: …"); no reused closing question; ≤ 3 topic hashtags + #shorts. The thumbnail does not repeat the title's words.
 - [ ] 48 h after posting (and again at 7 days): fill an entry in `channel/PERFORMANCE.md` (numbers, retention drop, keep / fix, rules changed, next test), then move each new rule into this file or `JOKES.md`.
 - [ ] Watch the whole thing once as a viewer: where would you swipe away? Fix that moment first.
 - [ ] Score with `scorecard.md` after the render, not only the script.
