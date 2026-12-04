@@ -11,7 +11,8 @@ Files: `Tap24-ice-tray.mp4` (27.6 s, 11 MB), `Tap24-ice-tray-crf27.mp4` (4.5 MB,
 
 ## YouTube Short
 - Titles (≤ 60 with tag, situation-first):
-  - A **(RECOMMENDED)**: `POV: someone put the ice tray back EMPTY #shorts` (47; burned-in line)
+  - **LIVE (renamed 2026-12-04, YPP title rotation):** `Who keeps putting the ice tray back empty? #shorts`
+  - A (uploaded 2026-12-03, replaced): `POV: someone put the ice tray back EMPTY #shorts` (47; burned-in line)
   - B: `Whoever keeps doing this to me... #shorts` (40; accusation, mystery)
   - C: `I set up a camera for the ice tray thief #shorts` (48; payoff promise)
 - Description (first 125 chars = hook):

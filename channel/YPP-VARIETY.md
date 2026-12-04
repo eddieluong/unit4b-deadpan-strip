@@ -82,3 +82,16 @@ Topics still come from the joke lab and BANK checks, and each script still goes 
 - [TechCrunch, 2025-07-09: crackdown on mass-produced and repetitive videos](https://techcrunch.com/2025/07/09/youtube-prepares-crackdown-on-mass-produced-and-repetitive-videos-as-concern-over-ai-slop-grows)
 - [TechCrunch, 2026-07-20: YouTube clarifies policies around AI slop](https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/)
 - [youtube-agent-skill (MIT)](https://github.com/jakeschincariol/youtube-agent-skill)
+
+## 7. Owner answers (2026-12-04) and what was done
+Owner: "1. khai yes · 2. tự chỉnh đi · 3. đổi tiêu đề · 4. có".
+
+1. **AI use: stays "No", on the evidence.**
+   - Owner's rule is to declare Yes when a listed case applies.
+   - Studio lists exactly 4 cases: making a real person appear to say or do something; altering footage of a real event or place; generating a realistic-looking scene; AI music that is the main focus of the video.
+   - ElevenLabs voices for cartoon characters fit none of the 4, and the background music is not the focus. So "No" is the truthful answer, and a "Yes" would add a wrong "altered or synthetic" label.
+   - **Rule:** answer Yes the day an episode hits one of the 4 cases (e.g. a realistic photo background, a real person's voice, or an AI song as the joke). Check this on every upload.
+2. **Rotation.** The §4 limits and the §5 plan are adopted as written. One adjustment: Tập 24 now has a question title, so Tập 28's question title is the 2nd in 5 (allowed).
+3. **Tập 24 renamed** in Studio to "Who keeps putting the ice tray back empty? #shorts". Checked after a reload.
+4. **About text published:** "An original animated series, written and directed by one creator. Every episode starts from a real everyday problem and tells its own story, with a different neighbour from the building stepping in." Also "New shorts every week" → "New shorts most days".
+   - Promise to keep: neighbours (Nana, Penny) must actually lead episodes, per §5.
