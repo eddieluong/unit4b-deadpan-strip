@@ -1,5 +1,7 @@
 # Why every Short stops at ~1K and what we change (Opus, 2026-12-05). STATUS: waiting for the owner's OK
 
+> **2026-12-05, owner:** too crude. The cause is craft (storytelling + animation): see `channel/DIAGNOSIS-craft-2026-12.md`. The numbers below stand.
+
 Owner (2026-12-05): "the swipe rate is very high; YouTube only tests the videos and doesn't recommend them".
 Data: `data/analytics/studio-2026-12-05.md` (all 23 public Shorts, read 5 Dec). Hook sheet: `channel/sheets/hook_Tap19-23.png` (0.1 / 1.5 / 4 / 7 s of Tập 19–23).
 
