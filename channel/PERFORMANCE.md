@@ -259,3 +259,19 @@ Frame 1 (0.2 s) of each: 13 a giant ICE/FIRE dial + half-blue/half-red Steve · 
 - **Lesson 3, stayed ≠ held:** 14 and 15 lost the swipe (34 %) but those who stayed watched 90–97 %. The bodies work; the losses are in the first second. Fix the hook, don't rewrite the middle.
 - **Lesson 4, slot (weak):** 16 went out at 23:34 and got 376 views (VN 60 %); 17 at 22:58 got 1,241 with US 30 %. Not a clean read (16's object-only frame too). Until tested: no public time after 22:00 VN; note the exact time.
 - **No change:** comments 0, subs +0–2 per Short: nothing asks for a reply yet. Not tested here; a candidate for Tập 21–22 (ending line that invites "me too").
+
+## Post-mortem Tập 19–23 (read 2026-12-05 ~09:00 VN) — the swipe collapse
+Source: Studio, read by a Sonnet agent (Chrome profile "sweet kurt"), `data/analytics/studio-2026-12-05.md`. Plan: `channel/PLAN-retention-2026-12.md`.
+| | 19 Password | 20 Wrong Wave | 21 Sneeze | 22 Phone Face | 23 Forgot Why (1 h) |
+|---|---|---|---|---|---|
+| Views | 1,711 | 1,367 | 1,138 | 1,049 | 234 |
+| Stayed | **59.6 %** | 52.3 % | 38.5 % | **18.9 %** | **18.2 %** |
+| % viewed / AVD | 79.6 % / 0:21 | 63.9 % / 0:17 | 56.5 % / 0:16 | 66.6 % / 0:17 | n/a / 0:13 |
+| Likes / comments / shares / subs | 7/0/0/0 | 14/1/0/1 | 10/0/0/0 | 5/0/0/0 | 0/–/0/– |
+| Top geo | US 38 % | PH 41 % | US/PH 15 % | VN 32 %, US 22 % | n/a |
+| Curve | smooth, no cliff | drop at 0:04–0:05 | steps at 0:05–0:10 | drop 0:04–0:09 + end cliff (45 → 15 %) | not ready |
+- **Lesson 1, frame 1:** 22 (phone covers the face, dark frame) and 23 (big white bubble, small calm Steve, no conflict) broke the face + conflict rule, and stayed fell to 18 %. 19 and 20 kept it.
+- **Lesson 2, 0:04–0:09:** where the second beat is Steve explaining to camera (20, 21, 22), 30–50 points leave. 19 has no such step.
+- **Lesson 3, ending:** % viewed never passes 100 %. Loop endings aren't rewatched; 22 has an end cliff.
+- **Lesson 4, engagement:** lifetime 9 comments and 1 share. No "push" signal beyond the swipe.
+- Channel: every Short still gets one ~1.1–1.5K test batch and stops; 28 days 22.3K views, +13 subs (18 total), VN 36 %, US 17 %.
