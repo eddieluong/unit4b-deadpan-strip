@@ -1,0 +1,2 @@
+5101 {"lines": [{"id": "l1", "start": 0.14, "end": 0.86, "dur": 0.72, "words": 1}, {"id": "l2", "start": 1.82, "end": 2.55, "dur": 0.73, "words": 1}, {"id": "l3", "start": 3.73, "end": 5.2, "dur": 1.47, "words": 4}], "words_per_s": 2.05, "take_s": 5.2, "gaps": [0.96, 1.18]}
+6202 {"lines": [{"id": "l1", "start": 0.04, "end": 0.6, "dur": 0.56, "words": 1}, {"id": "l2", "start": 1.48, "end": 2.01, "dur": 0.53, "words": 1}, {"id": "l3", "start": 2.34, "end": 4.33, "dur": 1.99, "words": 4}], "words_per_s": 1.95, "take_s": 4.88, "gaps": [0.88, 0.33]}

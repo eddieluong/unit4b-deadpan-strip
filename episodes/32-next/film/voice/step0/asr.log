@@ -1,0 +1,8 @@
+5101_l1.wav 0.88 [['Fridge?', np.float64(0.0), np.float64(0.48)]]
+5101_l2.wav 0.89 [['No?', np.float64(0.0), np.float64(0.38)]]
+5101_l3.wav 1.51 [['Old', np.float64(0.0), np.float64(0.16)], ['trick,', np.float64(0.16), np.float64(0.4)], ['go', np.float64(0.78), np.float64(1.04)], ['back.', np.float64(1.04), np.float64(1.28)]]
+6202_l1.wav 0.72 [['fridge', np.float64(0.0), np.float64(0.24)]]
+6202_l2.wav 0.69 [['No.', np.float64(0.0), np.float64(0.26)]]
+6202_l3.wav 2.15 [['Old', np.float64(0.0), np.float64(0.5)], ['trick', np.float64(0.5), np.float64(0.76)], ['go', np.float64(0.76), np.float64(1.44)], ['back', np.float64(1.44), np.float64(1.76)]]
+take_5101.wav 5.2 [['Fridge?', np.float64(0.0), np.float64(0.6)], ['No?', np.float64(1.48), np.float64(2.1)], ['Old', np.float64(3.0), np.float64(3.78)], ['trick,', np.float64(3.78), np.float64(4.06)], ['go', np.float64(4.66), np.float64(4.72)], ['back.', np.float64(4.72), np.float64(4.96)]]
+take_6202.wav 4.88 [['Fridge?', np.float64(0.0), np.float64(0.38)], ['No?', np.float64(1.12), np.float64(1.7)], ['Old', np.float64(2.52), np.float64(2.76)], ['trick.', np.float64(2.76), np.float64(3.02)], ['Go', np.float64(3.76), np.float64(3.76)], ['back.', np.float64(3.76), np.float64(4.06)]]

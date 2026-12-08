@@ -4,6 +4,6 @@
 <body><canvas id="c" width="1080" height="1920"></canvas>
 <script type="module">
   // ?stills=1 → the 3 approved key stills (stills.js); default → the full film (scene.js)
-  { const q = new URLSearchParams(location.search); import(q.has('story') ? './story.js' : q.has('thumb') ? './thumb.js' : q.has('stills') ? './stills.js' : './scene.js'); }
+  { const q = new URLSearchParams(location.search); import(q.has('step0') ? './step0/beat.js' : q.has('story') ? './story.js' : q.has('thumb') ? './thumb.js' : q.has('stills') ? './stills.js' : './scene.js'); }
 </script>
 </body></html>

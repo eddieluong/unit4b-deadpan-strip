@@ -36,6 +36,7 @@ Re-make Tập 23 at 0:09–0:15 with the pose library, timing and expressions, p
 - **The owner judges only this.**
 - If it is clearly better, the library goes into `lib/` and Tập 25 starts.
 - If it isn't, we stop and choose craft option C (a different animation tool) before making more Shorts.
+- **2026-12-08: rendered, waiting for the owner's verdict.** Sheet + mp4: `channel/sheets/step0-tap23-old-vs-new.{png,mp4}`; spec `episodes/32-next/film/step0/SPEC.md`; rig `episodes/32-next/film/lib/rig_v3.js`; voice one take seed 5101, ~2.8 words/s by delivery (word time), no speed/atempo, -13.7 LUFS.
 
 ## 3. The three Shorts (December, all start from a real everyday problem)
 Rotation per YPP-VARIETY §5 (lead / format / punch / title / place). Topics are new, with no repeats in BANK. They are seasonal, but still make sense after Christmas.
