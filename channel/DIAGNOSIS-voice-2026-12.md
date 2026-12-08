@@ -1,4 +1,4 @@
-# Diagnosis: voices (Opus, 2026-12-05). STATUS: waiting for the owner's OK
+# Diagnosis: voices (Opus, 2026-12-05). STATUS: approved 2026-12-08 as part of PLAN-Tap25-27 (no human voice: option C dropped)
 
 **Owner (2026-12-05):** "The voices don't sound right either. Use the youtube skill to find and fix it."
 
@@ -25,7 +25,7 @@ Sources:
 | # | Change | Rule |
 |---|---|---|
 | F1 | **One take per character.** Generate all of a character's lines in one v3 call (the lines in order, with short stage cues), then split on silence. Keep 2 seeds of the *whole* take, not per line. | VOICE_PROSODY "one take" (already written, now enforced in voice_gen.py) |
-| F2 | **Pace 150–170 wpm** while speaking. Default speed 1.15–1.2 on v3; gaps between lines ≤ 0.3 s unless it is the hold before the punch. | QA: wpm printed by the voice step; fail < 140 |
+| F2 | **Pace ~2.4 words/s (~145 wpm)** from livelier delivery, not from speed/atempo (PREPRODUCTION #15: ×1.12 felt too fast). Gaps 0.25–0.3 s, except the hold before the punch. One notch up from ≈ 2.0. | words/s printed by the voice step |
 | F3 | **Energy map, not one mood.** Steve talks at normal volume, *to someone* (the cat, himself, the object), with real reactions: annoyed, sure, surprised, panicked. Only the punch line is flat. "muttered" at most once per episode. | Script table: the emotion column must change on every line; intensity uses at least 3 values |
 | F4 | **No "…" in lines.** Use a full stop or a dash. | already in VOICE_PROSODY |
 | F5 | **One narrator.** Snuggles V.O. is off by default. When used: one line, after 0:10, and only over an on-screen event. The aside rotation (YPP §5) still applies. | PLAN-retention B (already proposed) |
