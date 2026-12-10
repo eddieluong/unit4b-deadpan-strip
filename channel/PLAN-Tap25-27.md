@@ -36,7 +36,7 @@ Re-make Tập 23 at 0:09–0:15 with the pose library, timing and expressions, p
 - **The owner judges only this.**
 - If it is clearly better, the library goes into `lib/` and Tập 25 starts.
 - If it isn't, we stop and choose craft option C (a different animation tool) before making more Shorts.
-- **2026-12-08: rendered, waiting for the owner's verdict.** Sheet + mp4: `channel/sheets/step0-tap23-old-vs-new.{png,mp4}`; spec `episodes/32-next/film/step0/SPEC.md`; rig `episodes/32-next/film/lib/rig_v3.js`; voice one take seed 5101, ~2.8 words/s by delivery (word time), no speed/atempo, -13.7 LUFS.
+- **2026-12-08: rendered, waiting for the owner's verdict** (asked again in §6, 2026-12-10). Sheet + mp4: `channel/sheets/step0-tap23-old-vs-new.{png,mp4}`; spec `episodes/32-next/film/step0/SPEC.md`; rig `episodes/32-next/film/lib/rig_v3.js`; voice one take seed 5101, ~2.8 words/s by delivery (word time), no speed/atempo, -13.7 LUFS.
 
 ## 3. The three Shorts (December, all start from a real everyday problem)
 Rotation per YPP-VARIETY §5 (lead / format / punch / title / place). Topics are new, with no repeats in BANK. They are seasonal, but still make sense after Christmas.
@@ -97,3 +97,39 @@ Publish slots (07:00–08:00 VN): around 13, 16 and 19 Dec, if Step 0 passes by 
 1. OK on the new baseline (§1) and on shipping it all at once in Tập 25?
 2. OK on the 3 topics (wrapping paper / last-minute gift / Secret Santa)? Swap any one.
 Answered 2026-12-08: 1 ok, 2 ok, 3 no (TTS only; voice option C is dropped), 4 later. Until the phone is verified, the Tập 27 question goes in description line 1 + the last spoken line, with no pinned comment.
+
+## 6. Addendum 2026-12-10: three Shorts on three days (11, 12, 13 Dec). STATUS: waiting for the owner's OK
+**Owner (2026-12-10):** "Plan the next 3 videos, posted on the next 3 days."
+
+### 6.1 What changes against §3 and why
+- **Order.** Only Steve has the new rig (`episodes/32-next/film/lib/rig_v3.js`, Step 0). Nana and Penny need their own rigs (one day each).
+  So the Steve-led Short goes first:
+
+  | Day (07:00–08:00 VN) | Short | Lead | Rig needed | Test variable |
+  |---|---|---|---|---|
+  | **Fri 11 Dec** | "The last-minute gift" (was Tập 26) → **Tập 25** | Steve | ready | none: **the new baseline** (~22 s) |
+  | **Sat 12 Dec** | "Nana saves the wrapping paper" (was Tập 25) → **Tập 26** | Nana | build on 10–11 Dec | **length 18–19 s** vs Tập 25's ~22 s |
+  | **Sun 13 Dec** | "Secret Santa rules" → **Tập 27** | Penny | build on 11–12 Dec | **engagement ending** (question in description line 1 + last spoken line; no pinned comment until the phone is verified) |
+
+- **Stop rule, moved earlier.** A day apart, Tập 25's 24 h read lands only as Tập 26 goes out. So we read **Tập 25 at 1 h and ~20 h** (Chrome, UNIT 4B account, not "sweet kurt"):
+  if stayed is **< 35 % at ~20 h**, Tập 26 and 27 stay private and we re-plan. They are made in advance either way.
+- **Topics, premises, frame 1, punch, loop, title shapes:** unchanged from §3 (approved 2026-12-08). The one exception is the episode numbers above.
+
+### 6.2 Day by day
+| When | Step | Model / session | Gate |
+|---|---|---|---|
+| **Thu 10 Dec, now** | Owner: Step 0 verdict + this order (one message) | owner | **gate 0** |
+| 10 Dec | Joke lab pass + `repeat_check.py` PASS for all three. **Three script tables in ONE file** (`channel/scripts-Tap25-27.md`), with the new columns (4–9 s event, counterpoint, pose + face per line). Skill pass: `/youtube hook`, `/youtube shorts` | **Opus** (this kind of session) | **owner OK on all 3 at once** |
+| 10 Dec | Steve pose library to ~18 poses + 12 faces (from rig_v3); Nana rig started | Sonnet agent | — |
+| 10 Dec evening | Tập 25: 3 key stills + 0/0.5/1 s hook strip, one sheet | Sonnet | **owner OK** |
+| 10 Dec night | Tập 25: voice (one take, 2 seeds, 2.3–2.6 w/s, no atempo), render, QA (2 s sheet, hook, punch 70–85 %, −14 LUFS, loop check); title/thumbnail/description (`youtube-seo-*` skills) | Sonnet; Opus review | QA PASS → owner picks video + thumbnail + title in one message, schedules 11 Dec 07:00 |
+| Fri 11 Dec | Tập 26 (Nana): rig finished, stills → voice → render → metadata. Tập 25 1 h read (08:00) | Sonnet; Opus review | owner OK on stills; owner picks |
+| Sat 12 Dec | Tập 25 ~20 h read → **stop rule**. Tập 27 (Penny): rig, stills → voice → render → metadata. Tập 26 1 h read | Sonnet; Opus review | stop rule; owner picks |
+| Sun 13 Dec | Tập 27 goes out. 48 h post-mortem of 25 into PERFORMANCE.md | Sonnet reads, Opus writes | — |
+| 14–20 Dec | 48 h / 7 d post-mortems; move the new rules into PREPRODUCTION #15 / JOKES §1 (the §1 table) | Opus | — |
+
+### 6.3 Risks
+- **Three days is tight for the gates.** If a gate slips, the Short moves to the next free morning. We don't skip QA.
+  The topics are seasonal, so the latest date for all three is ~20 Dec.
+- **New rigs (Nana, Penny) are new code.** If the Nana rig isn't ready by 11 Dec noon, swap 12 ↔ 13 only if Penny is ready; otherwise post Tập 26 on 13 Dec and Tập 27 on 14 Dec.
+- **YPP variety:** three Christmas topics in a row are fine because lead, format, punch, title shape and place all rotate (§3). `repeat_check.py` must PASS on each.
