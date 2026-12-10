@@ -133,3 +133,8 @@ Answered 2026-12-08: 1 ok, 2 ok, 3 no (TTS only; voice option C is dropped), 4 l
   The topics are seasonal, so the latest date for all three is ~20 Dec.
 - **New rigs (Nana, Penny) are new code.** If the Nana rig isn't ready by 11 Dec noon, swap 12 ↔ 13 only if Penny is ready; otherwise post Tập 26 on 13 Dec and Tập 27 on 14 Dec.
 - **YPP variety:** three Christmas topics in a row are fine because lead, format, punch, title shape and place all rotate (§3). `repeat_check.py` must PASS on each.
+
+### 6.4 Owner 2026-12-10: "tự review và làm đi" (review it yourself and go)
+- **Step 0 verdict (Opus self-review): PASS.** New beat clearly better: a face per line, snap timing, one model, depth, clean frame. Weak spots carried into the library: hands in grips read like thumbs-up, dark grades. The PREPRODUCTION #15 / JOKES §1 changes in §1 now apply.
+- **Order changed again:** `repeat_check.py` fails any Steve lead (5 of the last 5). Final: **Tập 25 Nana (11 Dec) → Tập 26 Penny (12 Dec) → Tập 27 Steve (13 Dec)**, the YPP §5 order. Length is not tested separately (18.5 / 21 / 22 s); Tập 26 tests the engagement ending.
+- Scripts: `episodes/SCRIPTS-Tap25-27.md` (self-reviewed). Production brief for the agents: `episodes/PRODUCTION-BRIEF-Tap25-27.md`. The stop rule (Tập 25 < 35 % at ~20 h → hold 26–27) stays.
