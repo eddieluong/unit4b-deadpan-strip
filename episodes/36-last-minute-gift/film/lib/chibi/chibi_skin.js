@@ -393,7 +393,7 @@ function drawChar(kind, c, cam, pose = {}, o = {}) {
   hp(aR, P.hR, 1);
   if (o.propL) o.propL(wpL);
   const ret = (A) => Object.assign([A.W[0] * K * 1, -A.W[1] * K], { x: A.W[0] * K, y: -A.W[1] * K });
-  return { head: [Cn[0] * K, -Cn[1] * K], hand: wp, handL: wpL, hipY: -G.hipY * K, floor: cam.floor, rh: ret(aR), lh: ret(aL), shR: [G.shR[0] * K, -G.shR[1] * K], S: [S[0] * K, -S[1] * K], scale: cam.s };
+  return { sk: { G, cam, o: { ikR: o.ikR, ikL: o.ikL }, P }, head: [Cn[0] * K, -Cn[1] * K], hand: wp, handL: wpL, hipY: -G.hipY * K, floor: cam.floor, rh: ret(aR), lh: ret(aL), shR: [G.shR[0] * K, -G.shR[1] * K], S: [S[0] * K, -S[1] * K], scale: cam.s };
 }
 
 export const drawSteve = (c, cam, pose, o) => drawChar('steve', c, cam, pose, o);

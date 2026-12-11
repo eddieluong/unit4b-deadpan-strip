@@ -1,0 +1,42 @@
+"""Per-frame (30 fps) head margin + face-overlap check from scene.js DBG hook.
+Usage: node dbg_probe.mjs out/tmp/dbg.json 1 && python3 check_margins.py out/tmp/dbg.json [out.txt]"""
+import json, sys, math
+rows = json.load(open(sys.argv[1])); GEST = set();
+for r_ in rows:
+    for g in r_['rig']:
+        for n_, tg in (('hand', g['tgR']), ('handL', g['tgL'])):
+            if tg and math.hypot(tg[0] - g['hx'], tg[1] - g['hy']) < g['hr']: GEST.add((round(r_['t'], 3), g['kind'] + '.' + n_))
+outp = sys.argv[2] if len(sys.argv) > 2 else 'out/review/margins.txt'
+M = 40; PAN = {'L': (0, 538), 'R': (542, 1080)}
+def half(x): return 'L' if x < 540 else 'R'
+fails = {}
+for r in rows:
+    t = r['t']
+    if t >= 21.9: continue
+    for h in r['heads']:
+        ph = 'L' if h['kind'] == 'steveL' else 'R'; lo, hi = PAN[ph]
+        d = min(h['x'] - h['r'] - lo, hi - (h['x'] + h['r']))
+        top = h['y'] - h['r']
+        if d < M and h['kind'] != 'clerk': fails.setdefault(('EDGE', h['kind']), []).append((t, f'margin {d:.0f}px'))
+        fr = 0.55 * h['r']
+        for o in r['items']:
+            if half(o['x']) != ph or o['n'].startswith(h['kind'] + '.') and False: continue
+            if o['n'].startswith(h['kind'] + '.') or o['n'] in ('candle', 'lid') or o['n'].startswith('steve') or o['n'].startswith('clerk'):
+                if abs(o['x'] - h['x']) < 1e-6 and abs(o['y'] - h['y']) < 1e-6: continue
+                if (round(t, 3), o['n']) in GEST: continue   # designed hand-to-face gesture
+                if o['n'].startswith(h['kind'] + '.') : o = dict(o, r=o['r'] * 0.9)
+                dist = math.hypot(o['x'] - h['x'], o['y'] - h['y'])
+                if dist < fr + 0.55 * o['r']: fails.setdefault(('FACE', h['kind'], o['n']), []).append((t, f'dist {dist:.0f} < {fr + 0.55*o["r"]:.0f}'))
+        for g in r['heads']:
+            if g is h or half(g['x']) != ph: continue
+            if math.hypot(g['x'] - h['x'], g['y'] - h['y']) < fr + 0.62 * g['r']: fails.setdefault(('FACE', h['kind'], 'head:' + g['kind']), []).append((t, 'heads overlap'))
+lines = []
+for k, v in sorted(fails.items(), key=lambda kv: kv[1][0][0]):
+    # collapse consecutive frames into ranges
+    rng = []; s = p = v[0][0]
+    for t, _ in v[1:]:
+        if t - p > 0.04: rng.append((s, p)); s = t
+        p = t
+    rng.append((s, p)); lines.append(f"{' '.join(k)}: " + ', '.join(f'{a:.2f}-{b:.2f}' for a, b in rng))
+res = 'FAIL' if lines else 'PASS'
+open(outp, 'w').write('\n'.join(lines + [res]) + '\n'); print('\n'.join(lines + [res]))

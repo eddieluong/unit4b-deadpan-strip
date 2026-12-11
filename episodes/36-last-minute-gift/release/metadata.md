@@ -1,4 +1,4 @@
-# Tap 27 — My gift plan vs. me at 11:58 PM — post Tue 15 Dec 07:00 VN (re-run repeat_check after Tập 25–26 are logged)
+# Tập 27 — My gift plan vs. me at 11:58 PM — post Tue 15 Dec 07:00 VN (re-run repeat_check after Tập 25–26 are logged)
 
 **Title (48):** My gift plan vs. me at 11:58 PM #shorts
 
