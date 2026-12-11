@@ -102,7 +102,7 @@ function prep(kind, pose) {
   P.roll = (P.roll || 0) + clamp((P.lean - C.DEF.lean * 1.45) * 0.55 + (P.neck - C.DEF.neck * 1.35) * 0.35, -24, 24);
   if (P.sq !== 1) P.sq = 1 + (P.sq - 1) * 2;
   for (const k of ['l1', 'l2']) { const [h, kn, a] = P[k]; P[k] = [h * 1.4, kn * 1.45, a]; }
-  if (kind !== 'ted' && big > 0.55) P.lift = (P.lift || 0) + 1.2 * big;
+  if (kind !== 'ted' && big > 0.55) P.lift = (P.lift || 0) + Math.min(1.2 * big, 0.7);   // episode copy: hop capped so feet stay within ~8 px of the floor
   return P;
 }
 
@@ -393,7 +393,7 @@ function drawChar(kind, c, cam, pose = {}, o = {}) {
   hp(aR, P.hR, 1);
   if (o.propL) o.propL(wpL);
   const ret = (A) => Object.assign([A.W[0] * K * 1, -A.W[1] * K], { x: A.W[0] * K, y: -A.W[1] * K });
-  return { head: [Cn[0] * K, -Cn[1] * K], hand: wp, handL: wpL, hipY: -G.hipY * K, floor: cam.floor, rh: ret(aR), lh: ret(aL), shR: [G.shR[0] * K, -G.shR[1] * K], S: [S[0] * K, -S[1] * K], scale: cam.s };
+  return { head: [Cn[0] * K, -Cn[1] * K], hand: wp, handL: wpL, hipY: -G.hipY * K, floor: cam.floor, rh: ret(aR), lh: ret(aL), shR: [G.shR[0] * K, -G.shR[1] * K], S: [S[0] * K, -S[1] * K], scale: cam.s, _dbg: { aR: { sh: aR.sh, E: aR.E, W: aR.W }, aL: { sh: aL.sh, E: aL.E, W: aL.W }, L1: g.L1, L2: g.L2, hipY: G.hipY, hx: g.hx, px: P.x, lift: P.lift, hideL: !!P.hideL, hideR: !!P.hideR, hideHands: !!o.hideHands, sq: P.sq, ppu, K, hR: P.hR, hL: P.hL, face: P.face } };
 }
 
 export const drawSteve = (c, cam, pose, o) => drawChar('steve', c, cam, pose, o);
