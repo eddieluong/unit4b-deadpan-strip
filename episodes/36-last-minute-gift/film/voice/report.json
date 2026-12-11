@@ -1,0 +1,133 @@
+{
+ "text": "[panicked, out of breath, sprinting] Okay. Two MINUTES. [defensive, wounded, quick] I had a PLAN this year. [surprised, staring at the shelf] Chocolate? GONE. [annoyed, tight] Gift cards? SOLD out. [panicking, shouting, desperate] No no no, I'm still SHOPPING! [relieved, quietly convincing himself] Candle. Candles are THOUGHTFUL. [smug, relaxed, easy] Nailed it. Next year, I'm EARLY.",
+ "seeds": {
+  "2701": {
+   "take_s": 18.88,
+   "asr_words": 31,
+   "script_words": 31,
+   "lines": [
+    {
+     "id": "l1",
+     "clip_s": 1.83,
+     "speech_s": 1.58,
+     "words": 3,
+     "lead": 0.0,
+     "asr": "Okay, two minutes."
+    },
+    {
+     "id": "l2",
+     "clip_s": 2.22,
+     "speech_s": 1.82,
+     "words": 6,
+     "lead": 0.15,
+     "asr": "I had a plan this year."
+    },
+    {
+     "id": "l3",
+     "clip_s": 1.52,
+     "speech_s": 1.12,
+     "words": 2,
+     "lead": 0.15,
+     "asr": "Chocolate? Gone."
+    },
+    {
+     "id": "l4",
+     "clip_s": 1.96,
+     "speech_s": 1.56,
+     "words": 4,
+     "lead": 0.15,
+     "asr": "Gift cards? Sold out."
+    },
+    {
+     "id": "l5",
+     "clip_s": 1.9,
+     "speech_s": 1.5,
+     "words": 6,
+     "lead": 0.15,
+     "asr": "No, no, no. I'm still shopping."
+    },
+    {
+     "id": "l6",
+     "clip_s": 2.42,
+     "speech_s": 2.02,
+     "words": 4,
+     "lead": 0.15,
+     "asr": "Candle. Candles are thoughtful."
+    },
+    {
+     "id": "l8",
+     "clip_s": 3.1,
+     "speech_s": 2.7,
+     "words": 6,
+     "lead": 0.15,
+     "asr": "Nailed it. Next year, I'm early."
+    }
+   ],
+   "words_per_s": 2.52
+  },
+  "3802": {
+   "take_s": 19.04,
+   "asr_words": 31,
+   "script_words": 31,
+   "lines": [
+    {
+     "id": "l1",
+     "clip_s": 2.07,
+     "speech_s": 1.82,
+     "words": 3,
+     "lead": 0.0,
+     "asr": "Okay, two minutes."
+    },
+    {
+     "id": "l2",
+     "clip_s": 2.04,
+     "speech_s": 1.64,
+     "words": 6,
+     "lead": 0.15,
+     "asr": "I had a plan this year."
+    },
+    {
+     "id": "l3",
+     "clip_s": 1.38,
+     "speech_s": 0.98,
+     "words": 2,
+     "lead": 0.15,
+     "asr": "Chocolate, gone."
+    },
+    {
+     "id": "l4",
+     "clip_s": 1.86,
+     "speech_s": 1.46,
+     "words": 4,
+     "lead": 0.15,
+     "asr": "Gift cards, sold out."
+    },
+    {
+     "id": "l5",
+     "clip_s": 2.24,
+     "speech_s": 1.84,
+     "words": 6,
+     "lead": 0.15,
+     "asr": "No, no, no. I'm still shopping."
+    },
+    {
+     "id": "l6",
+     "clip_s": 2.4,
+     "speech_s": 2.0,
+     "words": 4,
+     "lead": 0.15,
+     "asr": "Candle. Candles are thoughtful."
+    },
+    {
+     "id": "l8",
+     "clip_s": 2.94,
+     "speech_s": 2.54,
+     "words": 6,
+     "lead": 0.15,
+     "asr": "Nailed it. Next year, I'm early."
+    }
+   ],
+   "words_per_s": 2.52
+  }
+ }
+}
