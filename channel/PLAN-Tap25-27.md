@@ -138,3 +138,9 @@ Answered 2026-12-08: 1 ok, 2 ok, 3 no (TTS only; voice option C is dropped), 4 l
 - **Step 0 verdict (Opus self-review): PASS.** New beat clearly better: a face per line, snap timing, one model, depth, clean frame. Weak spots carried into the library: hands in grips read like thumbs-up, dark grades. The PREPRODUCTION #15 / JOKES §1 changes in §1 now apply.
 - **Order changed again:** `repeat_check.py` fails any Steve lead (5 of the last 5). Final: **Tập 25 Nana (11 Dec) → Tập 26 Penny (12 Dec) → Tập 27 Steve (13 Dec)**, the YPP §5 order. Length is not tested separately (18.5 / 21 / 22 s); Tập 26 tests the engagement ending.
 - Scripts: `episodes/SCRIPTS-Tap25-27.md` (self-reviewed). Production brief for the agents: `episodes/PRODUCTION-BRIEF-Tap25-27.md`. The stop rule (Tập 25 < 35 % at ~20 h → hold 26–27) stays.
+
+### 6.5 2026-12-11: all three rendered, QA PASS after one Opus-review fix round each
+- The agents hit a rate limit on 10 Dec evening, so the 11 Dec slot was missed. **New dates: Tập 25 Sat 12 Dec, Tập 26 Sun 13 Dec, Tập 27 Mon 14 Dec, all 07:00 VN.**
+- Stop rule: read Tập 25 on 13 Dec ~06:30 (~23 h). If stayed < 35 %, keep Tập 26 private (unschedule) and re-plan.
+- Known weak spots: Nana's pace is 2.0 w/s (4 seeds, livelier tags didn't help: v3 slows down on her voice); the peel arms are stylised; Plan-Steve still moves less than Real-Steve; Penny's hand still near her face at ~4 s and ~12 s.
+- Files: `episodes/34-wrapping-paper`, `35-secret-santa`, `36-last-minute-gift` → `release/` (mp4, crf27, sheet-0.5s, stills, thumbsheet, metadata.md).

@@ -1,4 +1,4 @@
-# Tập 26 — "Limit: three dollars." (Penny, Secret Santa)  — post Sat 12 Dec 07:00 VN
+# Tập 26 — "Limit: three dollars." (Penny, Secret Santa)  — post Sun 13 Dec 07:00 VN
 
 ## Title (47 chars)
 The Secret Santa Rules Got Very Specific #shorts
