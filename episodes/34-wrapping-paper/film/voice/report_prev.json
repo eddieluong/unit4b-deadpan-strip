@@ -1,0 +1,481 @@
+{
+ "nana_2601": {
+  "lines": [
+   {
+    "id": "l1",
+    "text": "Don't you DARE.",
+    "dur": 2.07,
+    "speech": 1.66,
+    "words": 3,
+    "asr": "Don't you dare.",
+    "w": [
+     [
+      "Don't",
+      0.0,
+      0.6
+     ],
+     [
+      "you",
+      0.6,
+      1.0
+     ],
+     [
+      "dare!",
+      1.0,
+      1.66
+     ]
+    ]
+   },
+   {
+    "id": "l2",
+    "text": "That paper has YEARS left in it.",
+    "dur": 2.93,
+    "speech": 2.7,
+    "words": 7,
+    "asr": "That paper has years left in it.",
+    "w": [
+     [
+      "That",
+      0.0,
+      0.24
+     ],
+     [
+      "paper",
+      0.24,
+      0.6
+     ],
+     [
+      "has",
+      0.6,
+      1.02
+     ],
+     [
+      "years",
+      1.02,
+      1.58
+     ],
+     [
+      "left",
+      1.58,
+      2.16
+     ],
+     [
+      "in",
+      2.16,
+      2.46
+     ],
+     [
+      "it.",
+      2.46,
+      2.7
+     ]
+    ]
+   },
+   {
+    "id": "l3",
+    "text": "I fold. I KEEP. I reuse.",
+    "dur": 2.93,
+    "speech": 2.9,
+    "words": 6,
+    "asr": "I fold. I keep. I reuse.",
+    "w": [
+     [
+      "I",
+      0.0,
+      0.2
+     ],
+     [
+      "fold,",
+      0.2,
+      0.56
+     ],
+     [
+      "I",
+      0.94,
+      1.14
+     ],
+     [
+      "keep,",
+      1.14,
+      1.54
+     ],
+     [
+      "I",
+      1.84,
+      2.12
+     ],
+     [
+      "re",
+      2.12,
+      2.48
+     ],
+     [
+      "-y",
+      2.48,
+      2.8
+     ],
+     [
+      "-",
+      2.8,
+      2.9
+     ]
+    ]
+   },
+   {
+    "id": "l5",
+    "text": "Forty-seven years. Never bought a ROLL.",
+    "dur": 3.43,
+    "speech": 3.18,
+    "words": 6,
+    "asr": "47 years. Never bought a roll.",
+    "w": [
+     [
+      "Forty",
+      0.0,
+      0.16
+     ],
+     [
+      "-seven",
+      0.16,
+      0.68
+     ],
+     [
+      "years",
+      0.68,
+      1.26
+     ],
+     [
+      "never",
+      1.26,
+      2.06
+     ],
+     [
+      "bought",
+      2.06,
+      2.56
+     ],
+     [
+      "a",
+      2.56,
+      2.82
+     ],
+     [
+      "row.",
+      2.82,
+      3.18
+     ]
+    ]
+   },
+   {
+    "id": "l6",
+    "text": "Now. SLOWLY.",
+    "dur": 2.26,
+    "speech": 1.52,
+    "words": 2,
+    "asr": "No. Slowly. Slowly.",
+    "w": [
+     [
+      "Now,",
+      0.0,
+      0.42
+     ],
+     [
+      "slowly.",
+      0.86,
+      1.52
+     ]
+    ]
+   },
+   {
+    "id": "l7",
+    "text": "STEVEN!",
+    "dur": 1.32,
+    "speech": 0.92,
+    "words": 1,
+    "asr": "Steven!",
+    "w": [
+     [
+      "stave",
+      0.0,
+      0.92
+     ]
+    ]
+   }
+  ],
+  "asr": "Don't you dare. That paper has years left in it. I fold. I keep. I reuse. 47 years. Never bought a roll. No. Slowly. Slowly. Steven!",
+  "words_per_s": 2.01
+ },
+ "nana_2701": {
+  "lines": [
+   {
+    "id": "l1",
+    "text": "Don't you DARE.",
+    "dur": 1.69,
+    "speech": 1.28,
+    "words": 3,
+    "asr": "Don't you dare.",
+    "w": [
+     [
+      "Don't",
+      0.0,
+      0.52
+     ],
+     [
+      "you",
+      0.52,
+      0.84
+     ],
+     [
+      "dare!",
+      0.84,
+      1.28
+     ]
+    ]
+   },
+   {
+    "id": "l2",
+    "text": "That paper has YEARS left in it.",
+    "dur": 3.14,
+    "speech": 2.92,
+    "words": 7,
+    "asr": "That paper has years left in it.",
+    "w": [
+     [
+      "That",
+      0.0,
+      0.26
+     ],
+     [
+      "paper",
+      0.26,
+      0.74
+     ],
+     [
+      "has",
+      0.74,
+      1.26
+     ],
+     [
+      "years",
+      1.26,
+      1.88
+     ],
+     [
+      "left",
+      1.88,
+      2.42
+     ],
+     [
+      "in",
+      2.42,
+      2.72
+     ],
+     [
+      "it.",
+      2.72,
+      2.92
+     ]
+    ]
+   },
+   {
+    "id": "l3",
+    "text": "I fold. I KEEP. I reuse.",
+    "dur": 3.47,
+    "speech": 3.04,
+    "words": 6,
+    "asr": "I fold, I keep, I reuse.",
+    "w": [
+     [
+      "I",
+      0.0,
+      0.18
+     ],
+     [
+      "fold,",
+      0.18,
+      0.64
+     ],
+     [
+      "I",
+      1.12,
+      1.4
+     ],
+     [
+      "keep,",
+      1.4,
+      1.86
+     ],
+     [
+      "I",
+      2.22,
+      2.58
+     ],
+     [
+      "reuse.",
+      2.58,
+      3.04
+     ]
+    ]
+   },
+   {
+    "id": "l5",
+    "text": "Forty-seven years. Never bought a ROLL.",
+    "dur": 4.01,
+    "speech": 3.74,
+    "words": 6,
+    "asr": "47 years. Never bought a roll.",
+    "w": [
+     [
+      "47",
+      0.0,
+      0.8
+     ],
+     [
+      "years",
+      0.8,
+      1.22
+     ],
+     [
+      "never",
+      1.22,
+      2.04
+     ],
+     [
+      "bought",
+      2.04,
+      2.76
+     ],
+     [
+      "a",
+      2.76,
+      3.28
+     ],
+     [
+      "roll.",
+      3.28,
+      3.74
+     ]
+    ]
+   },
+   {
+    "id": "l6",
+    "text": "Now. SLOWLY.",
+    "dur": 2.17,
+    "speech": 1.64,
+    "words": 2,
+    "asr": "No. Slowly.",
+    "w": [
+     [
+      "Now,",
+      0.0,
+      0.4
+     ],
+     [
+      "slowly.",
+      0.7,
+      1.64
+     ]
+    ]
+   },
+   {
+    "id": "l7",
+    "text": "STEVEN!",
+    "dur": 0.62,
+    "speech": 0.24,
+    "words": 1,
+    "asr": "Stephen!",
+    "w": [
+     [
+      "Ben!",
+      0.0,
+      0.24
+     ]
+    ]
+   }
+  ],
+  "asr": "Don't you dare. That paper has years left in it. I fold, I keep, I reuse. 47 years. Never bought a roll. No. Slowly. Stephen!",
+  "words_per_s": 1.9
+ },
+ "steve_2511": {
+  "lines": [
+   {
+    "id": "l9",
+    "text": "This is the same paper.",
+    "dur": 2.0,
+    "speech": 1.64,
+    "words": 5,
+    "asr": "This is the same paper.",
+    "w": [
+     [
+      "This",
+      0.0,
+      0.38
+     ],
+     [
+      "is",
+      0.38,
+      0.56
+     ],
+     [
+      "the",
+      0.56,
+      0.76
+     ],
+     [
+      "same",
+      0.76,
+      1.14
+     ],
+     [
+      "paper.",
+      1.14,
+      1.64
+     ]
+    ]
+   }
+  ],
+  "asr": "This is the same paper.",
+  "words_per_s": 3.05
+ },
+ "steve_2512": {
+  "lines": [
+   {
+    "id": "l9",
+    "text": "This is the same paper.",
+    "dur": 1.76,
+    "speech": 1.26,
+    "words": 5,
+    "asr": "This is the same paper.",
+    "w": [
+     [
+      "This",
+      0.0,
+      0.36
+     ],
+     [
+      "is",
+      0.36,
+      0.48
+     ],
+     [
+      "the",
+      0.48,
+      0.64
+     ],
+     [
+      "same",
+      0.64,
+      0.9
+     ],
+     [
+      "paper.",
+      0.9,
+      1.26
+     ]
+    ]
+   }
+  ],
+  "asr": "This is the same paper.",
+  "words_per_s": 3.97
+ }
+}
