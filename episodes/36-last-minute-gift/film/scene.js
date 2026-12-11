@@ -91,7 +91,7 @@ function giftBox(x, base, lid) {   // x = center, base y
   box(x - w / 2, base - h, w, h, '#e0505a', 6, 6);
   c.fillStyle = '#ffe27a'; c.fillRect(x - 8, base - h, 16, h); c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(x - 8, base - h, 16, h);
   if (lid.open > 0.02) {   // candle visible in the open box
-    candle(x, base - h + 24, 1.0, { sticker: true });
+    if (!lid.hide) candle(x, base - h + 24, 1.0, { sticker: true });
     c.save(); c.translate(x, base - h - 70 * lid.open); c.rotate(-0.26 * lid.open + 0.0);
     box(-w / 2 - 6, -20, w + 12, 24, '#c83f4a', 5, 6); c.fillStyle = '#ffe27a'; c.fillRect(-8, -20, 16, 24); c.restore();
   } else {
@@ -138,7 +138,7 @@ const boxX = 430, bagX0 = 340;
 function leftState(t) {
   const tc = onTwos(t);
   const o = { dir: 1, X: 225, pose: null, ikR: null, ikL: null, prop: null, bag: { x: bagX0, lift: 0 }, boxX, lid: { open: 0 }, ticks: [0, 0], mug: { x: 520, y: LTAB_TOP }, notes: false, pen: false };
-  const sway = 0.8 * Math.sin(tc * 2.1);
+  const sway = 2.2 * Math.sin(tc * 2.1);
   let k;
   if (tc < 1.7) {                                    // wrap: tying the bow
     const wob = Math.sin(tc * Math.PI * 6), wob2 = Math.cos(tc * Math.PI * 6);
@@ -184,18 +184,24 @@ function leftState(t) {
     } else o.pose = mk({ lean: 2 + 0.6 * Math.sin(tc * 2), neck: -2, turn: 0.35, face: 'smug', aR: 8, tail: 2 * Math.sin(tc * 2.4) });
     o.bag.x = bx;
   } else {                                           // the punch and after
-    o.ticks = [1, 1]; o.boxX = 410; o.bag = { x: 410, lift: 0 };
+    o.ticks = [1, 1]; o.boxX = 410; o.bag = { x: 410, lift: 0 }; o.mug = { hide: true };
     const lid = tc < 18.2 ? snapKey(tc, 16.6, { antic: 0.08, snap: 0.07, over: 0.1, settle: 0.12, aAmt: -0.12, oAmt: 1.15, uAmt: 0.96 }) : 1 - snapKey(tc, 18.2, { antic: 0.04, snap: 0.07, over: 0.08, settle: 0.1, aAmt: -0.05, oAmt: 1.05, uAmt: 0.98 });
-    o.lid = { open: cl(lid) };
-    if (tc < 18.3) {   // lid-lift on the box: Steve looks across the split line, still
-      const look = tc >= 16.72;
-      o.pose = mk({ lean: 1, neck: look ? -1 : -2, turn: look ? 0.72 : 0.35, face: look ? 'deadpan' : 'smug', aR: 8, gaze: look ? [3.2, 0.5] : null });
-      o.pose.blink = look ? blinkAt(tc, 'deadpan', 0.3) : 0;
+    o.lid = { open: cl(lid), hide: tc >= 16.62 };
+    // the candle: out of the box, held up near the split line, then stood on the table edge
+    const p1 = eio(seg(tc, 16.68, 17.0)), p2 = eio(seg(tc, 17.3, 17.5));
+    let cx = lerp(410, 450, p1), cy = lerp(1024, 940, p1); cx = lerp(cx, 500, p2); cy = lerp(cy, LTAB_TOP, p2);
+    if (tc >= 16.62) o.cand = { x: cx, y: cy };
+    if (tc < 18.3) {
+      o.pose = poseTrack([
+        { t: 16.6, ...mk({ lean: 12, neck: 3, turn: 0.5, face: 'content', hR: 'grip' }) },
+        { t: 17.05, ease: 'snap', antic: 0.12, snap: 0.06, over: 0.08, settle: 0.1, ...mk({ lean: 3, neck: -2, turn: 0.75, face: 'deadpan', hR: 'open' }) }], tc);
+      if (tc >= 17.1) o.pose.gaze = [3.4, 0]; o.pose.blink = 0;
+      if (tc >= 16.62 && tc < 17.5) o.ikR = { x: cx - 8, y: cy - 36, bend: -1 };
     } else if (tc < 19.2) o.pose = mk({ lean: 2, turn: 0.5, face: 'deadpan' });
     else {                                           // sip like nothing happened
       const up = eio(seg(tc, 19.3, 19.85)) - eio(seg(tc, 21.2, 21.8));
       const hx = lerp(504, 282, up), hy = lerp(LTAB_TOP - 40, 862, up);
-      o.pose = mk({ lean: lerp(12, 2, up), neck: lerp(2, -6, up), turn: 0.5, face: up > 0.9 ? 'content_closed' : 'content', hR: 'grip' }); o.ikR = { x: hx, y: hy, bend: -1 }; o.mug = { x: hx + 6, y: hy + 40, inHand: true };
+      o.pose = mk({ lean: lerp(12, 2, up), neck: lerp(2, -6, up), turn: 0.5, face: 'content', hR: 'grip' }); o.ikR = { x: hx, y: hy, bend: -1 }; o.mug = { x: hx + 6, y: hy + 40, inHand: true };
     }
   }
   if (o.pose && o.pose.blink === 0 && !/closed|deadpan/.test(o.pose.face)) o.pose.blink = blinkAt(tc, o.pose.face);
@@ -203,7 +209,7 @@ function leftState(t) {
 }
 function drawLeft(t) {
   const L = leftState(t), tc = onTwos(t);
-  const cm = { cx: 269 + 4 * seg(t, 0, 16), cy: 960, z: 1 + 0.03 * seg(t, 0, 16) + 0.035 * seg(t, 16.6, 18.3) };
+  const pk = eio(seg(t, 16.6, 17.0)) - eio(seg(t, 18.3, 18.8)), cm = { cx: lerp(269 + 4 * seg(t, 0, 16), 360, pk), cy: 960, z: lerp(1 + 0.03 * seg(t, 0, 16), 1.5, pk) };
   withCam(cm, () => {
     homeLeftFar(t);
     glow(270, 900, 520, 'rgba(255,170,80,0.28)');
@@ -216,13 +222,14 @@ function drawLeft(t) {
     drawSteve(c, { X: L.X, floor: FLOOR, s: S, dir: 1 }, L.pose, { t, ikR: L.ikR, ikL: L.ikL, propR: props });
     table(LTAB.x0 - 6, PW + 40, LTAB_TOP);
     clipboard(L.ticks);
-    if (!L.mug.inHand) mug(L.mug.x, LTAB_TOP, true, t);
+    if (!L.mug.inHand && !L.mug.hide) mug(L.mug.x, LTAB_TOP, true, t);
     giftBag(L.bag.x, LTAB_TOP - L.bag.lift + 0);
     // box sits above the table; once in the bag the bag front covers its lower half (drawn before bag at x==bag)
     c.save();
     const bx = L.boxX, inBag = Math.abs(bx - L.bag.x) < 4;
     if (!inBag || tc < 12.8) { giftBox(bx, LTAB_TOP - (tc >= 12.4 && tc < 13.25 ? 0 : 0), L.lid); } else { c.restore(); c.save(); giftBox(L.bag.x, LTAB_TOP - L.bag.lift - 76, L.lid); c.restore(); c.save(); redrawBagFront(L.bag.x, LTAB_TOP - L.bag.lift); }
     c.restore();
+    if (L.cand) candle(L.cand.x, L.cand.y, 1.3, {});
     // snowflakes in front (blurred)
     c.save(); c.filter = 'blur(3px)'; c.fillStyle = 'rgba(255,255,255,0.8)'; for (let i = 0; i < 9; i++) { const x = (hash(i) * 600 - 30 + 20 * Math.sin(t * 0.8 + i)) , y = (hash(i + 3) * 2100 + t * (70 + 40 * hash(i + 2))) % 2100 - 100; c.beginPath(); c.arc(x, y, 5 + hash(i + 1) * 7, 0, 7); c.fill(); } c.restore();
     if (L.notes) for (let i = 0; i < 3; i++) { const a = (t * 0.7 + i / 3) % 1; c.save(); c.globalAlpha = Math.sin(a * Math.PI); text('♪', 300 + i * 40 + 18 * Math.sin(t * 2 + i), 640 - a * 140, 44, '#fff2c0', 'Fredoka', 'center', INK, 6); c.restore(); }
@@ -243,7 +250,7 @@ function vignette(a) { c.save(); const g = c.createRadialGradient(PW / 2, 940, 2
 // =====================================================================================================
 const FX = [1300, 1500, 1700, 1900, 2100];                 // ceiling lights; 2100 over the counter, 1300 over the candle
 const OFF = { 2100: 7.6, 1900: 8.0, 1700: 8.4, 1500: 8.8 };  // the clerk kills them one by one
-const CAND = { x: 1300, base: 1010 }, CHOC = { x0: 1470, x1: 1680 }, RACK = 1790, CNT = { x0: 2000, x1: 2300, top: 1130 }, CLERK_X = 2150, SWITCH = { x: 2062, y: 900 };
+const CAND = { x: 1300, base: 1010 }, CHOC = { x0: 1470, x1: 1680 }, RACK = 1790, CNT = { x0: 2000, x1: 2300, top: 1130 }, CLERK_X = 2200, SWITCH = { x: 2062, y: 900 };
 function lightOn(x, t) {
   if (x === 1300) return 1;
   const off = OFF[x]; let v = t < off ? 1 : 0;
@@ -256,7 +263,7 @@ function lightOn(x, t) {
 const camKeys = [
   { t: 0.0, cx: 190, cy: 960, z: 1.0 }, { t: 1.25, cx: 1250, cy: 960, z: 1.0 }, { t: 2.2, cx: 1470, cy: 1000, z: 1.08 }, { t: 5.3, cx: 1500, cy: 1000, z: 1.08 },
   { t: 6.4, cx: 1700, cy: 1000, z: 1.05 }, { t: 7.3, cx: 1760, cy: 990, z: 1.0 }, { t: 7.6, cx: 1920, cy: 960, z: 0.9 }, { t: 8.95, cx: 1920, cy: 960, z: 0.9 },
-  { t: 9.5, cx: 1480, cy: 960, z: 1.0 }, { t: 9.85, cx: 1385, cy: 960, z: 1.28 }, { t: 10.5, cx: 1390, cy: 960, z: 1.28 }, { t: 11.9, cx: 1990, cy: 1000, z: 1.05 }, { t: 13.2, cx: 2010, cy: 1000, z: 1.05 },
+  { t: 9.5, cx: 1480, cy: 960, z: 1.0 }, { t: 9.85, cx: 1385, cy: 960, z: 1.28 }, { t: 10.5, cx: 1390, cy: 960, z: 1.28 }, { t: 11.9, cx: 2025, cy: 1000, z: 1.05 }, { t: 13.2, cx: 2035, cy: 1000, z: 1.05 },
 ];
 function storeBG(t, cx) {
   let g = c.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#8fa6ad'); g.addColorStop(1, '#c9d8d6'); c.fillStyle = g; c.fillRect(cx - 900, -300, 1800, FLOOR + 300);
@@ -393,14 +400,14 @@ function steveStore(t) {
     o.pose = k; if (tc >= 9.55 && tc < 9.9) o.ikR = { x: CAND.x + 3, y: 965, bend: -1 };
     o.candle = tc < 9.55 ? 'shelf' : 'hand';
   } else if (tc < 11.95) {
-    o.X = 1395 + 505 * eio(seg(tc, 10.5, 11.9)); o.pose = { ...walkPose(tc, 10.5, 'relief', 0.62, 0.5), aR: 70, eR: 75, hR: 'grip', face: tc < 11.4 ? 'relief' : 'sheepish' }; o.candle = 'hand';
+    o.X = 1395 + 405 * eio(seg(tc, 10.5, 11.9)); o.pose = { ...walkPose(tc, 10.5, 'relief', 0.62, 0.5), aR: 70, eR: 75, hR: 'grip', face: tc < 11.4 ? 'relief' : 'sheepish' }; o.candle = 'hand';
   } else if (tc < 13.25) {
-    o.X = 1900;
+    o.X = 1800;
     const place = seg(tc, 12.0, 12.22), take = seg(tc, 13.0, 13.2);
     o.pose = poseTrack([{ t: 11.9, ...mk({ lean: 4, neck: 2, turn: 0.5, aR: 70, eR: 75, hR: 'grip', face: 'sheepish' }) }, { t: 12.0, ease: 'snap', antic: 0.05, snap: 0.05, over: 0.08, settle: 0.12, ...mk({ lean: 12, neck: 6, turn: 0.4, hR: 'grip', face: 'sheepish' }) },
       { t: 12.6, ease: 'ease', dur: 0.25, ...mk({ lean: 4, neck: 10, turn: 0.4, aR: 85, eR: 15, hR: 'open', face: 'sheepish' }) }, { t: 13.0, ease: 'snap', antic: 0.03, snap: 0.05, over: 0.08, settle: 0.1, ...mk({ lean: 10, neck: 5, turn: 0.45, hR: 'grip', face: 'sheepish' }) }], tc);
-    if (tc >= 12.0 && tc < 12.6) o.ikR = { x: 2064, y: 1090, bend: -1 };
-    if (tc >= 13.0) o.ikR = { x: 2100, y: 1010, bend: -1 };
+    if (tc >= 12.0 && tc < 12.6) o.ikR = { x: 2020, y: 1090, bend: -1 };
+    if (tc >= 13.0) o.ikR = { x: 2030, y: 1010, bend: -1 };
     o.candle = tc < 12.0 ? 'hand' : tc < 13.0 ? 'counter' : 'bagHand';
   } else o.vis = false;
   return o;
@@ -500,12 +507,18 @@ function homeRightState(t) {
     o.pose = poseTrack([{ t: 13.25, ...mk({ lean: 2, neck: 1, turn: 0.45, aR: 20, eR: 25, hR: 'grip', face: 'smug' }) }, { t: 13.35, ease: 'snap', antic: 0.05, snap: 0.05, over: 0.07, settle: 0.1, ...mk({ lean: 16, neck: 3, turn: 0.5, hR: 'grip', face: 'smug' }) }], tc);
     if (put) o.ikR = { x: RHOME.bagX + 20, y: 1060, bend: -1 };
     o.bagIn = tc < 13.58 ? 'hand' : 'table';
-  } else if (tc < 16.6) {
-    o.bagIn = 'table'; o.pose = mk({ lean: 2 + 0.6 * Math.sin(tc * 2.2), neck: -2, turn: 0.35, face: 'smug', tail: 2 * Math.sin(tc * 2.4) });
+  } else if (tc < 16.6) {                            // smug lean back on "Nailed it", nod on EARLY
+    o.bagIn = 'table';
+    const kb = eio(seg(tc, 13.65, 13.85)), kr = eio(seg(tc, 14.4, 14.9));
+    const lean = (tc < 14.4 ? lerp(14, -8, kb) : lerp(-8, 1, kr)) + 1.2 * Math.sin(tc * 2.2);
+    const nod = tc >= 15.8 && tc < 16.2 ? 11 * Math.sin(Math.PI * seg(tc, 15.8, 16.2)) : 0;
+    o.pose = mk({ lean, neck: -2 + nod, turn: 0.35, face: 'smug', aR: 8 + (tc < 14.4 ? 0 : 6 * Math.sin(tc * 3)), tail: 2 * Math.sin(tc * 2.4) });
   } else if (tc < 19.3) {
-    o.bagIn = 'table'; const look = tc >= 16.72;
-    o.pose = mk({ lean: 1, neck: look ? -1 : -2, turn: look ? 0.72 : 0.35, face: look ? 'deadpan' : 'smug', gaze: look ? [3.2, 0.5] : null });
-    o.pose.blink = look ? blinkAt(tc, 'deadpan', 0.55) : 0;
+    o.bagIn = 'table';
+    o.pose = poseTrack([
+      { t: 16.6, ...mk({ lean: 2, neck: 3, turn: 0.4, face: 'smug' }) },
+      { t: 17.05, ease: 'snap', antic: 0.12, snap: 0.06, over: 0.08, settle: 0.1, ...mk({ lean: 1, neck: -2, turn: 0.75, face: 'deadpan' }) }], tc);
+    if (tc >= 17.1) o.pose.gaze = [3.4, 0]; o.pose.blink = 0;
   } else if (tc < 19.65) {                           // the clock flipped: recoil
     o.bagIn = 'table'; o.pose = poseTrack([{ t: 19.3, ...mk({ lean: 1, turn: 0.4, face: 'deadpan' }) }, { t: 19.38, ease: 'snap', antic: 0.04, snap: 0.04, over: 0.06, settle: 0.1, ...mk({ lean: -12, neck: -4, turn: 0.3, face: 'panic', aR: 40, eR: 50, aL: 40, eL: 50, hR: 'open', hL: 'open', hs: 1.1, l1: [8, 10, 0], l2: [-6, 12, 0] }) }], tc);
   } else if (tc < 20.6) {                            // bolts for the door (to the right)
@@ -515,14 +528,14 @@ function homeRightState(t) {
 }
 function homeRight(t) {
   const H0 = homeRightState(t), tc = onTwos(t), flip = t >= 19.3;
-  const cm = { cx: 269, cy: 960, z: 1 + 0.035 * seg(t, 16.6, 18.3) }, [sx, sy] = (t >= 20.5 && t < 20.7) ? [14 * Math.sin(t * 90), 8 * Math.cos(t * 70)] : [0, 0];
+  const pk = eio(seg(t, 16.6, 17.0)) - eio(seg(t, 18.3, 18.8)), cm = { cx: lerp(269, 150, pk), cy: 960, z: lerp(1, 1.5, pk) }, [sx, sy] = (t >= 20.5 && t < 20.7) ? [14 * Math.sin(t * 90), 8 * Math.cos(t * 70)] : [0, 0];
   withCam(cm, () => {
     homeRightFar(t, flip);
     // table mirrored (x 0..248)
     shadow(H0.X, 110);
     if (H0.vis) drawSteve(c, { X: H0.X, floor: FLOOR, s: S, dir: H0.dir }, { ...H0.pose, blink: H0.pose.blink || blinkAt(tc, H0.pose.face, 0.2) }, { t, ikR: H0.ikR, propR: wp => { if (H0.bagIn === 'hand') { plasticBag(wp.x, wp.y + 120, 0.95, 0.6); candle(wp.x, wp.y + 120, 0.8, {}); } } });
     table(-60, 248, LTAB_TOP);
-    if (H0.bagIn === 'table') { candle(RHOME.bagX, LTAB_TOP, 0.95, {}); plasticBag(RHOME.bagX, LTAB_TOP, 1.0, 0.55); }
+    if (H0.bagIn === 'table') { const big = t >= 16.6, bx = big ? 55 : RHOME.bagX, k = big ? 1.3 : 0.95; candle(bx, LTAB_TOP, k, {}); plasticBag(bx, LTAB_TOP, k * 1.05, 0.55); }
     c.save(); c.filter = 'blur(10px)'; c.fillStyle = 'rgba(10,8,20,0.9)'; c.fillRect(-60, 1810, PW + 120, 400); c.restore();
     // cold TV-ish glow from the window side
     glow(60, 560, 380, 'rgba(120,160,255,0.16)');

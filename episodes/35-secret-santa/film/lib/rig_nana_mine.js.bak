@@ -1,0 +1,98 @@
+// UNIT 4B — rig_nana: Nana Knuckles (sweet old lady, minimal) on the rig_v3 system: same joints/tubes/hands/faces, child proportions.
+// Head ~ 1/2.7 of her height (big head, short legs), blue blazer, black bob with bangs. Local units: ~75 tall with the head at hs=0.9, feet at y=0.
+// Same call shape as drawSteve: drawNana(ctx, {X, floor, s, dir}, pose, opts). Extra opts: propL(world hand pos) is called after the body (hat on the wrist).
+import { tube, blob, drawHand, drawFace, ik, rad, sinC, cosC, COL as SC } from './rig_v3.js';
+export const PC = {  /* Nana palette */ skin: '#e6b79a', skinSh: '#c4967a', hair: '#f2f0f4', hairHi: '#ffffff', blazer: '#a07ed6', blazerSh: '#7f5fb8', shirt: '#f6f2ea', skirt: '#5b5568', skirtSh: '#45404f', shoe: '#7a5b4a', sock: '#f1ece2', gold: '#e6b92f', ink: SC.ink };
+const UA = 13, FA = 12, TH = 15, SHN = 15, FOOT = 9, TORSO = 22, HEADR = 14.5, OL = 1.25, HANDS = 0.8;
+const DEF = { lean: 0, neck: 0, headX: 0, headY: 0, turn: 0.35, sq: 1, hs: 0.82, aR: 6, eR: 8, aL: -6, eL: 8, hR: 'relaxed', hL: 'relaxed', l1: [0, 0, 0], l2: [0, 0, 0], x: 0, lift: 0, face: 'sweet', blink: 0 };
+export function drawNana(c, cam, pose, o = {}) {
+  const P = { ...DEF, ...pose }, t = o.t || 0, dir = cam.dir || 1;
+  const turn = P.turn, tx = turn * 4.2;
+  const leg = (hipX, lg) => {
+    const [h, k, a] = lg, K = [hipX + sinC(h) * TH, cosC(h) * TH], A = [K[0] + sinC(h - k) * SHN, K[1] + cosC(h - k) * SHN];
+    const toe = [A[0] + cosC(a) * FOOT, A[1] - sinC(a) * FOOT], heel = [A[0] - cosC(a) * 2.6, A[1] + sinC(a) * 2.6];
+    return { K, A, toe, heel, a, low: Math.max(A[1], toe[1], heel[1]) + 3.4 };
+  };
+  const hx = 3.4 * (1 - 0.85 * turn);
+  const L1 = leg(hx, P.l1), L2 = leg(-hx, P.l2);
+  const hipY = -Math.max(L1.low, L2.low) - P.lift, H = [P.x, hipY];
+  for (const Lg of [L1, L2]) for (const kk of ['K', 'A', 'toe', 'heel']) Lg[kk] = [Lg[kk][0] + P.x, Lg[kk][1] + hipY];
+  const lean = P.lean, T = TORSO * P.sq;
+  const S = [H[0] + sinC(lean) * T, H[1] - cosC(lean) * T];
+  const hd = lean + P.neck, C = [S[0] + sinC(hd) * (HEADR + 4.5) + P.headX, S[1] - cosC(hd) * (HEADR + 4.5) + P.headY];
+  const sw = 8.6 * (1 - 0.35 * turn), px = cosC(lean), py = sinC(lean);
+  const shR = [S[0] + px * sw - 0.4, S[1] + py * sw + 2], shL = [S[0] - px * sw + 0.4, S[1] - py * sw + 2];
+  const toLocal = w => [(w.x - cam.X) / (cam.s * dir), (w.y - cam.floor) / cam.s];
+  const arm = (sh, a, e, ikT, ikRel) => {
+    let a1 = a, a2 = a + e;
+    const T2 = ikT ? ikT : ikRel ? [H[0] + ikRel[0] * cosC(lean) - ikRel[1] * sinC(lean), H[1] + ikRel[0] * sinC(lean) + ikRel[1] * cosC(lean)] : null;
+    if (T2) { const r = ik(sh, T2, UA, FA, ikT && ikT.bend !== undefined ? ikT.bend : -1); a1 = r.a1; a2 = r.a2; }
+    const E = [sh[0] + sinC(a1) * UA, sh[1] + cosC(a1) * UA], Wr = [E[0] + sinC(a2) * FA, E[1] + cosC(a2) * FA];
+    return { sh, E, W: Wr, a2 };
+  };
+  const ikR = o.ikR ? Object.assign(toLocal(o.ikR), { bend: o.ikR.bend }) : null;
+  const tR = ikR ? Object.assign([ikR[0], ikR[1]], { bend: o.ikR.bend }) : null;
+  const ikL = o.ikL ? Object.assign(toLocal(o.ikL), { bend: o.ikL.bend }) : null;
+  const tL = ikL ? Object.assign([ikL[0], ikL[1]], { bend: o.ikL.bend }) : null;
+  const rel = v => v ? [v[0], v[1]] : null;
+  const aR = arm(shR, P.aR, P.eR, tR, rel(P.ikR)), aL = arm(shL, P.aL, P.eL, tL, rel(P.ikL));
+  const toW = (A) => ({ x: cam.X + A.W[0] * cam.s * dir / Math.sqrt(P.sq), y: cam.floor + A.W[1] * cam.s * P.sq });
+
+  c.save(); c.translate(cam.X, cam.floor); c.scale(dir * cam.s / Math.sqrt(P.sq), cam.s * P.sq);
+  const armDraw = A => {
+    tube(c, [A.sh, A.E, A.W], 5.4, PC.blazer, PC.blazerSh);
+    const cuff = [A.E[0] + (A.W[0] - A.E[0]) * 0.7, A.E[1] + (A.W[1] - A.E[1]) * 0.7];
+    tube(c, [cuff, A.W], 3.8, PC.shirt, null);
+  };
+  const legDraw = (Lg, back) => {
+    tube(c, [back ? [-hx + P.x, hipY] : [hx + P.x, hipY], Lg.K, Lg.A], 5.4, PC.sock, back ? '#cfc9bd' : '#d8d2c6');
+    const sh = () => { c.beginPath(); c.moveTo(Lg.heel[0], Lg.heel[1] - 1.2); c.lineTo(Lg.toe[0], Lg.toe[1] - 1.8); c.lineTo(Lg.toe[0] + 1.3, Lg.toe[1] + 1); c.lineTo(Lg.heel[0] - 0.6, Lg.heel[1] + 3); c.closePath(); };
+    c.save(); c.lineJoin = 'round'; sh(); c.strokeStyle = PC.ink; c.lineWidth = 2 * OL + 3.6; c.stroke(); sh(); c.strokeStyle = PC.shoe; c.lineWidth = 3.6; c.stroke(); sh(); c.fillStyle = PC.shoe; c.fill(); c.restore();
+  };
+  armDraw(aL);
+  if (!P.hideL) drawHand(c, P.hL, aL.W[0], aL.W[1], aL.a2, -1, HANDS);
+  legDraw(L2, true); legDraw(L1, false);
+  // skirt (pleated, short) from the hip
+  blob(c, () => { c.beginPath(); c.moveTo(H[0] - 8, H[1] - 3); c.lineTo(H[0] + 8, H[1] - 3); c.lineTo(H[0] + 12.5, H[1] + 10); c.lineTo(H[0] - 12.5, H[1] + 10); c.closePath(); }, PC.skirt, 1);
+  c.save(); c.strokeStyle = PC.skirtSh; c.lineWidth = 0.9; for (const k of [-6, -2, 2, 6]) { c.beginPath(); c.moveTo(H[0] + k * 0.6, H[1] - 1); c.lineTo(H[0] + k * 1.5, H[1] + 8); c.stroke(); } c.restore();
+  // torso: blazer
+  c.save(); c.translate(H[0], H[1] - 2); c.rotate(rad(lean));
+  const ws = 10.2 * (1 - 0.2 * turn), wh = 8.8, T2 = T + 1;
+  blob(c, () => { c.beginPath(); c.moveTo(-wh, 1); c.lineTo(wh, 1); c.lineTo(ws, -T2 + 2); c.quadraticCurveTo(0, -T2 - 2.4, -ws, -T2 + 2); c.closePath(); c.lineJoin = 'round'; }, PC.blazer);
+  c.save(); c.globalAlpha = 0.5; c.fillStyle = PC.blazerSh; c.beginPath(); c.moveTo(-wh, 1); c.lineTo(-wh + 3.4, 1); c.lineTo(-ws + 3.6, -T2 + 2.4); c.lineTo(-ws, -T2 + 2); c.closePath(); c.fill(); c.restore();
+  const cx0 = tx * 0.5;
+  blob(c, () => { c.beginPath(); c.moveTo(cx0 - 4.2, -T2 + 1.2); c.lineTo(cx0 + 4.2, -T2 + 1.2); c.lineTo(cx0 + 1.2, -T2 * 0.35); c.lineTo(cx0 - 1.2, -T2 * 0.35); c.closePath(); }, PC.shirt, 0.9);   // white shirt V
+  for (const sx of [-1, 1]) blob(c, () => { c.beginPath(); c.moveTo(cx0 + sx * 3.8, -T2 + 0.6); c.lineTo(cx0 + sx * 8.4, -T2 + 3.2); c.lineTo(cx0 + sx * 3.6, -T2 * 0.45); c.lineTo(cx0 + sx * 1, -T2 * 0.36); c.closePath(); }, PC.blazerSh, 0.9);   // lapels
+  for (const by of [0.3, 0.18]) { c.fillStyle = PC.gold; c.beginPath(); c.arc(cx0 + 2.4, -T2 * by, 1.2, 0, 7); c.fill(); c.strokeStyle = PC.ink; c.lineWidth = 0.6; c.stroke(); }
+  c.restore();
+  // head: white hair + bun, thick glasses
+  c.save(); c.translate(C[0], C[1]); c.rotate(rad(lean + P.neck + (P.roll || 0))); c.scale(P.hs, P.hs);
+  blob(c, () => { c.beginPath(); c.roundRect(-3.2, 8, 6.4, 9, 2); }, PC.skinSh, 1);
+  const headPath = () => { c.beginPath(); c.ellipse(0, 0, 16.4, 15.8, 0, 0, 7); };
+  blob(c, () => { c.beginPath(); c.arc(0, -21, 8, 0, 7); }, PC.hair, OL);   // bun
+  blob(c, () => { c.beginPath(); c.moveTo(-17.6, 2); c.quadraticCurveTo(-19.5, -19, 0, -19.4); c.quadraticCurveTo(19.5, -19, 17.6, 2); c.quadraticCurveTo(0, 8, -17.6, 2); c.closePath(); }, PC.hair, OL);
+  blob(c, headPath, PC.skin, OL);
+  c.save(); headPath(); c.clip(); c.fillStyle = PC.hair; c.beginPath(); c.moveTo(-19, -19); c.lineTo(19, -19); c.lineTo(19, -8); c.quadraticCurveTo(8, -13.5, -2 + tx * 0.5, -10.5); c.quadraticCurveTo(-12, -9, -19, -7); c.closePath(); c.fill(); c.restore();
+  c.strokeStyle = PC.ink; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-16.4, -6.4); c.quadraticCurveTo(-8, -10, tx * 0.5 - 2, -10.5); c.quadraticCurveTo(8, -13.5, 16.4, -7); c.stroke();
+  if (turn > 0.2) { c.strokeStyle = PC.skinSh; c.lineWidth = 1.1; c.lineCap = 'round'; c.beginPath(); c.moveTo(tx + 7.4 * turn + 1, 0.8); c.quadraticCurveTo(tx + 9.6 * turn + 1.6, 4.6, tx + 6.2 * turn + 1, 5.8); c.stroke(); }
+  drawFace(c, P.face, tx, t, P.blink, P.gaze);
+  // thick glasses over the eyes
+  for (const sx of [-1, 1]) { c.beginPath(); c.arc(tx + sx * 5.9 * (sx < 0 ? 1 - Math.min(0.2, Math.abs(tx) * 0.045) : 1), -1, 7.4, 0, 7); c.fillStyle = 'rgba(210,235,255,0.22)'; c.fill(); c.strokeStyle = '#6b4a8a'; c.lineWidth = 1.7; c.stroke(); }
+  c.strokeStyle = '#6b4a8a'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(tx - 1, -1.6); c.lineTo(tx + 1.2, -1.6); c.stroke();
+  c.restore();
+  armDraw(aR);
+  c.restore();
+  const wp = toW(aR), wl = toW(aL);
+  if (o.propR) o.propR(wp);
+  c.save(); c.translate(cam.X, cam.floor); c.scale(dir * cam.s / Math.sqrt(P.sq), cam.s * P.sq);
+  drawHand(c, P.hR, aR.W[0], aR.W[1], aR.a2, 1, HANDS);
+  c.restore();
+  if (o.propL) o.propL(wl);
+  return { head: C, hand: wp, handL: wl, hipY, rh: aR.W, lh: aL.W, S, scale: cam.s };
+}
+// Penny's key poses (degrees; aR/aL = shoulder angle 0 hanging, + forward/up; e = elbow added). hR/hL = hand shapes.
+export const NANA_POSES = {
+  stand: { lean: 2, neck: 3, turn: 0.4, l1: [2, 3, 0], l2: [-2, 3, 0], aR: 10, eR: 14, hR: 'relaxed', aL: -4, eL: 12, hL: 'relaxed' },
+  nod: { lean: 4, neck: 8, turn: 0.45, l1: [2, 3, 0], l2: [-2, 3, 0], aR: 60, eR: 70, hR: 'grip', aL: -4, eL: 12, hL: 'relaxed' },
+  draw: { lean: 8, neck: 4, turn: 0.5, l1: [6, 6, 0], l2: [-3, 4, 0], aR: 95, eR: 25, hR: 'open', aL: -4, eL: 12, hL: 'relaxed' },
+};

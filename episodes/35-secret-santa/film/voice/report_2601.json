@@ -1,0 +1,73 @@
+{
+ "seed": 2601,
+ "words_per_s_by_delivery": 2.51,
+ "words_per_s_by_line_span": 1.84,
+ "lines": [
+  {
+   "id": "l1",
+   "words": 4,
+   "script_words": 5,
+   "dur": 3.04,
+   "speech": 2.92,
+   "lead": 0.09,
+   "asr": "Secret Santa! Limit $3!",
+   "wsum": 1.84,
+   "cut_s": 0
+  },
+  {
+   "id": "l2",
+   "words": 4,
+   "script_words": 4,
+   "dur": 2.67,
+   "speech": 2.37,
+   "lead": 0.26,
+   "asr": "Rule 2, receipts required!",
+   "wsum": 1.8,
+   "cut_s": 0.27
+  },
+  {
+   "id": "l3",
+   "words": 6,
+   "script_words": 5,
+   "dur": 3.66,
+   "speech": 3.5,
+   "lead": 0.05,
+   "asr": "Rule 3! Re -gifting is mandatory!",
+   "wsum": 2.54,
+   "cut_s": 0
+  },
+  {
+   "id": "l4",
+   "words": 6,
+   "script_words": 6,
+   "dur": 2.95,
+   "speech": 2.78,
+   "lead": 0.05,
+   "asr": "Rule 4, Penny keeps the change.",
+   "wsum": 2.18,
+   "cut_s": 0.13
+  },
+  {
+   "id": "l5",
+   "words": 4,
+   "script_words": 4,
+   "dur": 3.2,
+   "speech": 2.97,
+   "lead": 0.06,
+   "asr": "No peeking, no swapping.",
+   "wsum": 2.0,
+   "cut_s": 0.18
+  },
+  {
+   "id": "l6",
+   "words": 6,
+   "script_words": 6,
+   "dur": 2.01,
+   "speech": 1.74,
+   "lead": 0.06,
+   "asr": "What's the limit at your work?",
+   "wsum": 1.6,
+   "cut_s": 0
+  }
+ ]
+}

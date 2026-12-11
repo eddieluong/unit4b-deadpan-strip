@@ -1,0 +1,73 @@
+{
+ "seed": 2602,
+ "words_per_s_by_delivery": 2.42,
+ "words_per_s_by_line_span": 1.81,
+ "lines": [
+  {
+   "id": "l1",
+   "words": 4,
+   "script_words": 5,
+   "dur": 2.91,
+   "speech": 2.79,
+   "lead": 0.09,
+   "asr": "Secret Zana! Limit $3!",
+   "wsum": 2.18,
+   "cut_s": 0
+  },
+  {
+   "id": "l2",
+   "words": 4,
+   "script_words": 4,
+   "dur": 2.76,
+   "speech": 2.51,
+   "lead": 0.21,
+   "asr": "Rule 2, receipts require",
+   "wsum": 1.9,
+   "cut_s": 0.3
+  },
+  {
+   "id": "l3",
+   "words": 6,
+   "script_words": 5,
+   "dur": 3.37,
+   "speech": 3.28,
+   "lead": 0.05,
+   "asr": "Rule 3, re -gifting is mandatory!",
+   "wsum": 2.2,
+   "cut_s": 0
+  },
+  {
+   "id": "l4",
+   "words": 6,
+   "script_words": 6,
+   "dur": 2.97,
+   "speech": 2.81,
+   "lead": 0.01,
+   "asr": "Rule four, Penny keeps the change.",
+   "wsum": 2.12,
+   "cut_s": 0.12
+  },
+  {
+   "id": "l5",
+   "words": 4,
+   "script_words": 4,
+   "dur": 3.33,
+   "speech": 3.21,
+   "lead": 0.05,
+   "asr": "No peeking, no swapping.",
+   "wsum": 2.24,
+   "cut_s": 0
+  },
+  {
+   "id": "l6",
+   "words": 6,
+   "script_words": 6,
+   "dur": 2.22,
+   "speech": 1.93,
+   "lead": 0.05,
+   "asr": "What's the limit at your work?",
+   "wsum": 1.76,
+   "cut_s": 0
+  }
+ ]
+}
