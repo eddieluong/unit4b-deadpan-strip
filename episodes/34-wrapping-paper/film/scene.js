@@ -3,6 +3,15 @@ import { onTwos, snapKey, poseTrack, walkCycle, shake, wordChunk, ease } from '.
 import { SV, NN } from './lib/chibi/adapt.js';
 
 const W = 1080, H = 1920, cv = document.getElementById('c'), c = cv.getContext('2d');
+
+// debug: clip stack (screen-space rects) so rig_check can tell when a clip hides a character's legs
+{ const st = []; let lastR = null; globalThis.__clipStack = [];
+  const sv = c.save.bind(c), rs = c.restore.bind(c), rc = c.rect.bind(c), cl = c.clip.bind(c);
+  c.save = () => { st.push(globalThis.__clipStack.slice()); return sv(); };
+  c.restore = () => { if (st.length) globalThis.__clipStack = st.pop(); return rs(); };
+  c.rect = (x, y, w, h) => { lastR = [x, y, w, h, c.getTransform()]; return rc(x, y, w, h); };
+  c.clip = (...a) => { if (lastR) { const [x, y, w, h, m] = lastR, p = m.transformPoint(new DOMPoint(x, y)), q = m.transformPoint(new DOMPoint(x + w, y + h)); globalThis.__clipStack = [...globalThis.__clipStack, [Math.min(p.x, q.x), Math.min(p.y, q.y), Math.max(p.x, q.x), Math.max(p.y, q.y)]]; lastR = null; } return cl(...a); };
+}
 const { drawSteve } = SV, drawNana = NN.drawNana, INK = '#2a2230', FLOOR = 1420;
 const lerp = (a, b, k) => a + (b - a) * k, cl = k => Math.max(0, Math.min(1, k)), seg = (t, a, b) => cl((t - a) / (b - a));
 const hash = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -60,7 +69,9 @@ function sheet(x, y, w, h, rot, k, o = {}) {
   c.restore(); c.strokeStyle = INK; c.lineWidth = 5; c.lineJoin = 'round'; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 4); c.stroke(); c.restore();
 }
 // the red faded present: sz = width; o: {tear 0..1, tag, tapeY, rot}
+function regProp(name, hand, side, x, y, w, h) { const m = c.getTransform(), p = m.transformPoint(new DOMPoint(x, y)), q = m.transformPoint(new DOMPoint(hand.x, hand.y)); window.__dbg.props.push({ name, side, x: p.x, y: p.y, hw: w / 2 * m.a, hh: h / 2 * m.a, hx: q.x, hy: q.y }); }
 function present(x, y, sz, rot = 0, o = {}) {
+  { const m = c.getTransform(), p = m.transformPoint(new DOMPoint(x, y)); window.__dbg.objs.push({ n: 'present', x: p.x, y: p.y, sz: sz * m.a }); }
   c.save(); c.translate(x, y); c.rotate(rot); const w = sz, h = sz * 0.78, s = sz / 200;
   c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 6 * s); c.fillStyle = '#b9534b'; c.fill();
   c.save(); c.clip();
@@ -140,7 +151,7 @@ function drawerFace(st) {   // top drawer: st.open 0..1 (face slides toward the 
 }
 // paper burst: flies out of the drawer mouth and lands in a pile near (px0..px1)
 function burstSheets(t, t0, o = {}) {
-  const n = o.n || 16, px0 = o.px0 ?? 250, px1 = o.px1 ?? 640, out = [];
+  const n = o.n || 16, px0 = o.px0 ?? 340, px1 = o.px1 ?? 680, out = [];
   for (let i = 0; i < n; i++) {
     const h1 = hash(i * 3 + (o.seed || 0)), h2 = hash(i * 7 + 2 + (o.seed || 0)), h3 = hash(i * 11 + 5 + (o.seed || 0));
     const ts = t0 + h1 * 0.14, d = 0.62 + 0.4 * h2, u = (t - ts) / d; if (u < 0) continue;
@@ -153,12 +164,14 @@ function burstSheets(t, t0, o = {}) {
   }
   return out;
 }
-function drawBurst(list) { for (const s of list) sheet(s.x, s.y, s.w, s.h, s.rot, s.k); }
+function drawBurst(list) { list.forEach(s => window.__dbg.sheets.push({ id: s.k, x: s.x, y: s.y, fly: !!s.fly })); for (const s of list) sheet(s.x, s.y, s.w, s.h, s.rot, s.k); }
 
 // ---------- character drivers ----------
 const STEVE_S = 7.2, NANA_S = 7.6;
-function steveDraw(cam, pose, t, o = {}) { const r = drawSteve(c, cam, pose, { t, ...o }); r.hw = { x: cam.X + r.rh[0] * cam.s * cam.dir, y: cam.floor + r.rh[1] * cam.s }; r.hd = { x: cam.X + r.head[0] * cam.s * cam.dir, y: cam.floor + r.head[1] * cam.s }; return r; }
-function nanaDraw(cam, pose, t, o = {}) { const r = drawNana(c, cam, pose, { t, ...o }); r.hd = { x: cam.X + r.head[0] * cam.s * cam.dir, y: cam.floor + r.head[1] * cam.s }; return r; }
+window.__dbg = { heads: [], arms: [], rigs: [], props: [], sheets: [], objs: [], occ: [], fg: [] };
+function recHead(who, cam, pose, r, HR) { const m = c.getTransform(), p = m.transformPoint(new DOMPoint(cam.X + r.head[0] * cam.s * cam.dir, (r.floor ?? cam.floor) + r.head[1] * cam.s)); window.__dbg.heads.push({ who, x: p.x, y: p.y, r: HR * cam.s * ((pose && pose.hs) || 1) * m.a }); }
+function steveDraw(cam, pose, t, o = {}) { const r = drawSteve(c, cam, pose, { t, ...o }); recHead('steve', cam, pose, r, 16); r.hw = { x: cam.X + r.rh[0] * cam.s * cam.dir, y: cam.floor + r.rh[1] * cam.s }; r.hd = { x: cam.X + r.head[0] * cam.s * cam.dir, y: cam.floor + r.head[1] * cam.s }; return r; }
+function nanaDraw(cam, pose, t, o = {}) { const r = drawNana(c, cam, pose, { t, ...o }); recHead('nana', cam, pose, r, 17.4); r.hd = { x: cam.X + r.head[0] * cam.s * cam.dir, y: cam.floor + r.head[1] * cam.s }; return r; }
 function nanaHeadAt(pose, s, dir, hx, hy) { const r = drawNana(DUMMY, { X: 0, floor: 0, s, dir }, pose, {}); return { X: hx - r.head[0] * s * dir, floor: hy - r.head[1] * s, s, dir }; }
 const DUMMY = document.createElement('canvas').getContext('2d');
 
@@ -169,6 +182,7 @@ function wideState(t, tc) {
   const stKeys = [
     { t: 0, ...SP.give, face: 'guilty' },
     { t: 2.9, ease: 'ease', dur: 0.35, ...SP.give, aR: 14, eR: 30, aL: 10, eL: 34, face: 'guilty' },
+    { t: 3.0, ease: 'snap', antic: 0.04, snap: 0.07, over: 0.1, settle: 0.16, ...SP.give, lean: -3, neck: 6, aR: 34, eR: 84, aL: 30, eL: 88, hR: 'open', hL: 'open', face: 'guilty' },
     { t: 3.6, ease: 'ease', dur: 0.6, ...SP.hands_up, aR: 40, eR: 36, aL: 34, eL: 40, face: 'guilty' },
     { t: 5.45, ease: 'snap', antic: 0.05, snap: 0.06, over: 0.1, settle: 0.2, ...SP.recoil, face: 'shock' },
     { t: 6.35, ease: 'ease', dur: 0.4, ...SP.stand, face: 'guilty' },
@@ -178,23 +192,25 @@ function wideState(t, tc) {
     { t: 11.6, ease: 'ease', dur: 0.5, ...SP.hold, lean: 6, face: 'sweat' },
   ];
   S.pose = poseTrack(stKeys, tc);
-  S.x = t < K.steveGo ? 250 - 28 * snapKey(t, K.burst, { antic: 0.05, snap: 0.08, over: 0.1, settle: 0.3, oAmt: 1.2, uAmt: 0.95 }) : lerp(222, 470, eio(seg(t, K.steveGo, K.steveGo + 0.5)));
+  S.x = t < K.steveGo ? 390 - 28 * snapKey(t, K.burst, { antic: 0.05, snap: 0.08, over: 0.1, settle: 0.3, oAmt: 1.2, uAmt: 0.95 }) : lerp(362, 500, eio(seg(t, K.steveGo, K.steveGo + 0.5)));
   if (t >= K.steveGo && t < K.steveGo + 0.5) { const w = walkCycle(tc - K.steveGo, { period: 0.4, stride: 0.7, dir: 1, style: 'normal' }); S.pose = { ...S.pose, l1: w.l1, l2: w.l2 }; }
+  { const ph = ((t - 2.0) % 1.5) / 1.5; S.pose.gaze = t < 2.0 || t > 5.4 ? [0, 0] : [ph < 0.3 ? 1.2 : ph < 0.55 ? 0 : ph < 0.85 ? 1.1 : -0.3, ph < 0.55 ? 0.3 : -0.2]; }
   S.pose.blink = blinkAt(tc, S.pose.face);
   S.present = t < K.take ? 'steve' : t < K.put ? 'nana' : t < K.steveTake ? 'dresser' : 'steve';
   // ---- Nana ----
   const T0 = K.cut2;
   if (t < 2.8) {   // glide in from the right, then take the present with a snap
-    const k = eio(seg(t, 2.0, 2.65)), x = lerp(1010, 700, k), w = walkCycle(t - 2.0, { period: 0.5, stride: 0.5, dir: 1, style: 'glide' });
+    const k = eio(seg(t, 2.0, 2.65)), x = lerp(1130, 820, k), w = walkCycle(t - 2.0, { period: 0.5, stride: 0.5, dir: 1, style: 'glide' });
     N.x = x;
     const ready = t >= 2.55 ? snapKey(t, K.take - 0.06, { antic: 0.04, snap: 0.05, over: 0.08, settle: 0.12 }) : 0;
     N.pose = { ...NN.POSES.stand, l1: k < 1 ? w.l1 : [0, 0, 0], l2: k < 1 ? w.l2 : [0, 0, 0], aR: 8 + 40 * ready, eR: 14 + 60 * ready, hR: ready > 0.5 ? 'open' : 'relaxed', aL: 8 + 28 * ready, eL: 14 + 70 * ready, face: t < 2.55 ? 'glare' : 'sweet_smile' };
+    N.present = t >= K.take ? 'cradle' : null;
   } else if (t < 4.8) {   // stroke the paper
     const sx = Math.sin(tc * 5.2) * 7, sy = Math.cos(tc * 5.2) * 3;
-    N.x = 700; N.pose = { ...NN.POSES.stroke, aR: 46 + sx, eR: 68 + sy, face: 'sweet_smile', talk: 0 }; N.present = 'cradle';
+    N.x = 820; N.pose = { ...NN.POSES.stroke, aR: 46 + sx * 1.6, eR: 68 + sy * 1.6, neck: -6 + 7 * Math.sin(tc * 3.1), roll: 6 * Math.sin(tc * 2.1 + 1), lean: 13 + 2.5 * Math.sin(tc * 2.6), face: 'sweet_smile', talk: 0 }; N.present = 'cradle';
   } else if (t < K.put + 0.2) {   // slip to the dresser and set the present down
     const k = eio(seg(t, 4.8, 5.0)), w = walkCycle(t - 4.8, { period: 0.5, stride: 0.5, dir: 1, style: 'glide' });
-    N.x = lerp(700, 840, k); N.pose = { ...NN.POSES.cradle, l1: k < 1 ? w.l1 : [0, 0, 0], l2: k < 1 ? w.l2 : [0, 0, 0], face: 'sweet_smile' }; N.present = t < K.put ? 'cradle' : null;
+    N.x = lerp(820, 840, k); N.pose = { ...NN.POSES.cradle, l1: k < 1 ? w.l1 : [0, 0, 0], l2: k < 1 ? w.l2 : [0, 0, 0], face: 'sweet_smile' }; N.present = t < K.put ? 'cradle' : null;
   } else if (t < K.burst) {   // anticipation: lean back, grip the handle
     const k = seg(t, K.put + 0.2, K.antic), kk = eio(seg(t, K.antic, K.burst));
     N.x = 840; N.pose = { ...NN.POSES.yank, lean: lerp(8, -4, k) + 0 * kk, neck: -4, face: 'strain', l1: [8, 6, 0], l2: [-9, 12, -10] }; N.ikR = { x: HANDLE.x, y: HANDLE.y + 4, bend: -1 };
@@ -230,7 +246,7 @@ function wideCamera(t) {
   let z, fx, fy, dx = 0, dy = 0;
   if (t < K.cut3) { z = lerp(1.0, 1.07, seg(t, K.cut2, K.cut3)); fx = 600; fy = 1000; }
   else if (t < K.cut4) { z = lerp(0.98, 1.0, seg(t, K.cut3, K.cut4)) + 0.06 * Math.exp(-(t - K.burst) * 6) * (t > K.burst ? 1 : 0); fx = 560; fy = 1000; [dx, dy] = shake(t, K.burst, 14, 0.2); }
-  else { z = lerp(1.0, 1.2, eio(seg(t, K.cut4, K.cut6))); fx = lerp(620, 760, seg(t, K.cut4, K.cut6)); fy = 1010; }
+  else { z = lerp(1.0, 1.15, eio(seg(t, K.cut4, K.cut6))); fx = lerp(620, 690, seg(t, K.cut4, K.cut6)); fy = 1010; }
   return { z, fx, fy, dx, dy };
 }
 function shotWide(t, tc) {
@@ -243,15 +259,15 @@ function shotWide(t, tc) {
   camT(cm.z, cm.fx, cm.fy, cm.dx, cm.dy, () => {
     flatFar(t); armchair(); dresserBase(t); drawerFace({ open, bulge });
     // present on the dresser top (after 5.0 until Steve takes it)
-    if (S.present === 'dresser') present(760, DR.y - 14 - 62, 190, -0.06);
+    if (S.present === 'dresser') { const u = seg(t, K.put, K.put + 0.35), P0 = { x: 639, y: 1281 }, P1 = { x: 760, y: DR.y - 14 - 62 }; present(lerp(P0.x, P1.x, u), lerp(P0.y, P1.y, u) - 150 * 4 * u * (1 - u), 190, lerp(-0.12, -0.06, u) + 0.5 * Math.sin(u * Math.PI), {}); }
     // Steve (shadow first)
     c.save(); c.fillStyle = 'rgba(0,0,0,0.26)'; c.beginPath(); c.ellipse(S.x, FLOOR + 8, 90, 16, 0, 0, 7); c.fill(); c.restore();
-    const sr = steveDraw({ X: S.x, floor: FLOOR, s: STEVE_S, dir: 1 }, S.pose, t, { propR: wp => { if (S.present === 'steve') present(wp.x + 40, wp.y - 6, 200, 0.1, { tear: 0.0 }); } });
+    const sr = steveDraw({ X: S.x, floor: FLOOR, s: STEVE_S, dir: 1 }, S.pose, t, { propR: wp => { if (S.present === 'steve') { const u = t >= K.steveTake ? seg(t, K.steveTake, K.steveTake + 0.3) : 1, tx = wp.x + 40, ty = wp.y - 6; if (u >= 1) { regProp('present', wp, 'R', tx, ty, 200, 156); present(tx, ty, 200, 0.1, { tear: 0.0 }); } else { const P1 = { x: 760, y: DR.y - 14 - 62 }; present(lerp(P1.x, tx, eo(u)), lerp(P1.y, ty, eo(u)) - 130 * 4 * u * (1 - u), lerp(190, 200, u), lerp(-0.06, 0.1, u) - 0.4 * Math.sin(u * Math.PI), {}); } } } });
     drawBurst(flying);
     // Nana
     c.save(); c.fillStyle = 'rgba(0,0,0,0.26)'; c.beginPath(); c.ellipse(N.x, FLOOR + 8, 80, 14, 0, 0, 7); c.fill(); c.restore();
     const ncam = { X: N.x, floor: FLOOR, s: NANA_S, dir: N.dir }; if (N.hip !== null) ncam.hipY = N.hip;
-    const nr = nanaDraw(ncam, N.pose, t, { ikR: N.ikR || undefined, propR: wp => { if (N.present === 'cradle') present(wp.x - 28, wp.y - 8, 190, -0.12, { tear: 0 }); } });
+    const nr = nanaDraw(ncam, N.pose, t, { ikR: N.ikR || undefined, propR: wp => { if (N.present === 'cradle') { regProp('present', wp, 'R', wp.x - 28, wp.y - 8, 190, 148); present(wp.x - 28, wp.y - 8, 190, -0.12, { tear: 0 }); } } });
     // bow: pops out on the click, flies to Steve's forehead, stays
     if (t >= K.click) {
       const u = (t - K.click) / (K.bowHit - K.click), fh = { x: sr.hd.x + 30, y: sr.hd.y - 92 };
@@ -272,13 +288,14 @@ function shotWide(t, tc) {
 }
 
 // ---------- S1: frame 1 (0 – 1.95): huge magnified eyes + hands ripping the present ----------
+const HK = { s: 17, y: 1190, py: 1700 };
 function shotHook(t, tc) {
   const snap = snapKey(t, 0.5, { antic: 0.04, snap: 0.05, over: 0.1, settle: 0.2, oAmt: 1.3, uAmt: 0.96 });
   const wideK = t >= 0.5 ? 1 : 0, ripK = t < 0.5 ? 0.3 + 0.4 * seg(t, 0, 0.5) : 0.7;
-  const z = 1 + 0.06 * seg(t, 0, 1.95) + 0.07 * seg(t, 0.5, 1.0) + 0.03 * (t >= 0.5 ? snap - 1 + 1 : 0) * Math.exp(-(t - 0.5) * 6);
+  const z = 1 + 0.03 * seg(t, 0, 1.95) + 0.04 * seg(t, 0.5, 1.0) + 0.03 * (t >= 0.5 ? snap - 1 + 1 : 0) * Math.exp(-(t - 0.5) * 6);
   const pose = { ...NN.POSES.lean_in, lean: 4, neck: 0, turn: 0.05, face: t < 0.5 ? 'glare' : 'wide', hs: 1 + 0.12 * Math.max(0, snap - 1) * 1.6 + (t >= 0.5 ? 0.05 : 0), blink: 0, gaze: [t < 0.5 ? 0 : -0.9 * Math.sin((t - 0.5) * 9), t < 0.5 ? 1.1 : 0.4 + 0.5 * Math.cos((t - 0.5) * 7)], roll: t < 0.5 ? 0 : -7 * Math.sin(seg(t, 0.5, 1.0) * Math.PI) };
   pose.talk = (t > 0.25 && t < 1.8) ? 1 : 0;
-  const cam = nanaHeadAt(pose, 14, 1, 540, 790);
+  const cam = nanaHeadAt(pose, HK.s, 1, 540, HK.y);
   camT(z, 540, 960, 0, 0, () => {
     // soft warm blur behind (flat colours of her flat)
     let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d9b384'); g.addColorStop(1, '#6a3f2c'); c.fillStyle = g; c.fillRect(-100, -100, W + 200, H + 200);
@@ -287,13 +304,13 @@ function shotHook(t, tc) {
     glow(560, 400, 600, 'rgba(255,196,110,0.22)');
     // Steve's hands ripping: two big hands around the tear, present filling the lower half
     const tear = ripK, sh = t < 0.5 ? 6 * Math.sin(t * 60) : 10 * Math.sin(t * 38) * Math.exp(-(t - 0.5) * 2);
-    c.save(); c.translate(540, 1390); present(0, 0, 880, -0.02 + (t >= 0.5 ? 0 : 0.01 * Math.sin(t * 40)), { tear, tag: true });
+    c.save(); c.translate(540, HK.py); present(0, 0, 880, -0.02 + (t >= 0.5 ? 0 : 0.01 * Math.sin(t * 40)), { tear, tag: true });
     c.restore();
     const hx = 540 + 880 * 0.5 - 880 * 0.5 * tear * 0.9;
     // flap of torn paper lifting under the fingers (moves from frame 0)
-    { const L = tear * 880 * 0.5, tx = 540 + 440 - L, ty = 1390 - 68, lift = 0.5 + 0.5 * Math.sin(t * 22), ang = 0.35 + 0.35 * lift;
+    { const L = tear * 880 * 0.5, tx = 540 + 440 - L, ty = HK.py - 68, lift = 0.5 + 0.5 * Math.sin(t * 22), ang = 0.35 + 0.35 * lift;
       c.save(); c.translate(tx, ty); c.rotate(-ang); poly([[0, 0], [150, -14], [170, 16], [8, 22]], '#f5eedf', 6); c.restore(); }
-    NNhand('grip', hx - 30 + sh, 1250 + sh, 0, 1, 7); NNhand('grip', hx + 90, 1340, 24, -1, 7);
+    NNhand('grip', hx - 30 + sh, HK.py - 140 + sh, 0, 1, 7); NNhand('grip', hx + 90, HK.py - 50, 24, -1, 7);
   });
   grade('rgb(255,230,200)', 'rgba(255,150,60,0.05)', 0.55);
 }
@@ -302,38 +319,65 @@ function NNhand(shape, x, y, ang, side, sc) { c.save(); NN.drawHand(c, shape, x,
 // ---------- S6: OTS peel (12.19 – 14.91): over Nana's shoulder looking DOWN at the box ----------
 function steveHeadAt(pose, sc, dir, hx, hy) { const r = drawSteve(DUMMY, { X: 0, floor: 0, s: sc, dir }, pose, {}); return { X: hx - r.head[0] * sc * dir, floor: hy - r.head[1] * sc, s: sc, dir }; }
 function steveHand(shape, x, y, ang, side, sc) { const k = ['skin', 'skinSh'], o = k.map(q => NN.COL[q]); k.forEach(q => NN.COL[q] = SV.COL[q]); NNhand(shape, x, y, ang, side, sc); k.forEach((q, i) => NN.COL[q] = o[i]); }
-function sleeve(x0, y0, x1, y1, bend) {
-  const mx = (x0 + x1) / 2 + bend, my = (y0 + y1) / 2;
-  for (const [w, col] of [[128, INK], [108, SV.COL.shirt]]) { c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(mx, my, x1, y1); c.stroke(); c.restore(); }
-  c.save(); c.lineCap = 'round'; c.strokeStyle = SV.COL.skin; c.lineWidth = 62; c.beginPath(); c.moveTo(x1 + (x1 - mx) * 0.06, y1 + (y1 - my) * 0.06); c.lineTo(x1, y1); c.stroke(); c.restore();
+function sleeve(x0, y0, x1, y1, bend) {   // tapered, bent, shaded forearm in perspective (wide at the camera, narrow at the wrist) + cuff
+  const mx = (x0 + x1) / 2 + bend * 2.4, my = (y0 + y1) / 2 - 40, W0 = 290, W1 = 120, N = 22, L = [], R = [], P = [];
+  { const m = c.getTransform(); for (let i = 0; i <= 8; i++) { const u = i / 8, x = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * mx + u * u * x1, y = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * my + u * u * y1, p = m.transformPoint(new DOMPoint(x, y)); window.__dbg.arms.push({ x: p.x, y: p.y, r: lerp(W0, W1, Math.pow(u, 0.7)) * m.a }); } }
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, d = u * u, x = a * x0 + b * mx + d * x1, y = a * y0 + b * my + d * y1;
+    const tx = 2 * (1 - u) * (mx - x0) + 2 * u * (x1 - mx), ty = 2 * (1 - u) * (my - y0) + 2 * u * (y1 - my), n = Math.hypot(tx, ty), nx = -ty / n, ny = tx / n, w = lerp(W0, W1, Math.pow(u, 0.7)) * (1 + 0.1 * Math.sin(u * 3.1)) / 2;
+    L.push([x + nx * w, y + ny * w]); R.push([x - nx * w, y - ny * w]); P.push([x, y, nx, ny, w]);
+  }
+  const path = (A, B) => { c.beginPath(); A.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); B.slice().reverse().forEach(p => c.lineTo(p[0], p[1])); c.closePath(); };
+  c.save(); c.lineJoin = 'round';
+  path(L, R); c.fillStyle = SV.COL.shirt; c.fill();
+  c.save(); c.clip(); c.fillStyle = 'rgba(120,60,10,0.28)'; path(R.map((p, i) => [lerp(p[0], P[i][0], 0.45), lerp(p[1], P[i][1], 0.45)]), R); c.fill();         // shade side
+  c.strokeStyle = 'rgba(120,60,10,0.35)'; c.lineWidth = 6; for (const u of [0.2, 0.38, 0.55]) { const k = Math.round(u * N), p = P[k]; c.beginPath(); c.moveTo(p[0] + p[2] * p[4] * 0.9, p[1] + p[3] * p[4] * 0.9); c.quadraticCurveTo(p[0], p[1] + 10, p[0] - p[2] * p[4] * 0.9, p[1] - p[3] * p[4] * 0.9); c.stroke(); } c.restore();
+  path(L, R); c.strokeStyle = INK; c.lineWidth = 7; c.stroke();
+  const e = P[N - 3], q = P[N - 1], cl = [[e[0] + e[2] * e[4] * 1.05, e[1] + e[3] * e[4] * 1.05], [q[0] + q[2] * q[4] * 1.05, q[1] + q[3] * q[4] * 1.05], [q[0] - q[2] * q[4] * 1.05, q[1] - q[3] * q[4] * 1.05], [e[0] - e[2] * e[4] * 1.05, e[1] - e[3] * e[4] * 1.05]];
+  poly(cl, '#f3ecda', 6);   // cuff
+  c.restore();
+  c.save(); c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 78; c.beginPath(); c.moveTo(x1 - (x1 - mx) * 0.02, y1 - (y1 - my) * 0.02); c.lineTo(x1, y1); c.stroke(); c.strokeStyle = SV.COL.skin; c.lineWidth = 64; c.stroke(); c.restore();
 }
 function shotPeel(t, tc) {
-  const ticks = Math.floor((t - 12.19) / 0.5), tt = (t - 12.19) % 0.5, tick = 0.08 > tt ? 1 - tt / 0.08 : 0;
-  const peel = Math.min(1, (ticks + eo(seg(tt, 0, 0.12))) / 5) * 150;
+  // FRONT shot (round 4): Nana and Steve stand BEHIND a counter (it hides their lower bodies); the present lies on the counter, lid seen from above.
+  // One pair of arms only: Steve's own arms reach the tape (IK), no foreground arms.
+  const T6 = K.cut6, STEP = 0.3, ticks = Math.floor((tc - T6) / STEP), tt = (tc - T6) % STEP, tick = 0.07 > tt ? 1 - tt / 0.07 : 0;   // a visible peel step every 0.3 s, on twos
+  const pf = Math.min(1, (ticks + eo(seg(tt, 0, 0.1))) / 9);
   const rip = t >= K.rip, pk = rip ? seg(t, K.rip, K.rip + 0.09) : 0;
-  const z = 1 + 0.05 * seg(t, K.cut6, K.cut7);
-  const nPose = { ...NN.POSES.lean_in, lean: 10, neck: -4, turn: 0.45, face: 'hawk', blink: 0, gaze: [0.5, 1.3] };
-  const nCam = nanaHeadAt(nPose, 9, 1, 270, 500);
-  const sPose = { ...SP.stand, lean: 4, neck: 6, turn: 0.55, face: 'sweat', blink: 0 }, sCam = steveHeadAt(sPose, 8, 1, 810, 500);
-  camT(z, 540, 960, 0, tick * 3, () => {
-    let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#caa27a'); g.addColorStop(1, '#5a3626'); c.fillStyle = g; c.fillRect(-100, -100, W + 200, H + 200);
+  const pr = seg(t, T6, K.cut7), z = 1 + 0.15 * eio(pr), PX = 540, PY = 300, dz = (1 - z) * (PY - 960), dzx = (1 - z) * (PX - 540);   // push-in about the top of the frame: the buns stay in
+  const dart = (t > 12.55 && t < 13.05) || (t > 13.95 && t < 14.3) ? -1.3 : 0;   // Steve's eyes dart to Nana and back
+  const trem = 3.2 * Math.sin(tc * 53) + 2 * Math.cos(tc * 37), trem2 = 2.4 * Math.cos(tc * 49);
+  const CT = 985;   // counter back edge: everything below is hidden behind it
+  const LX = 550, LY = 880, xg = 505 + 125 * pf, hx = xg + 34 + (rip ? 60 * pk : 0) + trem * 0.5, hy = 848 + (rip ? -80 * pk : 0) + trem2 * 0.5 + tick * 2;
+  const nPose = { ...NN.POSES.lean_in, lean: 8 + 8 * pr, neck: -4 + 3 * Math.sin(tc * 2.0), turn: 0.45, face: 'hawk', blink: 0, gaze: [0.5, 1.3] };
+  const nCam = nanaHeadAt(nPose, 8, 1, 290, 690);
+  const sPose = { ...SP.stand, lean: 6, neck: 6, turn: 0.55, face: 'sweat', blink: (((t / 1.4) % 1) < 0.06) ? 1 : 0, gaze: [dart, 0.3], hR: 'pinch', hL: 'open' }, sCam = steveHeadAt(sPose, 8, 1, 800, 650);
+  camT(z, 540, 960, dzx, dz + tick * 3, () => {
+    let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#caa27a'); g.addColorStop(1, '#5a3626'); c.fillStyle = g; c.fillRect(-300, -300, W + 600, H + 600);
     c.save(); c.filter = 'blur(16px)'; box(-40, 500, 340, 500, '#26335e', 8, 0); box(900, 700, 300, 300, '#8f5a3a', 8, 0); c.restore();
-    c.save(); c.beginPath(); c.rect(-100, -100, W + 200, 800); c.clip(); nanaDraw(nCam, nPose, t, {}); c.restore();
-    c.save(); c.beginPath(); c.rect(-100, -100, W + 200, 800); c.clip(); steveDraw(sCam, sPose, t, {}); c.restore();
-    const hd = { x: sCam.X + 0, y: 0 };
-    // sweat drop on Steve's temple, running down
-    const sd = seg(t, 12.8, 14.7), sdx = 960 + 3 * sd, sdy = 400 + 150 * sd * sd; c.save(); c.fillStyle = '#bfe6ff'; c.strokeStyle = INK; c.lineWidth = 5; c.beginPath(); c.moveTo(sdx, sdy - 30); c.quadraticCurveTo(sdx + 22, sdy, sdx, sdy + 18); c.quadraticCurveTo(sdx - 22, sdy, sdx, sdy - 30); c.fill(); c.stroke(); c.restore();
-    // the present, huge, seen from above, with the tape being peeled
-    c.save(); c.translate(560, 1400); present(0, 0, 1000, 0, { tear: 0.0, tag: true });
-    const tx = -160 + 13, T0 = -390 + 40;
-    c.save(); c.translate(tx, 0);
-    if (!rip) poly([[-10, T0], [18, T0], [26, T0 + peel], [-2, T0 + peel * 1.1]], 'rgba(236,209,106,0.95)', 5);
-    else { const k = pk; poly([[-10, T0], [18, T0], [60 + 80 * k, T0 + 220 + 200 * k], [20 + 60 * k, T0 + 210 + 200 * k]], 'rgba(236,209,106,0.95)', 5); c.fillStyle = '#f5eedf'; c.fillRect(-4, T0 + 30, 20, 150 * k); }
-    c.restore(); c.restore();
-    // Steve's arms come in from the bottom edge to his two hands: one pinching the tape end, one steadying the box
-    const fx = 560 - 147 + (rip ? 60 * pk : 0), fy = 1400 - 390 + 40 + peel + (rip ? 200 * pk : 0), shk = tick * 3 * Math.sin(t * 90);
-    sleeve(220, 2000, fx - 4 + shk, fy + 70, -40); steveHand('pinch', fx - 8 + shk, fy + 10, 12, 1, 8);
-    sleeve(860, 2000, 730, 1330, 30); steveHand('open', 735, 1300, -20, -1, 8);
+    { const m = c.getTransform(), p = m.transformPoint(new DOMPoint(0, CT)); window.__dbg.occ.push({ name: 'counter', x0: -1000, y0: p.y, x1: 3000, y1: 4000 }); }
+    // counter: top surface + front face
+    g = c.createLinearGradient(0, CT, 0, CT + 60); g.addColorStop(0, '#d9a56a'); g.addColorStop(1, '#b98552'); c.fillStyle = g; c.fillRect(-300, CT, W + 600, 60);
+    g = c.createLinearGradient(0, CT + 60, 0, H + 300); g.addColorStop(0, '#7a4a2a'); g.addColorStop(1, '#3a2216'); c.fillStyle = g; c.fillRect(-300, CT + 60, W + 600, H);
+    c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.moveTo(-300, CT + 60); c.lineTo(W + 300, CT + 60); c.stroke();
+    c.strokeStyle = 'rgba(30,16,8,0.45)'; c.lineWidth = 5; for (const x of [180, 540, 900]) { c.beginPath(); c.moveTo(x, CT + 60); c.lineTo(x, H + 300); c.stroke(); }
+    // the present on the counter: front face + lid (seen from above, squashed)
+    c.save(); c.fillStyle = '#9d3f3a'; c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.roundRect(LX - 150, LY + 62, 300, 75, 6); c.fill(); c.stroke();
+    c.fillStyle = '#e8c15a'; c.fillRect(LX - 8, LY + 62, 16, 75); c.restore();
+    c.save(); c.translate(LX, LY); c.scale(0.3, 0.16); present(0, 0, 1000, 0, { tear: 0.0, tag: true }); c.restore();
+    // tape: glued part lies on the lid, the peeled part lifts to Steve's fingers
+    c.save(); c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 17;
+    const tapePath = () => { c.beginPath(); if (!rip) { c.moveTo(505, LY - 8); c.lineTo(xg, LY - 8); c.quadraticCurveTo(xg + 16, LY - 8 - 6, hx, hy + 14); } else { c.moveTo(hx - 60, hy + 70 + 30 * pk); c.quadraticCurveTo(hx - 20, hy + 40, hx, hy + 14); } };
+    tapePath(); c.stroke(); c.strokeStyle = 'rgba(236,209,106,0.97)'; c.lineWidth = 11; tapePath(); c.stroke(); c.restore();
+    // the pair
+    c.save(); c.beginPath(); c.rect(-300, -300, W + 600, CT + 300); c.clip();
+    const nr = nanaDraw(nCam, nPose, t, {}); steveDraw(sCam, sPose, t, { ikR: { x: hx - 6, y: hy + 6, bend: -1 }, ikL: { x: 560 + trem2 * 0.4, y: LY + 6, bend: 1 } }); c.restore();
+    // Nana's glasses glint once
+    { const gk = seg(t, 13.55, 13.8); if (gk > 0 && gk < 1) { const gx = nr.hd.x - 60 + 120 * gk, gy = nr.hd.y + 8; c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha = Math.sin(gk * Math.PI); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(gx - 6, gy - 34); c.lineTo(gx + 14, gy - 34); c.lineTo(gx + 2, gy + 34); c.lineTo(gx - 18, gy + 34); c.fill();
+      c.lineWidth = 6; c.strokeStyle = '#fff'; c.beginPath(); c.moveTo(gx - 30, gy); c.lineTo(gx + 30, gy); c.moveTo(gx, gy - 30); c.lineTo(gx, gy + 30); c.stroke(); c.restore(); } }
+    // sweat drops: one forms on Steve's temple and falls, a second follows
+    const drop = (t0, t1, t2, x0, y0, big) => { if (t < t0 || t > t2) return; const f = seg(t, t0, t1), fall = seg(t, t1, t2), r = (0.35 + 0.65 * f) * big, x = x0 + 4 * fall, y = y0 + 330 * fall * fall; c.save(); c.fillStyle = '#bfe6ff'; c.strokeStyle = INK; c.lineWidth = 5; c.beginPath(); c.moveTo(x, y - 32 * r); c.quadraticCurveTo(x + 24 * r, y, x, y + 20 * r); c.quadraticCurveTo(x - 24 * r, y, x, y - 32 * r); c.fill(); c.stroke(); c.restore(); };
+    drop(12.45, 13.25, 13.75, 952, 565, 1); drop(13.7, 14.2, 14.75, 960, 560, 0.85);
   });
   grade('rgb(255,226,190)', 'rgba(255,140,60,0.04)', 0.62);
 }
@@ -341,7 +385,7 @@ function shotPeel(t, tc) {
 // ---------- S7a: STEVEN! snap (14.91 – 15.04) and S7b the freeze (to 15.83) ----------
 function shotSnapFace(t, tc) {
   const f = Math.floor((t - K.cut7) * 30), pose = { ...NN.POSES.horrified, lean: 0, neck: 0, turn: 0.1, face: 'horrified', blink: 0, talk: 1, hs: 1.04 + 0.03 * (f % 2) };
-  const cam = nanaHeadAt(pose, 21, 1, 540 + (f % 2 ? 10 : -10), 820 + (f % 2 ? 6 : -6));
+  const cam = nanaHeadAt(pose, 16, 1, 540 + (f % 2 ? 10 : -10), 1000 + (f % 2 ? 6 : -6));
   let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2b3a66'); g.addColorStop(1, '#101830'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   // speed lines
   c.save(); c.strokeStyle = 'rgba(210,230,255,0.55)'; c.lineWidth = 6; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2 + 0.1, r0 = 520 + 40 * hash(i), r1 = 1300; c.beginPath(); c.moveTo(540 + Math.cos(a) * r0, 900 + Math.sin(a) * r0 * 1.2); c.lineTo(540 + Math.cos(a) * r1, 900 + Math.sin(a) * r1 * 1.2); c.stroke(); } c.restore();
@@ -351,10 +395,10 @@ function shotSnapFace(t, tc) {
 function shotFreeze(t, tc) {
   const dt = t - K.cut7b, [sx, sy] = shake(t, K.cut7b, 16, 0.22);
   const sPose = { ...SP.frozen, face: 'guilty', blink: 0 }, nPose = { ...NN.POSES.horrified, face: 'horrified', talk: t < 15.83 ? 1 : 0, l1: [86, 86, 0], l2: [84, 80, 0], lean: -6 + 2 * Math.sin(tc * 30), blink: 0 };
-  camT(1.18, 700, 1010, sx, sy, () => {
+  camT(1.18, 740, 1010, sx, sy, () => {
     flatFar(t); armchair(); dresserBase(t); drawerFace({ open: 0, bulge: 0 });
-    c.save(); c.fillStyle = 'rgba(0,0,0,0.26)'; c.beginPath(); c.ellipse(540, FLOOR + 8, 90, 16, 0, 0, 7); c.fill(); c.restore();
-    steveDraw({ X: 540, floor: FLOOR, s: STEVE_S, dir: 1 }, sPose, t, { propR: wp => present(wp.x + 54, wp.y - 24, 190, 0.1, { tear: 0.18 }) });
+    c.save(); c.fillStyle = 'rgba(0,0,0,0.26)'; c.beginPath(); c.ellipse(600, FLOOR + 8, 90, 16, 0, 0, 7); c.fill(); c.restore();
+    steveDraw({ X: 600, floor: FLOOR, s: STEVE_S, dir: 1 }, sPose, t, { propR: wp => { regProp('present', wp, 'R', wp.x + 54, wp.y - 24, 190, 148); present(wp.x + 54, wp.y - 24, 190, 0.1, { tear: 0.18 }); } });
     nanaDraw({ X: 900, hipY: DR.y - 12, s: NANA_S, dir: -1 }, nPose, t, {});
     const bl = burstSheets(t, K.burst, { n: 16 }); drawBurst(bl);
     glow(1050, 800, 640, 'rgba(255,190,100,0.20)');
@@ -370,13 +414,13 @@ function shotUnfold(t, tc) {
   if (!ins) {
     const z = 1.2 + 0.06 * seg(t, K.cut8, K.tag[0]);
     const sPose = { ...SP.read, face: 'read', blink: 0 };
-    camT(z, 560, 960, 0, 0, () => {
+    camT(z, 620, 960, 0, 0, () => {
       flatFar(t); armchair(); dresserBase(t); drawerFace({ open: 0, bulge: 0 });
-      steveDraw({ X: 480, floor: FLOOR, s: STEVE_S, dir: 1 }, sPose, t, { propR: wp => {
+      steveDraw({ X: 560, floor: FLOOR, s: STEVE_S, dir: 1 }, sPose, t, { propR: wp => {
         // paper unfolds from a small bundle to a sheet held between his hands
-        const w = lerp(120, 380, eo(u)), h = lerp(90, 300, eo(u)); sheet(wp.x + 20, wp.y - 20, w, h, -0.05 + 0.05 * (1 - u), 0);
+        const w = lerp(120, 380, eo(u)), h = lerp(90, 300, eo(u)); regProp('paper', wp, 'R', wp.x + 20, wp.y - 20, w, h); sheet(wp.x + 20, wp.y - 20, w, h, -0.05 + 0.05 * (1 - u), 0);
         c.save(); c.globalAlpha = 0.6 + 0.4 * u; poly([[wp.x + 10, wp.y - 10 - h / 2 + 24], [wp.x + 80, wp.y - h / 2 + 4], [wp.x + 96, wp.y - h / 2 + 40], [wp.x + 30, wp.y - h / 2 + 52]], '#efe3c4', 4); c.restore(); } });
-      nanaDraw({ X: 900, hipY: DR.y - 12, s: NANA_S, dir: -1 }, { ...NN.POSES.perch, l1: [86, 86, 0], l2: [84, 80, 0], face: 'wide', blink: 0 }, t, {});
+      nanaDraw({ X: 900, hipY: DR.y - 12, s: NANA_S, dir: -1 }, { ...NN.POSES.perch, aR: -20, eR: 20, hR: "point", l1: [86, 86, 0], l2: [84, 80, 0], face: 'wide', blink: 0 }, t, {});
       const bl = burstSheets(t, K.burst, { n: 16 }); drawBurst(bl);
     });
     grade('rgb(255,228,196)', 'rgba(255,150,60,0.05)', 0.5);
@@ -402,7 +446,7 @@ function shotPunch(t, tc) {
     flatFar(t); armchair(); dresserBase(t); drawerFace({ open: 0, bulge: 0 });
     c.save(); c.filter = 'blur(1px)'; nanaDraw({ X: 860, hipY: DR.y - 12, s: NANA_S * 1.05, dir: -1 }, nPose, t, {}); c.restore();
     c.save(); c.filter = 'blur(6px)'; c.globalAlpha = 0.9; c.fillStyle = 'rgba(0,0,0,0)'; c.restore();
-    steveDraw({ X: 330, floor: 1650, s: 10.2, dir: 1 }, sPose, t, { propR: wp => { c.save(); sheet(wp.x + 30, wp.y + 10, 300, 230, 0.03, 0); poly([[wp.x + 100, wp.y - 100], [wp.x + 160, wp.y - 96], [wp.x + 158, wp.y - 50], [wp.x + 104, wp.y - 58]], '#efe3c4', 4); c.restore(); } });
+    steveDraw({ X: 400, floor: 1650, s: 10.2, dir: 1 }, sPose, t, { propR: wp => { regProp('paper', wp, 'R', wp.x + 30, wp.y + 10, 300, 230); c.save(); sheet(wp.x + 30, wp.y + 10, 300, 230, 0.03, 0); poly([[wp.x + 100, wp.y - 100], [wp.x + 160, wp.y - 96], [wp.x + 158, wp.y - 50], [wp.x + 104, wp.y - 58]], '#efe3c4', 4); c.restore(); } });
     const bl = burstSheets(t, K.burst, { n: 16 }); c.save(); c.translate(0, 230); drawBurst(bl); c.restore();
   });
   grade('rgb(236,238,244)', null, 0.5);   // neutral: no warm tint
@@ -420,15 +464,15 @@ function shotButton(t, tc) {
     flatFar(t); armchair(); dresserBase(t);
     const open = t < K.burst2 ? 0 : Math.min(1, 1.6 * (1 - Math.exp(-(t - K.burst2) * 14)));
     drawerFace({ open, bulge: t < K.burst2 ? 0.5 + 0.4 * seg(t, 19.7, K.burst2) : 1 });
-    steveDraw({ X: 330, floor: FLOOR, s: STEVE_S, dir: 1 }, { ...sPose, face: 'blank' }, t, {});
+    steveDraw({ X: 440, floor: FLOOR, s: STEVE_S, dir: 1 }, { ...sPose, face: 'blank' }, t, {});
     const hand = { x: lerp(540, 700, 0), y: 1090 };
-    nanaDraw({ X: 640, floor: FLOOR, s: NANA_S, dir: -1 }, { ...nPose, aR: 38, eR: 70 }, t, { propR: wp => {
+    nanaDraw({ X: 790, floor: FLOOR, s: NANA_S, dir: -1 }, { ...nPose, aR: 38, eR: 70 }, t, { propR: wp => {
       if (t < K.snatch) return;
-      if (t < K.tuck) { c.save(); sheet(wp.x - 16, wp.y - 10 + (t < K.f1 ? -20 * (1 - snatchK) : 0), folded[0] * 0.75, folded[1] * 0.75, -0.04 * (fold % 2 ? 1 : -1), 0); c.restore(); }
+      if (t < K.tuck) { regProp('paper', wp, 'R', wp.x - 16, wp.y - 10, folded[0] * 0.75, folded[1] * 0.75); c.save(); sheet(wp.x - 16, wp.y - 10 + (t < K.f1 ? -20 * (1 - snatchK) : 0), folded[0] * 0.75, folded[1] * 0.75, -0.04 * (fold % 2 ? 1 : -1), 0); c.restore(); }
     } });
     // snap pops at each fold
-    for (const [tf, nm] of [[K.f1, 1], [K.f2, 2], [K.f3, 3]]) { const a = t - tf; if (a >= 0 && a < 0.16) { c.save(); c.translate(600, 1130); c.globalAlpha = 1 - a / 0.16; c.strokeStyle = '#fff2a0'; c.lineWidth = 6; c.lineCap = 'round'; for (let i = 0; i < 6; i++) { const an = -2.4 + i * 0.5, r0 = 50 + 60 * (a / 0.16); c.beginPath(); c.moveTo(Math.cos(an) * r0, Math.sin(an) * r0); c.lineTo(Math.cos(an) * (r0 + 26), Math.sin(an) * (r0 + 26)); c.stroke(); } c.restore(); } }
-    if (t >= K.burst2) { drawBurst(burstSheets(t, K.burst2, { n: 14, seed: 9, px0: 330, px1: 700, up: 380 })); }
+    for (const [tf, nm] of [[K.f1, 1], [K.f2, 2], [K.f3, 3]]) { const a = t - tf; if (a >= 0 && a < 0.16) { c.save(); c.translate(750, 1130); c.globalAlpha = 1 - a / 0.16; c.strokeStyle = '#fff2a0'; c.lineWidth = 6; c.lineCap = 'round'; for (let i = 0; i < 6; i++) { const an = -2.4 + i * 0.5, r0 = 50 + 60 * (a / 0.16); c.beginPath(); c.moveTo(Math.cos(an) * r0, Math.sin(an) * r0); c.lineTo(Math.cos(an) * (r0 + 26), Math.sin(an) * (r0 + 26)); c.stroke(); } c.restore(); } }
+    if (t >= K.burst2) { drawBurst(burstSheets(t, K.burst2, { n: 14, seed: 9, px0: 420, px1: 720, up: 380 })); }
     glow(1050, 800, 640, 'rgba(255,190,100,0.24)');
   });
   grade('rgb(255,228,196)', 'rgba(255,150,60,0.05)', 0.5);
@@ -469,7 +513,7 @@ const TEXT = { l1: "Don't you DARE.", l2: 'That paper has YEARS left in it.', l3
 
 const SHOTS = [[0, shotHook], [K.cut2, shotWide], [K.cut6, shotPeel], [K.cut7, shotSnapFace], [K.cut7b, shotFreeze], [K.cut8, shotUnfold], [K.cut9, shotPunch], [K.cut10, shotButton]];
 function render(t) {
-  window.T_NOW = t; c.setTransform(1, 0, 0, 1, 0, 0); c.filter = 'none'; c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.textAlign = 'left';
+  window.__dbg = { heads: [], arms: [], rigs: [], props: [], sheets: [], objs: [], occ: [], fg: [] }; window.T_NOW = t; c.setTransform(1, 0, 0, 1, 0, 0); c.filter = 'none'; c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.textAlign = 'left';
   c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
   let k = 0; while (k + 1 < SHOTS.length && SHOTS[k + 1][0] <= t) k++;
   c.save(); c.beginPath(); c.rect(0, 0, W, H); c.clip();

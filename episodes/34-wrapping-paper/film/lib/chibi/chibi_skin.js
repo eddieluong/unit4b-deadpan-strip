@@ -392,6 +392,14 @@ function drawChar(kind, c, cam, pose = {}, o = {}) {
   }
   hp(aR, P.hR, 1);
   if (o.propL) o.propL(wpL);
+  if (globalThis.__dbg && globalThis.__dbg.rigs) {   // debug hook for film/rig_check: joints in canvas-local (pre-camera) px + screen px
+    const mm = c.getTransform(), sq = Math.sqrt(P.sq), wp2 = p => [cam.X + dir * p[0] * ppu / sq, cam.floor - p[1] * ppu * P.sq], sc = p => { const q = mm.transformPoint(new DOMPoint(p[0], p[1])); return [q.x, q.y]; };
+    const J = {}; const put = (n, p) => { const w = wp2(p); J[n] = { w, s: sc(w) }; };
+    put('shR', aR.sh); put('eR', aR.E); put('wR', aR.W); put('shL', aL.sh); put('eL', aL.E); put('wL', aL.W); put('hip', H); put('S', S); put('head', Cn);
+    const lg = {};
+    if (kind !== 'ted') for (const [n, Lg] of [['1', g.L1], ['2', g.L2]]) { put('k' + n, Lg.K); put('a' + n, Lg.A); lg[n] = Lg.shoe.map(p => { const w = wp2(p); return { w, s: sc(w) }; }); put('h' + n, [n === '1' ? g.hx + P.x : -g.hx + P.x, G.hipY]); }
+    globalThis.__dbg.rigs.push({ clips: (globalThis.__clipStack || []).map(q => q.slice()), kind, J, shoes: lg, floor: cam.floor, X: cam.X, ppu, dir, sq: P.sq, lift: P.lift, seated: pose.__seated || cam.hipY !== undefined, hipGiven: cam.hipY !== undefined, hideL: !!P.hideL, hideHands: !!o.hideHands, hR: P.hR, hL: P.hL, hs: P.hs, scale: mm.a, UA: C.UA, FA: C.FA, TH: C.TH, SHN: C.SHN, HD: C.HD, face: P.face });
+  }
   const ret = (A) => Object.assign([A.W[0] * K * 1, -A.W[1] * K], { x: A.W[0] * K, y: -A.W[1] * K });
   return { head: [Cn[0] * K, -Cn[1] * K], hand: wp, handL: wpL, hipY: -G.hipY * K, floor: cam.floor, rh: ret(aR), lh: ret(aL), shR: [G.shR[0] * K, -G.shR[1] * K], S: [S[0] * K, -S[1] * K], scale: cam.s };
 }
