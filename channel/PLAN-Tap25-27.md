@@ -144,3 +144,8 @@ Answered 2026-12-08: 1 ok, 2 ok, 3 no (TTS only; voice option C is dropped), 4 l
 - Stop rule: read Tập 25 on 13 Dec ~06:30 (~23 h). If stayed < 35 %, keep Tập 26 private (unschedule) and re-plan.
 - Known weak spots: Nana's pace is 2.0 w/s (4 seeds, livelier tags didn't help: v3 slows down on her voice); the peel arms are stylised; Plan-Steve still moves less than Real-Steve; Penny's hand still near her face at ~4 s and ~12 s.
 - Files: `episodes/34-wrapping-paper`, `35-secret-santa`, `36-last-minute-gift` → `release/` (mp4, crf27, sheet-0.5s, stills, thumbsheet, metadata.md).
+
+### 6.6 2026-12-11: character look restored (owner)
+- Owner: "why change the channel's iconic characters?" → option A: keep the new motion system, restore the look; then "match the characters in the channel's current videos".
+- Shared skin `styles/deadpan-strip/rig/chibi_skin.js` draws Steve/Nana/Penny/Ted as on the published videos (Steve hair = cast_stick hairdo stage 0; Nana/Penny white faces as on Tập 11/14/06). Check sheet: `channel/sheets/cast-restore-check.png`.
+- Tập 25–27 re-rendered, QA PASS. **New dates: 13 / 14 / 15 Dec, 07:00 VN** (waiting for the owner's look OK).

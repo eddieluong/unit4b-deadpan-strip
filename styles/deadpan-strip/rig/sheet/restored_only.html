@@ -1,0 +1,14 @@
+<!doctype html><html><body style="margin:0"><canvas id="c" width="1200" height="2400"></canvas>
+<script type="module">
+import * as CS from '/styles/deadpan-strip/rig/chibi_skin.js';
+const c=document.getElementById('c').getContext('2d'); c.fillStyle='#f4efe4'; c.fillRect(0,0,1200,2400);
+const rows=[['steve',CS.drawSteve,CS.POSES.stand,'deadpan'],['steve',CS.drawSteve,CS.POSES.stand,'smug'],['nana',CS.drawNana,CS.NANA_POSES.stand,'beam'],['penny',CS.drawPenny,CS.PENNY_POSES.stand,'officious'],['ted',CS.drawTed,{},'content']];
+const dummy=document.createElement('canvas').getContext('2d');
+rows.forEach(([id,fn,po,face],r)=>{
+  const y0=r*480, pose={...po,face}; 
+  fn(c,{X:300,floor:y0+450,s:4.2,dir:1},pose,{t:0,frame:0});
+  const s=7.5, hd=fn(dummy,{X:0,floor:0,s,dir:1},pose,{t:0}).head; const cx=880, cy=y0+240;
+  c.save(); c.beginPath(); c.rect(cx-240,y0+10,480,460); c.clip(); fn(c,{X:cx-hd[0]*s,floor:cy-hd[1]*s,s,dir:1},pose,{t:0,frame:0}); c.restore();
+});
+window.READY=true;
+</script></body></html>

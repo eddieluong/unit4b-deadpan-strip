@@ -1,7 +1,8 @@
 // UNIT 4B · Tập 27 "My gift plan vs. me at 11:58 PM" — split screen, 1080x1920, 22 s, loop.
 // LEFT = PLAN (warm living room), RIGHT = REALITY (petrol-station shop, cold). Steve is the only voice.
 import { onTwos, snapKey, poseTrack, walkCycle, shake, wordChunk, ease } from './lib/motion.js';
-import { drawSteve, POSES, COL } from './lib/rig_v3.js';
+import { drawSteve, POSES } from './lib/chibi/chibi_skin.js';
+import { COL } from './lib/rig_v3.js';
 import { drawClerk } from './lib/rig_clerk.js';
 
 const W = 1080, H = 1920, PW = 538, FLOOR = 1380, S = 7, INK = COL.ink, DUR = 22.0, CUT = 21.9;
@@ -108,7 +109,7 @@ function giftBag(x, base) {
   c.fillStyle = '#e0505a'; c.beginPath(); c.moveTo(x, base - 80); c.bezierCurveTo(x - 26, base - 108, x - 8, base - 118, x, base - 98); c.bezierCurveTo(x + 8, base - 118, x + 26, base - 108, x, base - 80); c.fill();
 }
 function clipboard(ticks) {
-  const x = 458, y = 900, w = 148, h = 212;
+  const x = 458, y = 900 + DY, w = 148, h = 212;
   c.save(); c.translate(x, y + h); c.rotate(-0.05); c.translate(-x, -(y + h));
   box(x - w / 2, y, w, h, '#b78a55', 8, 6); box(x - w / 2 + 12, y + 22, w - 24, h - 34, '#fffdf2', 3, 3); box(x - 28, y - 8, 56, 22, '#8c8c96', 6, 4);
   text('GIFTS', x, y + 46, 26, INK, 'Patrick Hand'); c.strokeStyle = INK; c.lineWidth = 2;
@@ -133,7 +134,7 @@ const sideShift = (t, a, b, h = 0) => lerp(a, b, eio(seg(t, h, h + 1)));
 const BASE = { lean: 0, neck: 0, turn: 0.45, l1: [3, 5, 0], l2: [-3, 5, 0], aR: 8, eR: 10, aL: -8, eL: 10, hR: 'relaxed', hL: 'relaxed', face: 'content', blink: 0 };
 const mk = o => ({ ...BASE, ...o });
 const blinkAt = (t, face, ofs = 0) => (/closed/.test(face) ? 0 : (((t / 1.31 + 0.37 + ofs) % 1) < 0.07 ? 1 : 0));
-const LTAB_TOP = 1150;
+const DY = 100, LTAB_TOP = 1150 + DY;
 const boxX = 430, bagX0 = 340;
 function leftState(t) {
   const tc = onTwos(t);
@@ -146,7 +147,7 @@ function leftState(t) {
     o.ikR = { x: boxX + 8 + 9 * wob, y: LTAB_TOP - 186 + 6 * wob2, bend: -1 }; o.ikL = { x: boxX - 22 - 7 * wob2, y: LTAB_TOP - 180 + 5 * wob, bend: -1 };
   } else if (tc < 3.5) {                             // tick the list
     const k1 = seg(tc, 1.95, 2.35), k2 = seg(tc, 2.6, 3.0); o.ticks = [k1, k2];
-    const tgt = tc < 2.5 ? [492, 992] : [492, 1038]; const dip = (tc >= 1.95 && tc < 2.35) || (tc >= 2.6 && tc < 3.0) ? 10 * Math.sin(((tc < 2.5 ? (tc - 1.95) / 0.4 : (tc - 2.6) / 0.4)) * Math.PI) : 0;
+    const tgt = tc < 2.5 ? [492, 992 + DY] : [492, 1038 + DY]; const dip = (tc >= 1.95 && tc < 2.35) || (tc >= 2.6 && tc < 3.0) ? 10 * Math.sin(((tc < 2.5 ? (tc - 1.95) / 0.4 : (tc - 2.6) / 0.4)) * Math.PI) : 0;
     o.pose = mk({ lean: 8, neck: 2, turn: 0.6, face: 'smug', hR: 'grip', aL: 6, eL: 14 });
     o.ikR = { x: tgt[0] - 6, y: tgt[1] - dip, bend: -1 }; o.pen = true;
   } else if (tc < 6.4) {                             // pat the box, straighten the bow
@@ -189,7 +190,7 @@ function leftState(t) {
     o.lid = { open: cl(lid), hide: tc >= 16.62 };
     // the candle: out of the box, held up near the split line, then stood on the table edge
     const p1 = eio(seg(tc, 16.68, 17.0)), p2 = eio(seg(tc, 17.3, 17.5));
-    let cx = lerp(410, 450, p1), cy = lerp(1024, 940, p1); cx = lerp(cx, 500, p2); cy = lerp(cy, LTAB_TOP, p2);
+    let cx = lerp(410, 450, p1), cy = lerp(1024 + DY, 940 + DY, p1); cx = lerp(cx, 500, p2); cy = lerp(cy, LTAB_TOP, p2);
     if (tc >= 16.62) o.cand = { x: cx, y: cy };
     if (tc < 18.3) {
       o.pose = poseTrack([
@@ -209,7 +210,7 @@ function leftState(t) {
 }
 function drawLeft(t) {
   const L = leftState(t), tc = onTwos(t);
-  const pk = eio(seg(t, 16.6, 17.0)) - eio(seg(t, 18.3, 18.8)), cm = { cx: lerp(269 + 4 * seg(t, 0, 16), 360, pk), cy: 960, z: lerp(1 + 0.03 * seg(t, 0, 16), 1.5, pk) };
+  const pk = eio(seg(t, 16.6, 17.0)) - eio(seg(t, 18.3, 18.8)), cm = { cx: lerp(269 + 4 * seg(t, 0, 16), 285, pk), cy: 960, z: lerp(1 + 0.03 * seg(t, 0, 16), 1.12, pk) };
   withCam(cm, () => {
     homeLeftFar(t);
     glow(270, 900, 520, 'rgba(255,170,80,0.28)');
@@ -261,9 +262,9 @@ function lightOn(x, t) {
   return v;
 }
 const camKeys = [
-  { t: 0.0, cx: 190, cy: 960, z: 1.0 }, { t: 1.25, cx: 1250, cy: 960, z: 1.0 }, { t: 2.2, cx: 1470, cy: 1000, z: 1.08 }, { t: 5.3, cx: 1500, cy: 1000, z: 1.08 },
-  { t: 6.4, cx: 1700, cy: 1000, z: 1.05 }, { t: 7.3, cx: 1760, cy: 990, z: 1.0 }, { t: 7.6, cx: 1920, cy: 960, z: 0.9 }, { t: 8.95, cx: 1920, cy: 960, z: 0.9 },
-  { t: 9.5, cx: 1480, cy: 960, z: 1.0 }, { t: 9.85, cx: 1385, cy: 960, z: 1.28 }, { t: 10.5, cx: 1390, cy: 960, z: 1.28 }, { t: 11.9, cx: 2025, cy: 1000, z: 1.05 }, { t: 13.2, cx: 2035, cy: 1000, z: 1.05 },
+  { t: 0.0, cx: 190, cy: 960, z: 1.0 }, { t: 1.25, cx: 1250, cy: 960, z: 1.0 }, { t: 2.2, cx: 1420, cy: 1000, z: 1.0 }, { t: 5.3, cx: 1410, cy: 1000, z: 1.0 },
+  { t: 6.4, cx: 1690, cy: 1000, z: 1.0 }, { t: 7.3, cx: 1730, cy: 990, z: 1.0 }, { t: 7.6, cx: 1800, cy: 960, z: 0.78 }, { t: 8.95, cx: 1800, cy: 960, z: 0.78 },
+  { t: 9.5, cx: 1440, cy: 960, z: 1.0 }, { t: 9.85, cx: 1440, cy: 960, z: 1.25 }, { t: 10.5, cx: 1445, cy: 960, z: 1.25 }, { t: 11.9, cx: 2025, cy: 1000, z: 1.05 }, { t: 13.2, cx: 2035, cy: 1000, z: 1.05 },
 ];
 function storeBG(t, cx) {
   let g = c.createLinearGradient(0, 0, 0, FLOOR); g.addColorStop(0, '#8fa6ad'); g.addColorStop(1, '#c9d8d6'); c.fillStyle = g; c.fillRect(cx - 900, -300, 1800, FLOOR + 300);
@@ -528,7 +529,7 @@ function homeRightState(t) {
 }
 function homeRight(t) {
   const H0 = homeRightState(t), tc = onTwos(t), flip = t >= 19.3;
-  const pk = eio(seg(t, 16.6, 17.0)) - eio(seg(t, 18.3, 18.8)), cm = { cx: lerp(269, 150, pk), cy: 960, z: lerp(1, 1.5, pk) }, [sx, sy] = (t >= 20.5 && t < 20.7) ? [14 * Math.sin(t * 90), 8 * Math.cos(t * 70)] : [0, 0];
+  const pk = eio(seg(t, 16.6, 17.0)) - eio(seg(t, 18.3, 18.8)), cm = { cx: lerp(269, 255, pk), cy: 960, z: lerp(1, 1.12, pk) }, [sx, sy] = (t >= 20.5 && t < 20.7) ? [14 * Math.sin(t * 90), 8 * Math.cos(t * 70)] : [0, 0];
   withCam(cm, () => {
     homeRightFar(t, flip);
     // table mirrored (x 0..248)

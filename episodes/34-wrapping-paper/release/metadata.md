@@ -1,4 +1,4 @@
-# Tập 25 "47 years. Same wrapping paper." — publish Sat 12 Dec 07:00 VN
+# Tập 25 "47 years. Same wrapping paper." — publish Sun 13 Dec 07:00 VN
 
 ## Title (47 chars)
 Nana Has Never Bought Wrapping Paper #shorts

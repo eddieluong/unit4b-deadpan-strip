@@ -1,9 +1,8 @@
 // UNIT 4B · Tập 26 "Limit: three dollars." — Penny's Secret Santa rules. 1080x1920, ~22.9 s. Timings from timeline.json (voice clip lengths).
 import { onTwos, snapKey, poseTrack, shake, wordChunk, ease } from './lib/motion.js';
-import { drawSteve, COL, drawHand } from './lib/rig_v3.js';
-import { drawPenny, PENNY_POSES as PP } from './lib/rig_penny.js';
-import { drawNana, POSES as NP } from './lib/rig_nana.js';
-import { drawTed } from './lib/rig_ted.js';
+import { drawSteve, drawHand } from './lib/chibi/chibi_skin.js';
+import { COL } from './lib/rig_v3.js';
+import { drawPenny, PENNY_POSES as PP, drawNana, NANA_POSES as NP, drawTed } from './lib/chibi/chibi_skin.js';
 
 const W = 1080, H = 1920, cv = document.getElementById('c'), c = cv.getContext('2d');
 const INK = '#2a2230';
@@ -246,7 +245,7 @@ function pennyPose(t) {
 const stapleAt = t => SPOTS.some(s => t >= s.t - 0.03 && t < s.t + 0.09);
 
 // ---------- shots ----------
-const PENNY_X = 530, PENNY_DIR = 1, PENNY_FLOOR = 1560, PENNY_S = 9, STEVE_X = 1090, STEVE_FLOOR = 1480, STEVE_S = 7.6;
+const PENNY_X = 530, PENNY_DIR = 1, PENNY_FLOOR = 1560, PENNY_S = 7.7, STEVE_X = 1050, STEVE_FLOOR = 1480, STEVE_S = 6.5;
 function drawPennyMain(t, tc, X, floor, s, dir, o = {}) {
   const { r5, btn } = TL; const p = pennyPose(tc); const C4 = SPOTS[3].t;
   const stapling = tc < C4 + 0.001 || (tc >= btn - 0.4 && o.btnTarget);
@@ -276,7 +275,7 @@ function drawNanaMain(t, tc, X, floor, s, dir) {
   drawNana(c, { X, floor, s, dir }, nanaPose(tc), { t, propR: wp => { c.save(); c.translate(wp.x + dir * 4, wp.y - 26 * s / 6); c.rotate(-0.1); box(-24 * s / 6, -20 * s / 6, 48 * s / 6, 40 * s / 6, '#f4c6d6', 4, 4); c.strokeStyle = '#d8789a'; c.lineWidth = 3; c.beginPath(); c.moveTo(-24 * s / 6, 0); c.lineTo(24 * s / 6, 0); c.moveTo(0, -20 * s / 6); c.lineTo(0, 20 * s / 6); c.stroke(); c.restore(); } });
 }
 const world = (t, cam, fn, spot = 0) => {
-  camT(cam.z, cam.fx, cam.fy, cam.dx || 0, cam.dy || 0, () => { lobby(t); boardDraw(t); fn(); });
+  camT(cam.z * 0.88, cam.fx, cam.fy, cam.dx || 0, cam.dy || 0, () => { lobby(t); boardDraw(t); fn(); });
   nearTree(t); lobbyGrade(t, spot);
 };
 

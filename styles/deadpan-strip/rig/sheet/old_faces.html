@@ -1,0 +1,8 @@
+<!doctype html><html><body style="margin:0;background:#f4efe4"><canvas id="c" width="1500" height="1000"></canvas>
+<script type="module">
+import { drawSteve, FACES as FS } from '/episodes/36-last-minute-gift/film/lib/rig_v3.js';
+const c=document.getElementById('c').getContext('2d'); c.fillStyle='#f4efe4'; c.fillRect(0,0,1500,1000);
+const names=['panic','annoyed','suspicious','hopeful','surprise','smug','sheepish','confused','bored','relief'];
+names.forEach((n,i)=>{const X=80+(i%5)*290, Y=(i<5?400:900); drawSteve(c,{X,floor:Y,s:3.6,dir:1},{face:n,turn:0.2},{t:0}); c.fillStyle='#000';c.font='24px sans-serif';c.fillText(n,X-60,Y-290+ (i<5?0:0));});
+window.READY=true;
+</script></body></html>

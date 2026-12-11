@@ -1,7 +1,6 @@
 // UNIT 4B · Tập 25 "47 years. Same wrapping paper." (lead Nana). 1080x1920, timeline from voice/film_timeline.json (total 20.42 s).
 import { onTwos, snapKey, poseTrack, walkCycle, shake, wordChunk, ease } from './lib/motion.js';
-import * as SV from './lib/rig_v3.js';
-import * as NN from './lib/rig_nana.js';
+import { SV, NN } from './lib/chibi/adapt.js';
 
 const W = 1080, H = 1920, cv = document.getElementById('c'), c = cv.getContext('2d');
 const { drawSteve } = SV, drawNana = NN.drawNana, INK = '#2a2230', FLOOR = 1420;
@@ -279,7 +278,7 @@ function shotHook(t, tc) {
   const z = 1 + 0.06 * seg(t, 0, 1.95) + 0.07 * seg(t, 0.5, 1.0) + 0.03 * (t >= 0.5 ? snap - 1 + 1 : 0) * Math.exp(-(t - 0.5) * 6);
   const pose = { ...NN.POSES.lean_in, lean: 4, neck: 0, turn: 0.05, face: t < 0.5 ? 'glare' : 'wide', hs: 1 + 0.12 * Math.max(0, snap - 1) * 1.6 + (t >= 0.5 ? 0.05 : 0), blink: 0, gaze: [t < 0.5 ? 0 : -0.9 * Math.sin((t - 0.5) * 9), t < 0.5 ? 1.1 : 0.4 + 0.5 * Math.cos((t - 0.5) * 7)], roll: t < 0.5 ? 0 : -7 * Math.sin(seg(t, 0.5, 1.0) * Math.PI) };
   pose.talk = (t > 0.25 && t < 1.8) ? 1 : 0;
-  const cam = nanaHeadAt(pose, 25, 1, 540, 640);
+  const cam = nanaHeadAt(pose, 14, 1, 540, 790);
   camT(z, 540, 960, 0, 0, () => {
     // soft warm blur behind (flat colours of her flat)
     let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d9b384'); g.addColorStop(1, '#6a3f2c'); c.fillStyle = g; c.fillRect(-100, -100, W + 200, H + 200);
@@ -314,8 +313,8 @@ function shotPeel(t, tc) {
   const rip = t >= K.rip, pk = rip ? seg(t, K.rip, K.rip + 0.09) : 0;
   const z = 1 + 0.05 * seg(t, K.cut6, K.cut7);
   const nPose = { ...NN.POSES.lean_in, lean: 10, neck: -4, turn: 0.45, face: 'hawk', blink: 0, gaze: [0.5, 1.3] };
-  const nCam = nanaHeadAt(nPose, 14, 1, 250, 360);
-  const sPose = { ...SP.stand, lean: 4, neck: 6, turn: 0.55, face: 'sweat', blink: 0 }, sCam = steveHeadAt(sPose, 11, 1, 830, 420);
+  const nCam = nanaHeadAt(nPose, 9, 1, 270, 500);
+  const sPose = { ...SP.stand, lean: 4, neck: 6, turn: 0.55, face: 'sweat', blink: 0 }, sCam = steveHeadAt(sPose, 8, 1, 810, 500);
   camT(z, 540, 960, 0, tick * 3, () => {
     let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#caa27a'); g.addColorStop(1, '#5a3626'); c.fillStyle = g; c.fillRect(-100, -100, W + 200, H + 200);
     c.save(); c.filter = 'blur(16px)'; box(-40, 500, 340, 500, '#26335e', 8, 0); box(900, 700, 300, 300, '#8f5a3a', 8, 0); c.restore();
@@ -342,7 +341,7 @@ function shotPeel(t, tc) {
 // ---------- S7a: STEVEN! snap (14.91 – 15.04) and S7b the freeze (to 15.83) ----------
 function shotSnapFace(t, tc) {
   const f = Math.floor((t - K.cut7) * 30), pose = { ...NN.POSES.horrified, lean: 0, neck: 0, turn: 0.1, face: 'horrified', blink: 0, talk: 1, hs: 1.04 + 0.03 * (f % 2) };
-  const cam = nanaHeadAt(pose, 30, 1, 540 + (f % 2 ? 10 : -10), 820 + (f % 2 ? 6 : -6));
+  const cam = nanaHeadAt(pose, 21, 1, 540 + (f % 2 ? 10 : -10), 820 + (f % 2 ? 6 : -6));
   let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2b3a66'); g.addColorStop(1, '#101830'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   // speed lines
   c.save(); c.strokeStyle = 'rgba(210,230,255,0.55)'; c.lineWidth = 6; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2 + 0.1, r0 = 520 + 40 * hash(i), r1 = 1300; c.beginPath(); c.moveTo(540 + Math.cos(a) * r0, 900 + Math.sin(a) * r0 * 1.2); c.lineTo(540 + Math.cos(a) * r1, 900 + Math.sin(a) * r1 * 1.2); c.stroke(); } c.restore();

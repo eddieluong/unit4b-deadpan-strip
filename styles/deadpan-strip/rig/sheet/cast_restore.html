@@ -1,0 +1,48 @@
+<!doctype html><html><body style="margin:0;background:#f4efe4"><canvas id="c" width="2000" height="3350"></canvas>
+<script type="module">
+import * as CS from '/styles/deadpan-strip/rig/chibi_skin.js';
+import { drawCharacter } from '/episodes/33-next/film/lib/cast_stick.js';
+import * as OS from '/episodes/36-last-minute-gift/film/lib/rig_v3.js';
+import * as ON from '/episodes/34-wrapping-paper/film/lib/rig_nana.js';
+import * as OP from '/episodes/35-secret-santa/film/lib/rig_penny.js';
+import * as OT from '/episodes/35-secret-santa/film/lib/rig_ted.js';
+const cv=document.getElementById('c'), c=cv.getContext('2d'); c.fillStyle='#f4efe4'; c.fillRect(0,0,2000,3350);
+const ref=new Image(); ref.src='/styles/deadpan-strip/cast_sheet.png'; await ref.decode().catch(()=>{});
+const chars=[
+ {id:'steve',old:OS.drawSteve,neu:CS.drawSteve,P:CS.POSES,poses:['stand','recoil','walk'],faces:['smug','panic','annoyed','deadpan']},
+ {id:'nana',old:ON.drawNana,neu:CS.drawNana,P:CS.NANA_POSES,poses:['stand','recoil','walk'],faces:['idle','beam','squint','glare']},
+ {id:'penny',old:OP.drawPenny,neu:CS.drawPenny,P:CS.PENNY_POSES,poses:['stand','recoil','walk'],faces:['bossy','deadpan','officious','annoyed']},
+ {id:'ted',old:OT.drawTed,neu:CS.drawTed,P:{stand:{},a:{aR:150,eR:20,lean:-14,neck:6,face:'panic',lift:4,hR:'open'},walk:{lift:3,lean:6}},poses:['stand','a','walk'],faces:['content','smug','panic','sweet']},
+];
+const RH=560;
+chars.forEach((ch,r)=>{
+  const y0=r*RH; c.fillStyle='#000'; c.font='bold 28px sans-serif'; c.fillText(ch.id.toUpperCase()+'   ref cast_v2 | new rig (Tap 25-27) | restored',20,y0+34);
+  // reference
+  try{ drawCharacter(c,ch.id,170,y0+500,3.2,{expr:'deadpan'},{}) }catch(e){ c.fillText('ref err '+e.message.slice(0,60),20,y0+80) }
+  // 3 poses x (old, new)
+  ch.poses.forEach((p,i)=>{
+    const BIG={lean:-16,neck:8,turn:0.7,l1:[-8,12,0],l2:[10,20,0],aR:150,eR:40,hR:'grip',aL:-30,eL:14,hL:'open',face:'panic'}; const pose=p==='recoil'?{...BIG,...(ch.id==='steve'?ch.P.recoil:{})}:{...(ch.P[p]||{})};
+    const X0=470+i*500;
+    const walk = p==='walk' && ch.id!=='ted' ? {turn:0.7,l1:[24,6,-4],l2:[-14,26,0],lean:4} : null;
+    const po = walk? {...pose,...walk}:pose; const pp = (ch.P[p]||pose);
+    try{ ch.old(c,{X:X0,floor:y0+500,s:3.1,dir:1},po,{t:0}); }catch(e){ c.fillText('old err '+e.message.slice(0,50),X0-60,y0+80); }
+    try{ ch.neu(c,{X:X0+230,floor:y0+500,s:3.1,dir:1},po,{t:0,frame:0}); }catch(e){ c.fillText('new err '+e.message.slice(0,50),X0,y0+110); console.log(ch.id,p,e.stack.split('\n').slice(0,3).join('|')); }
+    c.fillStyle='#555';c.font='20px sans-serif';c.fillText(p+(walk?' (3/4 walk)':''),X0-20,y0+540);
+  });
+});
+
+const dummy=document.createElement('canvas').getContext('2d');
+chars.forEach((ch,r)=>{
+  const y0=2250+r*270; c.fillStyle='#000'; c.font='bold 22px sans-serif'; c.fillText(ch.id+' faces: old / restored',10,y0+22);
+  ch.faces.forEach((f,i)=>{
+    [[ch.old,0],[ch.neu,1]].forEach(([fn,k])=>{
+      const s=k?3.9:5.2, cam={X:0,floor:0,s,dir:1}; let hd; try{ hd=fn(dummy,cam,{face:f,turn:0.25},{t:0}).head }catch(e){ hd=ch.neu(dummy,cam,{face:f,turn:0.25},{t:0}).head; }
+      const cx=60+i*490+k*245+110, cy=y0+150; c.save(); c.beginPath(); c.rect(cx-115,y0+30,235,235); c.clip();
+      try{ fn(c,{X:cx-hd[0]*s,floor:cy-hd[1]*s,s,dir:1},{face:f,turn:0.25},{t:0,frame:0}); }catch(e){ c.fillText(e.message.slice(0,30),cx-100,cy); }
+      c.restore(); c.strokeStyle='#ccc'; c.strokeRect(cx-115,y0+30,235,235);
+    });
+    c.fillStyle='#555'; c.font='18px sans-serif'; c.fillText(f,60+i*490+8,y0+50);
+  });
+});
+window.READY=true;
+</script></body></html>
